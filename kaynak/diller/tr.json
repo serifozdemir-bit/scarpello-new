@@ -69,14 +69,14 @@
     "oynat": "Videoyu oynat"
   },
   "dersler": {
-    "open-stl": { "ad": "STL dosyası açmak", "adimlar": [] },
-    "navigate": { "ad": "Gezinme ve görünüm", "adimlar": [] },
+    "open-stl": { "ad": "STL dosyası açmak", "adimlar": ["Açılış ekranında Dosya aç'a dokun.", "Telefonundan STL dosyasını seç. Model ekrana gelir.", "Üstteki şeritte parçanın X, Y, Z ölçüleri mm olarak yazar.", "Dosyan yoksa Örnek modelle dene'ye dokun: 40 mm çaplı bir küre gelir."] },
+    "navigate": { "ad": "Gezinme ve görünüm", "adimlar": ["Tek parmakla sürükle: model döner.", "İki parmakla aç, kapat ve kaydır: yaklaşır, uzaklaşır, kayar.", "Sığdır'a dokun: görünen bütün parçalar ekrana sığar, bakış yönü değişmez.", "Ayar kutusundan rengi (A, B, C) ve ızgaraya yapışma adımını seç."] },
     "measure-radius": { "ad": "Yarıçap ve çap ölçmek", "adimlar": ["Alttaki sekmelerden Ölç'e dokun.", "Tür olarak R ø seç.", "Yuvarlak kenara dokun. Yarıçap ve çap ekranda görünür.", "Noktayı sürükleyerek düzelt."] },
-    "measure-angle": { "ad": "Açı ölçmek", "adimlar": [] },
-    "measure-section": { "ad": "Kesitten ölçmek", "adimlar": [] },
-    "part-from-profile": { "ad": "Kesit ve boydan parça", "adimlar": [] },
-    "photo-schematic": { "ad": "Fotoğraf üstünde şema", "adimlar": [] },
-    "technical-view": { "ad": "Teknik görünüş kaydetmek", "adimlar": [] }
+    "measure-angle": { "ad": "Açı ölçmek", "adimlar": ["Alttaki sekmelerden Ölç'e dokun.", "Tür olarak Açı seç.", "Üç noktaya sırayla dokun. Açı ortadaki noktada ölçülür.", "İki düz yüzün arasındaki açı için Yüz açısı seç ve iki yüze dokun. Yüzler paralelse aralarındaki uzaklık yazar."] },
+    "measure-section": { "ad": "Kesitten ölçmek", "adimlar": ["Ölç sekmesinde alt panelin üstündeki Kesit'e dokun. Düzlem parçanın ortasında açılır.", "Ekseni seç (X, Y, Z). Konumu mm olarak yaz ya da çift oklu tutamacı sürükle.", "Tür olarak İki nokta seç ve duvarın iki kenarına dokun. Noktalar kesit hattına yapışır; duvar kalınlığı yazar.", "Borunun iç ve dış çapı için R ø seç ve kesit hattındaki daireye dokun.", "Kapat'a dokun. Model değişmez; kesit yalnız görünümdür."] },
+    "part-from-profile": { "ad": "Kesit ve boydan parça", "adimlar": ["Açılış ekranında Ölçüden parça'ya dokun.", "Kesiti seç: Köşebent, Kutu profil, Boru, Lama, U profil ve ötekiler.", "Harfli ölçüleri kumpastan oku ve yaz. Her harfin neresi olduğu ekranda yazar.", "Boy kutusuna uzunluğu yaz, Dik ya da Yatık seç.", "Parçayı oluştur'a dokun. 3B parça kurulur."] },
+    "photo-schematic": { "ad": "Fotoğraf üstünde şema", "adimlar": ["Açılış ekranında Fotoğraftan'a dokun.", "Fotoğraf seç ya da Fotoğraf çek. Parçayı düz zemine koy ve tam karşıdan çek.", "Çokgen ile köşelere sırayla dokun; ilk noktaya dokununca şekil kapanır. Delik için önce Delik seç, sonra Daire ile çiz.", "Ölçü seç'e bas, kumpasla ölçtüğün kenara dokun ve ölçüsünü mm olarak yaz.", "Çizim sayfasına aktar'a dokun. Senin yazmadığın her ölçü \"ölçülmedi\" işaretiyle gelir; kumpasla ölçüp yaz."] },
+    "technical-view": { "ad": "Teknik görünüş kaydetmek", "adimlar": ["Parçayı seç, Ölç sekmesinde Teknik görünüş'e dokun. Ön, yan, üst ve izometrik görünüş A4 sayfaya çizilir.", "Ölçü eklemek için İki nokta, Kenar ya da Daire seç ve çizime dokun.", "Bilgi'ye dokun: parça adını, çizeni, malzemeyi ve notu yaz.", "Kaydet'e dokun: Resim olarak (PNG) ya da Çizgi olarak (SVG)."] }
   },
   "pricing": {
     "baslik": "Free ve Pro",

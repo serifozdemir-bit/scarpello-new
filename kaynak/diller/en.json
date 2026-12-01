@@ -69,14 +69,14 @@
     "oynat": "Play the video"
   },
   "dersler": {
-    "open-stl": { "ad": "Opening an STL file", "adimlar": [] },
-    "navigate": { "ad": "Moving around the model", "adimlar": [] },
+    "open-stl": { "ad": "Opening an STL file", "adimlar": ["On the opening screen, touch Open file.", "Choose the STL file on your phone. The model appears on screen.", "The strip at the top shows the part's X, Y and Z dimensions in mm.", "If you have no file, touch Try the sample model: a sphere 40 mm in diameter appears."] },
+    "navigate": { "ad": "Moving around the model", "adimlar": ["Drag with one finger: the model turns.", "Pinch and drag with two fingers: it zooms and pans.", "Touch Fit: every visible part fits the screen; the viewing direction stays the same.", "In the Settings box, choose the colour (A, B, C) and the grid snap step."] },
     "measure-radius": { "ad": "Measuring a radius and a diameter", "adimlar": ["Touch Measure in the tabs at the bottom.", "Choose R ø as the type.", "Touch a round edge. The radius and the diameter appear on screen.", "Drag the point to correct it."] },
-    "measure-angle": { "ad": "Measuring an angle", "adimlar": [] },
-    "measure-section": { "ad": "Measuring on a section", "adimlar": [] },
-    "part-from-profile": { "ad": "A part from a profile and a length", "adimlar": [] },
-    "photo-schematic": { "ad": "A schematic over a photo", "adimlar": [] },
-    "technical-view": { "ad": "Saving a technical view", "adimlar": [] }
+    "measure-angle": { "ad": "Measuring an angle", "adimlar": ["Touch Measure in the tabs at the bottom.", "Choose Angle as the type.", "Touch three points in turn. The angle is measured at the middle point.", "For the angle between two flat faces, choose Face angle and touch the two faces. If the faces are parallel, the distance between them is shown."] },
+    "measure-section": { "ad": "Measuring on a section", "adimlar": ["On the Measure tab, touch Section above the bottom panel. The plane opens at the middle of the part.", "Choose the axis (X, Y, Z). Type the position in mm, or drag the double-arrow handle.", "Choose Two points as the type and touch the two edges of the wall. The points snap to the section outline; the wall thickness is shown.", "For the inner and outer diameter of a tube, choose R ø and touch the circle on the section outline.", "Touch Close. The model is unchanged; the section is only a view."] },
+    "part-from-profile": { "ad": "A part from a profile and a length", "adimlar": ["On the opening screen, touch Part from measurements.", "Choose the profile: Angle, Box section, Tube, Flat bar, U section and others.", "Read the lettered dimensions from your caliper and type them in. The screen shows where each letter is.", "Type the length in the Length box, then choose Upright or Lying.", "Touch Create part. The 3D part is built."] },
+    "photo-schematic": { "ad": "A schematic over a photo", "adimlar": ["On the opening screen, touch From photo.", "Choose a photo or take one. Put the part on a flat surface and shoot it straight on.", "With Polygon, touch the corners in turn; touching the first point closes the shape. For a hole, choose Hole first, then draw it with Circle.", "Touch Pick dimension, touch the edge you measured with your caliper, and type its size in mm.", "Touch Send to drawing sheet. Every dimension you did not type arrives marked \"not measured\"; measure it with your caliper and type it in."] },
+    "technical-view": { "ad": "Saving a technical view", "adimlar": ["Select the part and touch Technical view on the Measure tab. Front, side, top and isometric views are drawn on an A4 sheet.", "To add a dimension, choose Two points, Edge or Circle and touch the drawing.", "Touch Info: type the part name, drawn by, material and a note.", "Touch Save: As image (PNG) or As lines (SVG)."] }
   },
   "pricing": {
     "baslik": "Free and Pro",
