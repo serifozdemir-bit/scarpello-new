@@ -178,3 +178,12 @@ img{max-width:100%}
 .sema{background-image:url("gorsel/sema.webp")}
 @media (max-width:760px){.sag{gap:0 20px}}
 .metin .tarih{color:var(--soluk);font-size:.9rem}
+.plan{padding-block:8px 40px}
+.plan+.plan{border-top:1px solid var(--cizgi)}
+.planBas{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding-block:44px 6px}
+.planBas h2{font-size:clamp(2rem,5vw,2.8rem)}
+.planBas p{color:var(--soluk);font-size:.95rem}
+@media (min-width:1100px){.grup{grid-template-columns:minmax(0,1fr) minmax(0,4.2fr)}.grup .dersler{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grup h3{font-family:var(--baslik);font-weight:400;font-size:1.35rem;line-height:1.2}
+.ders .pro{font-style:normal;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pirinc-y);border:1px solid var(--pirinc);padding:1px 7px;margin-right:8px}
+.afis{background-position:center top}

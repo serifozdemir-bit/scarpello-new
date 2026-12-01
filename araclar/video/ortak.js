@@ -67,6 +67,27 @@ async function ac(uygulamaKok, gecici) {
     window.__ornek = {
       // Flanş: 70 × 50 × 6 taban (köşe R 6), ortasında dış çap 30, iç çap 16, 24 mm yüksek göbek.
       flans: () => stl([...prizma(yuvarlakDik(-35, -25, 70, 50, 6, 8), 0, 6), ...boru(0, 0, 15, 8, 6, 24, 64)]),
+      // Delikli plaka: 50 × 50 × 8, ortasında ⌀ 12 boydan boya delik (kapalı yüzeyli tek gövde).
+      plaka: () => {
+        const n = 64, u = [], z0 = 0, z1 = 8, r = 6, h = 25;
+        const dis = (i) => { const a = (2 * Math.PI * i) / n, c = Math.cos(a), s = Math.sin(a), k = h / Math.max(Math.abs(c), Math.abs(s)); return [k * c, k * s]; };
+        const ic = (i) => { const a = (2 * Math.PI * i) / n; return [r * Math.cos(a), r * Math.sin(a)]; };
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n, a = dis(i), c = dis(j), e = ic(i), f = ic(j);
+          u.push([[a[0], a[1], z0], [c[0], c[1], z0], [c[0], c[1], z1]], [[a[0], a[1], z0], [c[0], c[1], z1], [a[0], a[1], z1]]);
+          u.push([[e[0], e[1], z0], [f[0], f[1], z1], [f[0], f[1], z0]], [[e[0], e[1], z0], [e[0], e[1], z1], [f[0], f[1], z1]]);
+          u.push([[a[0], a[1], z1], [c[0], c[1], z1], [f[0], f[1], z1]], [[a[0], a[1], z1], [f[0], f[1], z1], [e[0], e[1], z1]]);
+          u.push([[a[0], a[1], z0], [f[0], f[1], z0], [c[0], c[1], z0]], [[a[0], a[1], z0], [e[0], e[1], z0], [f[0], f[1], z0]]);
+        }
+        return stl(u);
+      },
+      // Kutu 40 × 30 × 20 ve silindir (⌀ 16, boy 40): birleştirme ve çıkarma dersleri için.
+      kutu: () => stl(prizma([[-20, -15], [20, -15], [20, 15], [-20, 15]], 0, 20)),
+      silindir: () => stl(prizma(cember(0, 0, 8, 48), 0, 40)),
+      // Açık kutu: üst yüzü eksik (kapalı olmayan yüzey), Onar dersi için.
+      acik: () => stl(prizma([[-20, -15], [20, -15], [20, 15], [-20, 15]], 0, 20).filter((u) => !u.every((k) => k[2] === 20))),
+      // İnç ile yazılmış dosya: 2 × 1,5 × 1 inç kutu (mm sanılınca 2 × 1,5 × 1 mm görünür).
+      incKutu: () => stl(prizma([[-1, -0.75], [1, -0.75], [1, 0.75], [-1, 0.75]], 0, 1)),
       // Destek: eğik payandalı köşe parçası; profil XY düzleminde, kalınlık 30.
       destek: () => stl(prizma([[0, 0], [60, 0], [60, 10], [25, 10], [10, 40], [0, 40]], 0, 30)),
     };
@@ -145,6 +166,29 @@ async function ac(uygulamaKok, gecici) {
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await halka(x1, y1, 'var'); await bekle(220); await halka(x1, y1, ''); await bekle(500);
     },
+    // Parmağı kaldırmadan birkaç noktadan geçen sürükleme (serbest çizgi).
+    async yol(noktalar, ms = 1200) {
+      const [x0, y0] = noktalar[0], son = noktalar[noktalar.length - 1], adim = Math.max(4, Math.round(ms / 22 / (noktalar.length - 1)));
+      await halka(x0, y0, 'var'); await bekle(380); await halka(x0, y0, 'var bas');
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp([[x0, y0]]) });
+      const b0 = simdi();
+      for (let j = 1; j < noktalar.length; j++) {
+        for (let i = 1; i <= adim; i++) {
+          const x = noktalar[j - 1][0] + ((noktalar[j][0] - noktalar[j - 1][0]) * i) / adim, y = noktalar[j - 1][1] + ((noktalar[j][1] - noktalar[j - 1][1]) * i) / adim;
+          await halka(x, y, 'var bas');
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: tp([[x, y]]) }); await bekle(6);
+        }
+      }
+      hizli(b0, ms);
+      await bekle(120);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await halka(son[0], son[1], 'var'); await bekle(220); await halka(son[0], son[1], ''); await bekle(500);
+    },
+    // Çizim sayfası: mm ile verilen noktanın ekrandaki yeri, o noktaya dokunma ve iki mm noktası arasında sürükleme.
+    async cs(x, y) { return p.evaluate(([x, y]) => window.__dene.cs.ekran(x, y), [x, y]); },
+    async csDokun(x, y) { const e = await A.cs(x, y); await A.dokun(e.x, e.y); },
+    async csSuruk(x0, y0, x1, y1, ms = 800) { const a = await A.cs(x0, y0), c = await A.cs(x1, y1); await A.surukle(a.x, a.y, c.x, c.y, ms); },
+    async csYol(noktalar, ms = 1200) { const n = []; for (const [x, y] of noktalar) { const e = await A.cs(x, y); n.push([e.x, e.y]); } await A.yol(n, ms); },
     // İki parmak: (a0 → a1) ve (b0 → b1) birlikte hareket eder (yaklaştırma, uzaklaştırma, kaydırma).
     async ikiParmak(a0, a1, b0, b1, ms = 900) {
       const n = Math.max(8, Math.round(ms / 22));
@@ -187,6 +231,40 @@ async function ac(uygulamaKok, gecici) {
       await (await bekleyen).setFiles(dosya);
       await bekle(1200);
     },
+    // Kaydırıcı: değerin denk geldiği yere dokunur, sonra değeri tam olarak yazar.
+    async kaydirici(secici, deger) {
+      await A.gorunsun(secici);
+      const k = await p.locator(secici).first().evaluate((el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top + r.height / 2, w: r.width, min: +el.min, max: +el.max }; });
+      await A.dokun(k.x + 8 + ((deger - k.min) / (k.max - k.min)) * (k.w - 16), k.y);
+      await p.locator(secici).first().evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }, deger);
+      await bekle(300);
+    },
+    // Fırça paletinden fırça seçer.
+    async firca(ad) {
+      await A.dugme('#btnFirca');
+      await A.dugme(`[data-arac="${ad}"]`);
+      if (await p.isVisible('#palet')) await A.dokun(30, 110);
+      await bekle(200);
+    },
+    // Fırçaları açar ve Serbest şekil aracına girer (kayıt dışı hazırlık için).
+    async fircaHazirla(sik) {
+      await p.tap('#btnAyar'); await bekle(200); await p.tap('#serbestAc'); await bekle(200); await p.tap('#perde', { position: { x: 30, y: 780 } });
+      await p.tap('[data-mod=yont]'); await bekle(300); await p.tap('#hucreSerbest'); await bekle(400);
+      if (sik) { await p.tap('#btnFirca'); await bekle(200); await p.tap('#btnSik'); await A.hazir(); await bekle(800); await p.tap('#paletArka', { position: { x: 20, y: 60 } }).catch(() => {}); }
+      await p.waitForFunction(() => document.getElementById('bildirim').hidden, null, { timeout: 8000 }).catch(() => {});
+    },
+    // Gezin'e geçip modeli çevirerek sonucu gösterir.
+    async cevirGoster() {
+      await A.dugme('[data-mod=gezin]');
+      await A.surukle(120, 330, 230, 305, 1300);
+      await bekle(700);
+      await A.surukle(230, 305, 150, 345, 1300);
+      await bekle(600);
+    },
+    async katman(ornek, ad) {
+      await p.evaluate(([o, ad]) => window.__atolye.katmanYukle(window.__ornek[o](), ad), [ornek, ad]);
+      await p.waitForFunction(() => document.getElementById('bildirim').hidden, null, { timeout: 8000 });
+    },
     async yukle(ornek, ad) {
       await p.evaluate(([o, ad]) => window.__atolye.tampondanYukle(window.__ornek[o](), ad), [ornek, ad]);
       await p.waitForFunction(() => document.getElementById('bildirim').hidden, null, { timeout: 8000 });
@@ -203,9 +281,17 @@ async function ac(uygulamaKok, gecici) {
       for (const q of bolumler.filter((q) => q.a >= A.baslangic)) { parca.push({ a: t, b: q.a, k: 1 }); parca.push({ a: q.a, b: q.b, k: (q.b - q.a) / q.sure }); t = q.b; }
       parca.push({ a: t, b: son, k: 1 });
       const sure = parca.reduce((s, q) => s + (q.b - q.a) / q.k, 0);
-      const suz = parca.map((q, i) => `[0:v]trim=start=${q.a.toFixed(3)}:end=${q.b.toFixed(3)},setpts=(PTS-STARTPTS)/${q.k.toFixed(4)}[v${i}]`).join(';')
-        + `;${parca.map((_, i) => `[v${i}]`).join('')}concat=n=${parca.length}:v=1:a=0,scale=720:-2:flags=lanczos,fps=30[c]`;
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', ham, '-an', '-filter_complex', suz, '-map', '[c]', '-c:v', 'libx264', '-profile:v', 'main', '-pix_fmt', 'yuv420p', '-crf', '27', '-preset', 'slow',
+      // Her parça ayrı işlenir, sonra birleştirilir: tek süzgeçte çok dallı kesim uzun kayıtta belleği doldurur.
+      const ara = [];
+      parca.filter((q) => q.b - q.a > 0.02).forEach((q, i) => {
+        const d = path.join(path.dirname(ham), `p${String(i).padStart(3, '0')}.mp4`);
+        execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', q.a.toFixed(3), '-to', q.b.toFixed(3), '-i', ham, '-an', '-vf', `setpts=(PTS-STARTPTS)/${q.k.toFixed(4)},scale=720:-2:flags=lanczos,fps=30`,
+          '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '14', '-preset', 'veryfast', d]);
+        ara.push(d);
+      });
+      const liste = path.join(path.dirname(ham), 'liste.txt');
+      fs.writeFileSync(liste, ara.map((d) => `file '${d}'`).join('\n') + '\n');
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', liste, '-an', '-c:v', 'libx264', '-profile:v', 'main', '-pix_fmt', 'yuv420p', '-crf', '27', '-preset', 'slow',
         '-movflags', '+faststart', hedef]);
       fs.rmSync(ham);
       return { sure, kb: Math.round(fs.statSync(hedef).size / 1024), hata };

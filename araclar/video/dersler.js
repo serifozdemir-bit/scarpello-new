@@ -119,4 +119,460 @@ module.exports = {
     await A.dugme('#fsAktar');
     await A.bekle(2200);
   },
+  // ---------- Free: yeni dersler ----------
+  'measure-distance': async (A) => {
+    await A.yukle('destek', 'destek.stl');
+    await A.dugme('#btnSigdir');
+    await A.surukle(260, 400, 140, 430, 300); await A.dugme('#btnSigdir'); // hazırlık
+    await A.basla();
+    await A.dugme('[data-mod=olc]');
+    await A.dugme('[data-olc-tur=serbest]');
+    await A.nokta(0, 40, 30); await A.nokta(60, 10, 30); // iki köşe
+    await A.say(1, 'mesafe');
+    await A.bekle(900);
+    await A.dugme('[data-olc-tur=x]'); // yalnız X farkı
+    await A.bekle(700);
+    await A.dugme('[data-olc-tur=y]'); // yalnız Y farkı
+    await A.bekle(900);
+  },
+  'resize': async (A) => {
+    await A.yukle('flans', 'flans.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=boyut]');
+    await A.dugme('#oranKoru'); // oranı koru: açık
+    await A.yaz('#girX', 105); // öbür ölçüler de aynı oranda büyür
+    await A.bekle(900);
+    await A.dugme('#oranKoru'); // kapalı
+    await A.yaz('#girZ', 24); // yalnız yükseklik
+    await A.bekle(600);
+    await A.dugme('#btnSigdir');
+    await A.bekle(500);
+  },
+  'move-rotate': async (A) => {
+    await A.yukle('flans', 'flans.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=boyut]');
+    const o = await A.D('ekran', 0, 0, 12);
+    await A.surukle(o.x, o.y, o.x + 70, o.y + 40, 1100); // gövdesinden sürükle: tabla üstünde taşınır
+    await A.dugme('[data-don="0"]'); // X 90°
+    await A.bekle(600);
+    await A.yaz('#girKZ', 20); // yukarı kaldır
+    await A.dugme('#btnOturt'); // tablaya oturur
+    await A.bekle(700);
+    await A.dugme('[data-don-eksen="2"]');
+    await A.yaz('#girAci', 30);
+    await A.dugme('#btnDondur');
+    await A.bekle(800);
+  },
+  'align-mirror': async (A) => {
+    await A.yukle('kutu', 'kutu.stl');
+    await A.katman('destek', 'destek.stl');
+    await A.dugme('[data-mod=boyut]');
+    const o = await A.D('ekran', 30, 20, 15);
+    await A.surukle(o.x, o.y, o.x + 75, o.y - 35, 300); // hazırlık: silindir kenara
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('#btnHizala');
+    await A.dugme('[data-hiz-ref="1"]'); // referans: kutu
+    await A.dugme('[data-hiz-eksen="0"][data-hiz="orta"]');
+    await A.dugme('[data-hiz-eksen="1"][data-hiz="orta"]');
+    await A.dugme('[data-hiz-eksen="2"][data-hiz="sonra"]'); // kutunun üstüne daya
+    await A.bekle(800);
+    await A.dugme('#btnHizalaKapat');
+    await A.dugme('#btnAyna');
+    await A.bekle(900);
+  },
+  'layers': async (A) => {
+    await A.yukle('flans', 'flans.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=katman]');
+    await A.dugme('#btnKatEkle');
+    await A.dugme('#btnEkleHazir');
+    await A.dugme('[data-sekil="silindir"]');
+    await A.bekle(500);
+    await A.dugme('#btnOlustur');
+    await A.hazir(); await A.bekle(900);
+    await A.dugme('[data-mod=katman]'); // ekleme Boyut sekmesine geçirir; listeye dön
+    await A.dugme('#panelKatman [aria-label="Gizle"]'); // ilk katmanı gizle
+    await A.bekle(800);
+    await A.dugme('#panelKatman [aria-label="Göster"]');
+    await A.bekle(500);
+    await A.dugme('#btnKatKopya');
+    await A.bekle(900);
+  },
+  'save': async (A) => {
+    await A.yukle('flans', 'flans.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('#btnKaydet');
+    await A.bekle(900);
+    await A.dugme('#btnKaydetHepsi'); // STL
+    await A.hazir(); await A.bekle(1200);
+    await A.dugme('#btnKaydet');
+    await A.dugme('#btnKaydetTasarim'); // tasarım dosyası (.stlat)
+    await A.hazir(); await A.bekle(1200);
+  },
+  // ---------- Pro: ölçüsüz fırçalar ----------
+  'brush-first': async (A) => {
+    const p = A.p;
+    await p.tap('#btnOrnek'); await A.hazir();
+    await A.basla();
+    await A.dugme('#btnAyar');
+    await A.dugme('#serbestAc'); // Serbest şekillendirme (deneysel)
+    await A.bekle(600);
+    await A.dokun(30, 780); // kutunun dışı: kapanır
+    await A.dugme('[data-mod=yont]');
+    await A.dugme('#hucreSerbest');
+    await A.dugme('#btnFirca');
+    await A.dugme('#btnSik'); // sıklaştır: fırça daha temiz iz bırakır
+    await A.hazir(); await A.bekle(700);
+    await A.dokun(30, 110);
+    await A.kaydirici('#fircaBoy', 16);
+    await A.kaydirici('#fircaGuc', 30);
+    await A.surukle(155, 290, 240, 290, 1500); // Kabart
+    await A.bekle(800);
+    await A.dugme('#btnYon'); // artı / eksi: Oy
+    await A.surukle(155, 375, 240, 375, 1500);
+    await A.bekle(600);
+    await A.cevirGoster();
+  },
+  'brush-types': async (A) => {
+    const p = A.p;
+    await p.tap('#btnOrnek'); await A.hazir();
+    await A.fircaHazirla(true);
+    await A.basla();
+    await A.firca('tut'); await A.kaydirici('#fircaBoy', 24);
+    await A.surukle(200, 245, 200, 180, 1300); // Tut-çek: tepeden yukarı çeker
+    await A.bekle(800);
+    await A.firca('sisir'); await A.kaydirici('#fircaBoy', 20); await A.kaydirici('#fircaGuc', 30);
+    await A.surukle(135, 295, 180, 295, 1400); // Şişir: yüzeyi dışarı şişirir
+    await A.bekle(800);
+    await A.firca('yassi'); await A.kaydirici('#fircaGuc', 60);
+    await A.surukle(225, 285, 265, 300, 1400); // Yassılt: düz bir yüz açar
+    await A.bekle(800);
+    await A.firca('sirt'); await A.kaydirici('#fircaGuc', 50);
+    await A.surukle(140, 360, 260, 360, 1400); // Sırt: keskin bir hat çıkarır
+    await A.bekle(800);
+    await A.firca('cimdik');
+    await A.surukle(140, 360, 200, 360, 1300); // Çimdik: hattın yarısını sıkıştırıp keskinleştirir
+    await A.bekle(800);
+    await A.firca('duz'); await A.kaydirici('#fircaGuc', 70);
+    await A.surukle(260, 360, 205, 360, 1300); await A.surukle(205, 360, 260, 360, 1300); // Düzleştir: öbür yarıyı yumuşatır
+    await A.bekle(800);
+    await A.firca('dolgu'); await A.kaydirici('#fircaGuc', 60);
+    await A.surukle(150, 405, 250, 405, 1400); // Doldur: malzeme ekler
+    await A.bekle(800);
+    await A.cevirGoster();
+  },
+  'brush-symmetry': async (A) => {
+    const p = A.p;
+    await p.tap('#btnOrnek'); await A.hazir();
+    await A.fircaHazirla(true);
+    await A.kaydirici('#fircaBoy', 16); await A.kaydirici('#fircaGuc', 50);
+    await A.basla();
+    await A.dugme('#btnSimetri');
+    await A.surukle(232, 275, 242, 335, 1500); // sağa sür: solda da olur
+    await A.bekle(900);
+    await A.yaz('#fircaSinir', 1); // derinlik sınırı 1 mm
+    await A.surukle(228, 385, 236, 410, 1500);
+    await A.bekle(800);
+    await A.dugme('#btnFirca'); // üçgen sayısı ve Sıklaştır burada
+    await A.bekle(900);
+    await A.dugme('#btnSik');
+    await A.hazir(); await A.bekle(1200);
+    await A.dokun(30, 110);
+    await A.cevirGoster();
+  },
+  // ---------- Pro: ölçüyle düzenleme ----------
+  'hole': async (A) => {
+    await A.yukle('plaka', 'plaka.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=yont]');
+    await A.dugme('#hucreDelik');
+    await A.nokta(0, 0, 8); // deliğin içine dokun: çap ve derinlik yazar
+    await A.bekle(900);
+    await A.yaz('#girCap', 20);
+    await A.dugme('#btnCapDegistir');
+    await A.hazir(); await A.bekle(1200);
+    await A.nokta(0, 0, 8);
+    await A.bekle(500);
+    await A.dugme('#btnDelikDoldur'); // delik kapanır
+    await A.hazir(); await A.bekle(1200);
+  },
+  'fillet': async (A) => {
+    await A.yukle('plaka', 'plaka.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=yont]');
+    await A.dugme('#hucreRadyus');
+    await A.nokta(25, 0, 8); // keskin kenar
+    await A.yaz('#girYaricap', 3);
+    await A.dugme('[data-radyus="yuvarlat"]');
+    await A.dugme('#btnRadyusUygula');
+    await A.hazir(); await A.bekle(1200);
+    await A.nokta(0, -25, 8); // başka bir kenar
+    await A.yaz('#girYaricap', 2);
+    await A.dugme('[data-radyus="pah"]');
+    await A.dugme('#btnRadyusUygula');
+    await A.hazir(); await A.bekle(1200);
+  },
+  'push-pull': async (A) => {
+    await A.yukle('plaka', 'plaka.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=yont]');
+    await A.dugme('#hucreYuzit');
+    await A.nokta(15, -25, 4); // yan yüz
+    await A.yaz('#girMesafe', 15);
+    await A.dugme('[data-yuzit="cek"]');
+    await A.dugme('#btnYuzitUygula');
+    await A.hazir(); await A.bekle(1200);
+    await A.nokta(-15, 15, 8); // üst yüz
+    await A.yaz('#girMesafe', 3);
+    await A.dugme('[data-yuzit="it"]');
+    await A.dugme('#btnYuzitUygula');
+    await A.hazir(); await A.bekle(1200);
+  },
+  'plane-cut': async (A) => {
+    await A.yukle('plaka', 'plaka.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=yont]');
+    await A.dugme('#hucreKes');
+    await A.dugme('[data-kes-eksen="0"]'); // X eksenine dik düzlem
+    await A.yaz('#girKes', 15);
+    await A.yaz('#girEgim1', 20); // eğim
+    await A.dugme('[data-kes-sonuc="ust"]');
+    await A.bekle(500);
+    await A.dugme('#btnKes');
+    await A.hazir(); await A.bekle(1500);
+  },
+  'boolean': async (A) => {
+    await A.yukle('kutu', 'kutu.stl');
+    await A.katman('silindir', 'silindir.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=katman]');
+    await A.dugme('#katmanListe >> text=kutu'); // hedef: kutu
+    await A.dugme('#btnKatIslem');
+    await A.dugme('[data-islem="cikar"]');
+    await A.bekle(700);
+    await A.dugme('#btnIslemUygula');
+    await A.hazir(); await A.bekle(1200);
+    await A.dugme('[data-mod=gezin]');
+    await A.surukle(170, 380, 230, 395, 1000);
+    await A.bekle(500);
+  },
+  'sketch-to-solid': async (A) => {
+    await A.basla();
+    await A.dugme('#btnYeniBuyuk'); await A.bekle(500);
+    await A.dugme('[data-cs-arac=dik]');
+    await A.csSuruk(10, 10, 58, 42, 900);
+    await A.yaz('#csAlt input[data-alan=en]', 60);
+    await A.yaz('#csAlt input[data-alan=boy]', 40);
+    await A.dugme('[data-cs-arac=daire]');
+    await A.csSuruk(34, 26, 41, 26, 800); // dörtgenin ortasından
+    await A.dugme('[data-cs-dolgu=delik]');
+    await A.yaz('#csAlt input[data-alan=cap]', 12);
+    await A.yaz('#csDeger', 8);
+    await A.dugme('#csKati'); await A.hazir(); await A.bekle(900);
+    await A.surukle(270, 430, 150, 400, 1200);
+  },
+  'sketch-tools': async (A) => {
+    await A.basla();
+    await A.dugme('#btnYeniBuyuk'); await A.bekle(500);
+    await A.dugme('[data-cs-arac=cizgi]');
+    for (const [x, y] of [[0, 0], [40, 0], [40, 15], [15, 15], [15, 40], [0, 40], [0, 0]]) await A.csDokun(x, y); // ilk noktada kapanır
+    await A.dugme('[data-cs-arac=cokgen]');
+    await A.csSuruk(62, 22, 72, 22, 800);
+    await A.yaz('#csAlt input[data-alan=cap]', 24);
+    await A.dugme('[data-cs-arac=serbest]');
+    await A.csYol([[25, 60], [30, 72], [42, 76], [52, 68], [50, 56], [38, 52], [27, 57]], 1600);
+    await A.dugme('[data-cs-arac=yazi]');
+    await A.csDokun(60, 60);
+    await A.yaz('#csAlt input[data-alan=metin]', 'M8');
+    await A.bekle(800);
+    await A.yaz('#csDeger', 5);
+    await A.dugme('#csKati'); await A.hazir(); await A.bekle(900);
+    await A.surukle(270, 430, 170, 380, 1200);
+  },
+  'sketch-pattern': async (A) => {
+    await A.basla();
+    await A.dugme('#btnYeniBuyuk'); await A.bekle(500);
+    await A.dugme('[data-cs-arac=daire]');
+    await A.csSuruk(35, 35, 60, 35, 900);
+    await A.yaz('#csAlt input[data-alan=cap]', 60);
+    await A.yaz('#csAlt input[data-alan=x]', 0);
+    await A.yaz('#csAlt input[data-alan=y]', 0);
+    await A.dugme('#csSigdir'); await A.bekle(500);
+    await A.csSuruk(0, 20, 3, 20, 700); // küçük daire
+    await A.dugme('[data-cs-dolgu=delik]');
+    await A.yaz('#csAlt input[data-alan=cap]', 6);
+    await A.dugme('[data-cs-is=dizi]');
+    await A.dugme('[data-dizi-tur=dairesel]');
+    await A.yaz('[data-dizi=adet]', 6);
+    await A.bekle(700);
+    await A.dugme('#csDiziUygula'); await A.bekle(900);
+    await A.dugme('[data-cs-arac=dik]');
+    await A.csSuruk(7, -2, 13, 2, 700);
+    await A.dugme('[data-cs-dolgu=delik]');
+    await A.dugme('[data-cs-is=ayna]');
+    await A.dugme('[data-ayna=kopyaY]'); await A.bekle(900);
+    await A.yaz('#csDeger', 5);
+    await A.dugme('#csKati'); await A.hazir(); await A.bekle(900);
+    await A.surukle(270, 430, 170, 380, 1200);
+  },
+  'revolve': async (A) => {
+    await A.basla();
+    await A.dugme('#btnYeniBuyuk'); await A.bekle(500);
+    await A.dugme('[data-cs-arac=cizgi]');
+    for (const [x, y] of [[0, 0], [25, 0], [25, 5], [8, 5], [8, 30], [14, 40], [0, 40], [0, 0]]) await A.csDokun(x, y); // yarım kesit, Y ekseninin sağında
+    await A.dugme('[data-cs-yol=dondur]'); await A.bekle(800);
+    await A.yaz('#csDeger', 360);
+    await A.dugme('#csKati'); await A.hazir(); await A.bekle(900);
+    await A.surukle(270, 430, 170, 370, 1200);
+    await A.bekle(400);
+  },
+  'draw-on-face': async (A) => {
+    await A.yukle('kutu', 'kutu.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=yont]');
+    await A.dugme('#hucreYuzey');
+    await A.nokta(0, 0, 20); await A.bekle(900); // üst yüz
+    await A.dugme('[data-cs-arac=daire]');
+    await A.csSuruk(20, 15, 25, 15, 800);
+    await A.yaz('#csAlt input[data-alan=cap]', 14);
+    await A.yaz('#csDeger', 10);
+    await A.dugme('#csIt'); await A.hazir(); await A.bekle(1200);
+    await A.dugme('#hucreYuzey').catch(() => {});
+    await A.nokta(-14, 0, 20); await A.bekle(900);
+    await A.dugme('[data-cs-arac=dik]');
+    await A.csSuruk(2, 5, 8, 25, 800);
+    await A.yaz('#csDeger', 4);
+    await A.dugme('#csCek'); await A.hazir(); await A.bekle(1200);
+  },
+  'face-to-sketch': async (A) => {
+    await A.yukle('plaka', 'plaka.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=yont]');
+    await A.dugme('#hucreAktar');
+    await A.nokta(15, 15, 8); await A.bekle(900);
+    await A.dugme('#btnAktarAc'); await A.bekle(1000);
+    await A.dugme('[data-cs-arac=sec]');
+    await A.csDokun(25, 25); // delik
+    await A.yaz('#csAlt input[data-alan=cap]', 24);
+    await A.csDokun(5, 5); // dış hat
+    await A.yaz('#csAlt input[data-alan=r]', 8);
+    await A.bekle(600);
+    await A.dugme('#csKati'); await A.hazir(); await A.bekle(1500);
+  },
+  'template': async (A) => {
+    await A.basla();
+    await A.dugme('#btnOlcuBuyuk');
+    await A.dugme('[data-aile=boru]');
+    await A.yaz('[data-olcu="A"]', 32);
+    await A.yaz('[data-olcu="C"]', 2);
+    await A.yaz('#sbBoy', 200);
+    await A.dugme('[data-durus=yatik]');
+    await A.dugme('#sbSablon');
+    await A.yaz('#sablonAd', 'Boru 32');
+    await A.dugme('#sablonKaydet'); await A.bekle(1200);
+    await A.dugme('#sbVazgec'); await A.bekle(500);
+    await A.dugme('#sbOnayEvet').catch(() => {});
+    await A.bekle(600);
+    await A.dugme('#btnKayitlar'); await A.bekle(1200);
+    await A.dugme('#kySablonListe li button'); await A.bekle(1500);
+  },
+  'edit-dimensions': async (A) => {
+    await A.dugme('#btnOlcuBuyuk');
+    for (const [s, v] of [['[data-olcu="A"]', 40], ['[data-olcu="B"]', 30], ['[data-olcu="E"]', 2], ['#sbBoy', 120]]) {
+      if (s === '[data-olcu="A"]') { await A.p.tap('[data-aile=kutu]'); await A.p.tap('[data-kose=keskin]'); }
+      await A.p.fill(s, String(v)); await A.p.dispatchEvent(s, 'change');
+    }
+    await A.p.tap('[data-durus=yatik]'); await A.p.tap('#sbOlustur'); await A.hazir(); await A.bekle(600);
+    await A.basla();
+    await A.dugme('[data-mod=yont]');
+    await A.dugme('#btnOlcuDegis'); await A.bekle(900);
+    await A.yaz('[data-olcu="A"]', 60);
+    await A.yaz('#sbBoy', 80);
+    await A.bekle(600);
+    await A.dugme('#sbOlustur'); await A.hazir(); await A.bekle(1500);
+  },
+  'photo-family': async (A) => {
+    const F = (f, ...a) => A.p.evaluate(([f, a]) => window.__dene.fs[f](...a), [f, a]);
+    await A.basla();
+    await A.dugme('#btnFotoBuyuk');
+    await A.fotoSec('#fsSec', require('path').join(__dirname, 'ornek', 'profil.jpg'));
+    await A.dugme('[data-fs-yol=aile]');
+    await A.dugme('[data-fs-aile=kutu]'); await A.bekle(700);
+    // Fotoğraftaki profil (piksel): dış 205..700 × 412..780, iç sağ kenar 668.
+    const sol = (await F('ekran', 205, 780)), sag = (await F('ekran', 700, 412)), ic = (await F('ekran', 668, 596));
+    const kose = async () => { const k = await F('semaKoseleri'); return { x0: Math.min(...k.map((q) => q.x)), x1: Math.max(...k.map((q) => q.x)), y0: Math.min(...k.map((q) => q.y)), y1: Math.max(...k.map((q) => q.y)) }; };
+    const tut = async (h) => (await F('tutamaclar')).harfler.find((q) => q.harf === h);
+    let k = await kose();
+    await A.surukle((k.x0 + k.x1) / 2, (k.y0 + k.y1) / 2, (k.x0 + k.x1) / 2 + sol.x - k.x0, (k.y0 + k.y1) / 2 + sol.y - k.y1, 1000); // gövdeden taşı: sol alt köşe yerine
+    k = await kose(); let t = await tut('A');
+    await A.surukle(t.tut.x, t.tut.y, t.tut.x + sag.x - k.x1, t.tut.y, 900);
+    k = await kose(); t = await tut('B');
+    await A.surukle(t.tut.x, t.tut.y, t.tut.x, t.tut.y + sag.y - k.y0, 900);
+    t = await tut('E');
+    await A.surukle(t.tut.x, t.tut.y, t.tut.x + ic.x - t.uc.x, t.tut.y, 900);
+    k = await kose();
+    if (Math.hypot(sol.x - k.x0, sol.y - k.y1) > 3) await A.surukle((k.x0 + k.x1) / 2, (k.y0 + k.y1) / 2, (k.x0 + k.x1) / 2 + sol.x - k.x0, (k.y0 + k.y1) / 2 + sol.y - k.y1, 800);
+    await A.bekle(800);
+    await A.dugme('#fsAileAktar'); await A.bekle(1500);
+    await A.yaz('[data-olcu="A"]', 40);
+    await A.yaz('[data-olcu="B"]', 30);
+    await A.yaz('[data-olcu="E"]', 3);
+    await A.bekle(1200);
+  },
+  'multi-select': async (A) => {
+    await A.yukle('kutu', 'kutu.stl');
+    await A.katman('silindir', 'silindir.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('[data-mod=katman]');
+    await A.dugme('#btnCoklu');
+    await A.dugme('[aria-label="kutu: seç"]'); // silindir zaten seçili; kutu da eklenir
+    await A.bekle(800);
+    await A.dugme('[data-mod=boyut]');
+    await A.yaz('#girKX', 30);
+    await A.bekle(600);
+    await A.dugme('[data-don-eksen="2"]').catch(() => {});
+    await A.yaz('#girAci', 45);
+    await A.dugme('#btnDondur'); await A.hazir(); await A.bekle(1200);
+    await A.dugme('#btnSigdir'); await A.bekle(800);
+  },
+  'repair': async (A) => {
+    await A.yukle('acik', 'kap.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.surukle(200, 330, 215, 420, 1000); // üstten bak: açık yüz görünür
+    await A.dugme('[data-mod=katman]');
+    await A.dugme('#btnKatOnar'); await A.bekle(1800);
+    await A.dugme('#btnOnar'); await A.hazir(); await A.bekle(1800);
+    await A.dugme('#btnOnarKapat'); await A.bekle(600);
+  },
+  'inch-to-mm': async (A) => {
+    await A.basla();
+    await A.dosyaSec('#btnAcBuyuk', 'incKutu', 'parca.stl');
+    await A.bekle(1800);
+    await A.dugme('#btnIncCevir'); await A.hazir(); await A.bekle(1500);
+    await A.dugme('#btnSigdir'); await A.bekle(800);
+  },
+  'drafts': async (A) => {
+    await A.yukle('flans', 'flans.stl');
+    await A.dugme('#btnSigdir');
+    await A.basla();
+    await A.dugme('#btnAnaSayfa'); await A.bekle(1200);
+    await A.dugme('#taslakKaydet'); await A.bekle(1500);
+    await A.dugme('#btnKayitlar'); await A.bekle(1200);
+    await A.dugme('#taslakListe li button'); await A.bekle(1800);
+  },
 };

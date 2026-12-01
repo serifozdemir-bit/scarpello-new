@@ -53,11 +53,16 @@ Gerekenler: Node, Playwright ve Chromium, `ffmpeg`; yanında `stl-atolyesi` depo
 ```
 node araclar/video/cek.js <stl-atolyesi deposundaki uygulama klasörü>            (bütün dersler)
 node araclar/video/cek.js <stl-atolyesi deposundaki uygulama klasörü> navigate   (tek ders)
+node araclar/video/afis.js            (kapak görselleri ve süreler; ders adı verilirse yalnız o)
 node build.mjs
 ```
 
+Kılavuzdaki ders listesi, Free / Pro ayrımı ve gruplar `build.mjs` içindeki `PLANLAR` dizisindedir; ders adları ve yazılı adımlar
+`kaynak/diller/*.json` içinde `dersler` altındadır. Kapak görselinin videonun neresinden alınacağı `araclar/video/afis.js` içindeki
+`ZAMAN` tablosundadır.
+
 Her dersin adımları `araclar/video/dersler.js` içindedir. Uygulamanın arayüzü değişirse oradaki düğme adları ve dokunma yerleri
-güncellenir. Fotoğraf şeması dersindeki örnek fotoğraf (`araclar/video/ornek/plaka.jpg`) yapay zekâyla üretilmiştir.
+güncellenir. Fotoğraf derslerindeki örnek fotoğraflar (`araclar/video/ornek/plaka.jpg`, `profil.jpg`) yapay zekâyla üretilmiştir.
 
 ## Alan adı
 
