@@ -1,0 +1,114 @@
+{
+  "kod": "en",
+  "ad": "English",
+  "site": {
+    "altbaslik": "A measured STL workshop for Android.",
+    "atla": "Skip to content",
+    "yakinda": "coming soon",
+    "videoYakinda": "video coming soon",
+    "goruntuYakinda": "Screenshot in preparation",
+    "sayfalar": "Pages",
+    "dil": "Language",
+    "belgeler": "Documents",
+    "iletisim": "Contact",
+    "anaSayfa": "home",
+    "gezinme": "Pages",
+    "bulunamadiBaslik": "This page does not exist",
+    "bulunamadiMetin": "The address may have moved, or it never existed.",
+    "bulunamadiBag": "Back to the home page"
+  },
+  "gezin": {
+    "features": "Features",
+    "guide": "Guide",
+    "pricing": "Free and Pro",
+    "atelier": "Atelier",
+    "privacy": "Privacy policy"
+  },
+  "ana": {
+    "baslik": "Scarpello STL Atelier",
+    "tanim": "Open, measure and edit STL files by dimension on Android, and build parts from measurements. No internet needed.",
+    "h1": "An STL workshop on your phone that works by measurement.",
+    "giris": "Open your STL file, measure it, edit it by entering dimensions, and build new parts from a profile and a length. All on the phone, with no internet.",
+    "gorselAlt": "The radius measuring screen in the app",
+    "h2": "Measured, not eyeballed.",
+    "uc": [
+      { "olcu": "R 15.00", "ad": "Measure", "metin": "Distance, angle, radius and section. Every value is on screen, in mm." },
+      { "olcu": "ø 12", "ad": "Edit", "metin": "Holes, chamfers, cuts, push and pull. You type the number; the app never fills one in for you." },
+      { "olcu": "80 × 50 × 20", "ad": "Build", "metin": "Pick a profile, enter a length, and the part is ready. Save its dimensioned views too." }
+    ],
+    "kilavuzBaslik": "A step-by-step guide",
+    "kilavuzMetin": "A short video for each task, with written steps beside it.",
+    "kilavuzBag": "All lessons",
+    "fiyatBaslik": "Viewing and measuring are free.",
+    "fiyatMetin": "Dimensioned editing and part building open with Pro: $3, paid once.",
+    "fiyatBag": "Compare Free and Pro"
+  },
+  "features": {
+    "baslik": "Features",
+    "tanim": "Open and measure STL files, a parts library, a schematic tool and technical views. All offline.",
+    "giris": "Five jobs, all in mm.",
+    "liste": [
+      { "ad": "Open and measure STL", "metin": "Open the file and touch the model. The point snaps to corners and edges.", "alt": "Radius measuring screen",
+        "ozet": [["Measurements", "Distance, angle, face angle, radius"], ["Section", "Section plane and measuring on the section"], ["Unit", "mm; inch to mm conversion"]] },
+      { "ad": "Parts library", "metin": "Pick a profile, type a length, and the 3D part is ready.", "alt": "Parts library screen",
+        "ozet": [["Input", "A dimensioned profile and a length"], ["Output", "STL"]] },
+      { "ad": "Schematic tool", "metin": "Open a photo of the part and draw a dimensioned schematic over it. Dimensions come from your caliper, never from the photo.", "alt": "Schematic over a photo", "ozet": [] },
+      { "ad": "Technical view", "metin": "Collect the dimensioned views of a part on a sheet with a title block.", "alt": "Technical view screen",
+        "ozet": [["Views", "Front, side, top, isometric"], ["Saves as", "PNG and SVG"]] },
+      { "ad": "Offline", "metin": "No internet needed. Your files stay on the phone.", "alt": "Angle measuring screen", "ozet": [] }
+    ]
+  },
+  "guide": {
+    "baslik": "Guide",
+    "tanim": "How to use Scarpello STL Atelier: short videos and written steps.",
+    "giris": "Short videos and written steps. The videos are silent; the explanation is in the steps beside them.",
+    "gruplar": { "baslangic": "Getting started", "olcme": "Measuring", "uretme": "Building parts", "cikti": "Output" },
+    "adimlar": "Steps",
+    "adimYok": "The steps for this lesson are in preparation.",
+    "sonraki": "Next lesson",
+    "oynat": "Play the video"
+  },
+  "dersler": {
+    "open-stl": { "ad": "Opening an STL file", "adimlar": [] },
+    "navigate": { "ad": "Moving around the model", "adimlar": [] },
+    "measure-radius": { "ad": "Measuring a radius and a diameter", "adimlar": ["Touch Measure in the tabs at the bottom.", "Choose R ø as the type.", "Touch a round edge. The radius and the diameter appear on screen.", "Drag the point to correct it."] },
+    "measure-angle": { "ad": "Measuring an angle", "adimlar": [] },
+    "measure-section": { "ad": "Measuring on a section", "adimlar": [] },
+    "part-from-profile": { "ad": "A part from a profile and a length", "adimlar": [] },
+    "photo-schematic": { "ad": "A schematic over a photo", "adimlar": [] },
+    "technical-view": { "ad": "Saving a technical view", "adimlar": [] }
+  },
+  "pricing": {
+    "baslik": "Free and Pro",
+    "tanim": "What is free in Scarpello STL Atelier and what opens with Pro. Pro is a one-time $3.",
+    "giris": "One app. Pro is unlocked inside the app with a single payment; there is no subscription.",
+    "ozellik": "Feature",
+    "free": "Free",
+    "freeAlt": "no charge",
+    "pro": "Pro",
+    "proAlt": "$3, paid once",
+    "var": "included",
+    "yok": "not included",
+    "gruplar": [
+      { "ad": "Viewing and measuring", "satirlar": [["Opening and viewing STL, layers", true], ["Measuring distance, angle, radius", true], ["Section view and measuring on the section", true], ["Scaling by dimension, placing, repair", true]] },
+      { "ad": "Editing by dimension", "satirlar": [["Push / pull a face, hole, fillet / chamfer, cut with a plane", false], ["Union, subtract, intersect", false], ["Dimensioned 2D drawing and solid from a drawing", false]] },
+      { "ad": "Building parts", "satirlar": [["Parts from measurements and the parts library", false], ["Schematic tool over a photo", false], ["Technical view (PNG, SVG)", false]] }
+    ]
+  },
+  "atelier": {
+    "baslik": "Atelier",
+    "tanim": "The story of the name Scarpello, our principles, and how to reach us.",
+    "giris": "Where the name comes from, what we hold to, and how to reach us.",
+    "soz": "Scarpello is Italian for chisel.",
+    "oyku": "It is the everyday form of \"scalpello\". The Turkish word \"iskarpela\" comes from the same root. A chisel is struck to a measure; the app works the same way.",
+    "ilkeler": [["Everything by measure", "Every value is shown in mm and given as a number."], ["You give the number", "The app never fills in a dimension or guesses one."], ["The job ends on the phone", "No internet needed; your files stay with you."]],
+    "iletisimBaslik": "Contact",
+    "iletisimMetin": "Write to us with questions, suggestions and bug reports."
+  },
+  "privacy": {
+    "baslik": "Privacy policy",
+    "tanim": "The privacy policy of Scarpello STL Atelier.",
+    "giris": "This page is in preparation.",
+    "metin": ["The full text of the privacy policy will be here before the app is published in the stores.", "For questions: hello@scarpello.dev"]
+  }
+}

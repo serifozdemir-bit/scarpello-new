@@ -1,0 +1,114 @@
+{
+  "kod": "tr",
+  "ad": "Türkçe",
+  "site": {
+    "altbaslik": "Android için ölçülü STL atölyesi.",
+    "atla": "İçeriğe geç",
+    "yakinda": "yakında",
+    "videoYakinda": "video yakında",
+    "goruntuYakinda": "Görüntü hazırlanıyor",
+    "sayfalar": "Sayfalar",
+    "dil": "Dil",
+    "belgeler": "Belgeler",
+    "iletisim": "İletişim",
+    "anaSayfa": "ana sayfa",
+    "gezinme": "Sayfalar",
+    "bulunamadiBaslik": "Bu sayfa yok",
+    "bulunamadiMetin": "Aradığın adres taşınmış ya da hiç olmamış olabilir.",
+    "bulunamadiBag": "Ana sayfaya dön"
+  },
+  "gezin": {
+    "features": "Özellikler",
+    "guide": "Kılavuz",
+    "pricing": "Free ve Pro",
+    "atelier": "Atölye",
+    "privacy": "Gizlilik politikası"
+  },
+  "ana": {
+    "baslik": "Scarpello STL Atelier",
+    "tanim": "Android'de STL dosyalarını aç, ölç, ölçüyle düzenle ve ölçüden parça üret. İnternet gerekmez.",
+    "h1": "Telefonda, ölçüyle çalışan STL atölyesi.",
+    "giris": "STL dosyanı aç, ölç, ölçü vererek düzenle; kesitten ve boydan yeni parça üret. Hepsi telefonda, internet olmadan.",
+    "gorselAlt": "Uygulamada yarıçap ölçme ekranı",
+    "h2": "Göz kararı değil, ölçü.",
+    "uc": [
+      { "olcu": "R 15,00", "ad": "Ölç", "metin": "Mesafe, açı, yarıçap ve kesit. Her değer ekranda, mm ile." },
+      { "olcu": "ø 12", "ad": "Düzenle", "metin": "Delik, pah, kesme, itme ve çekme. Sayıyı sen yazarsın; uygulama kendiliğinden değer koymaz." },
+      { "olcu": "80 × 50 × 20", "ad": "Üret", "metin": "Kesiti seç, boyu ver; parça hazır. Ölçülü görünüşünü de kaydet." }
+    ],
+    "kilavuzBaslik": "Adım adım kılavuz",
+    "kilavuzMetin": "Her iş için kısa bir video ve yanında yazılı adımlar.",
+    "kilavuzBag": "Bütün dersler",
+    "fiyatBaslik": "Görmek ve ölçmek ücretsiz.",
+    "fiyatMetin": "Ölçülü düzenleme ve parça üretme Pro ile açılır: 3 $, tek seferlik.",
+    "fiyatBag": "Free ve Pro karşılaştırması"
+  },
+  "features": {
+    "baslik": "Özellikler",
+    "tanim": "STL açma ve ölçme, parça kütüphanesi, şema aracı, teknik görünüş. Hepsi çevrimdışı.",
+    "giris": "Beş iş, hepsi mm ile.",
+    "liste": [
+      { "ad": "STL aç ve ölç", "metin": "Dosyayı aç, modele dokun. Nokta köşeye ve kenara yapışır.", "alt": "Yarıçap ölçme ekranı",
+        "ozet": [["Ölçü türleri", "Mesafe, açı, yüz açısı, yarıçap"], ["Kesit", "Kesit düzlemi ve kesitten ölçme"], ["Birim", "mm; inçten mm'ye çevirme"]] },
+      { "ad": "Parça kütüphanesi", "metin": "Kesiti seç, boyu yaz; 3B parça hazır.", "alt": "Parça kütüphanesi ekranı",
+        "ozet": [["Kaynak", "Ölçülü kesit ve boy"], ["Çıktı", "STL"]] },
+      { "ad": "Şema aracı", "metin": "Parçanın fotoğrafını aç, üstüne ölçülü şema çiz. Ölçüler kumpastan gelir, fotoğraftan alınmaz.", "alt": "Fotoğraf üstünde şema ekranı", "ozet": [] },
+      { "ad": "Teknik görünüş", "metin": "Parçanın ölçülü görünüşlerini antetli bir sayfada topla.", "alt": "Teknik görünüş ekranı",
+        "ozet": [["Görünüşler", "Ön, yan, üst, izometrik"], ["Kayıt", "PNG ve SVG"]] },
+      { "ad": "Çevrimdışı", "metin": "İnternet gerekmez. Dosyaların telefonda kalır.", "alt": "Açı ölçme ekranı", "ozet": [] }
+    ]
+  },
+  "guide": {
+    "baslik": "Kılavuz",
+    "tanim": "Scarpello STL Atelier nasıl kullanılır: kısa videolar ve yazılı adımlar.",
+    "giris": "Kısa videolar ve yazılı adımlar. Videolar sessizdir; anlatım yanındaki adımlardadır.",
+    "gruplar": { "baslangic": "Başlangıç", "olcme": "Ölçme", "uretme": "Parça üretme", "cikti": "Çıktı" },
+    "adimlar": "Adımlar",
+    "adimYok": "Bu dersin adımları hazırlanıyor.",
+    "sonraki": "Sonraki ders",
+    "oynat": "Videoyu oynat"
+  },
+  "dersler": {
+    "open-stl": { "ad": "STL dosyası açmak", "adimlar": [] },
+    "navigate": { "ad": "Gezinme ve görünüm", "adimlar": [] },
+    "measure-radius": { "ad": "Yarıçap ve çap ölçmek", "adimlar": ["Alttaki sekmelerden Ölç'e dokun.", "Tür olarak R ø seç.", "Yuvarlak kenara dokun. Yarıçap ve çap ekranda görünür.", "Noktayı sürükleyerek düzelt."] },
+    "measure-angle": { "ad": "Açı ölçmek", "adimlar": [] },
+    "measure-section": { "ad": "Kesitten ölçmek", "adimlar": [] },
+    "part-from-profile": { "ad": "Kesit ve boydan parça", "adimlar": [] },
+    "photo-schematic": { "ad": "Fotoğraf üstünde şema", "adimlar": [] },
+    "technical-view": { "ad": "Teknik görünüş kaydetmek", "adimlar": [] }
+  },
+  "pricing": {
+    "baslik": "Free ve Pro",
+    "tanim": "Scarpello STL Atelier'de neler ücretsiz, neler Pro ile açılır. Pro tek seferlik 3 $.",
+    "giris": "Tek uygulama. Pro uygulamanın içinden, bir kez ödenerek açılır; abonelik yok.",
+    "ozellik": "Özellik",
+    "free": "Free",
+    "freeAlt": "ücretsiz",
+    "pro": "Pro",
+    "proAlt": "3 $, tek seferlik",
+    "var": "var",
+    "yok": "yok",
+    "gruplar": [
+      { "ad": "Görmek ve ölçmek", "satirlar": [["STL açma, görüntüleme, katmanlar", true], ["Mesafe, açı, yarıçap ölçme", true], ["Kesit görünümü ve kesitten ölçme", true], ["Ölçüyle boyutlandırma, yerleştirme, onarım", true]] },
+      { "ad": "Ölçüyle düzenlemek", "satirlar": [["Yüzü it / çek, delik, radyus / pah, düzlemle kes", false], ["Birleştir, çıkar, kesiştir", false], ["Ölçülü 2B çizim ve çizimden katı", false]] },
+      { "ad": "Parça üretmek", "satirlar": [["Ölçüden parça ve parça kütüphanesi", false], ["Fotoğraf üstünde şema aracı", false], ["Teknik görünüş (PNG, SVG)", false]] }
+    ]
+  },
+  "atelier": {
+    "baslik": "Atölye",
+    "tanim": "Scarpello adının öyküsü, ilkelerimiz ve iletişim.",
+    "giris": "Adın nereden geldiği, neye inandığımız, bize nasıl ulaşılır.",
+    "soz": "Scarpello, İtalyanca keski demek.",
+    "oyku": "\"Scalpello\"nun halk ağzındaki biçimi. Türkçedeki \"iskarpela\" aynı kökten gelir. Keski, ölçüye göre vurulur; uygulama da öyle çalışır.",
+    "ilkeler": [["Her şey ölçüyle", "Her değer mm ile görünür ve sayıyla verilir."], ["Sayıyı sen verirsin", "Uygulama kendiliğinden ölçü koymaz, tahmin etmez."], ["İş telefonda biter", "İnternet gerekmez; dosyaların sende kalır."]],
+    "iletisimBaslik": "İletişim",
+    "iletisimMetin": "Soru, öneri ve hata bildirimi için yaz."
+  },
+  "privacy": {
+    "baslik": "Gizlilik politikası",
+    "tanim": "Scarpello STL Atelier gizlilik politikası.",
+    "giris": "Bu sayfa hazırlanıyor.",
+    "metin": ["Uygulama mağazalarda yayına girmeden önce gizlilik politikasının tam metni burada yer alacak.", "Soruların için: hello@scarpello.dev"]
+  }
+}
