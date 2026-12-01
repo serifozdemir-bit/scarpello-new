@@ -67,6 +67,8 @@ async function ac(uygulamaKok, gecici) {
     window.__ornek = {
       // Flanş: 70 × 50 × 6 taban (köşe R 6), ortasında dış çap 30, iç çap 16, 24 mm yüksek göbek.
       flans: () => stl([...prizma(yuvarlakDik(-35, -25, 70, 50, 6, 8), 0, 6), ...boru(0, 0, 15, 8, 6, 24, 64)]),
+      // Destek: eğik payandalı köşe parçası; profil XY düzleminde, kalınlık 30.
+      destek: () => stl(prizma([[0, 0], [60, 0], [60, 10], [25, 10], [10, 40], [0, 40]], 0, 30)),
     };
     // Dokunuş halkası.
     addEventListener('DOMContentLoaded', () => {
@@ -87,6 +89,10 @@ async function ac(uygulamaKok, gecici) {
   const tp = (pts) => pts.map(([x, y], i) => ({ x, y, id: i }));
   const bekle = (ms) => p.waitForTimeout(ms);
   const halka = (x, y, d) => p.evaluate(([x, y, d]) => window.__halka(x, y, d), [x, y, d]);
+  // Yazılımla çizim yavaş olduğu için sürükleme gerçek zamanda uzun sürer; o bölümler kayıtta istenen süreye sıkıştırılır.
+  const simdi = () => (Date.now() - t0) / 1000;
+  const bolumler = []; // { a, b, sure }: [a, b] aralığı "sure" saniyeye iner
+  const hizli = (a, ms) => { const b = simdi(); if (b - a > ms / 1000 + 0.05) bolumler.push({ a, b, sure: ms / 1000 }); };
   const A = {
     p, hata, bekle, t0, baslangic: 0,
     D: (ad, ...a) => p.evaluate(([ad, a]) => window.__dene[ad](...a), [ad, a]),
@@ -100,23 +106,86 @@ async function ac(uygulamaKok, gecici) {
       await bekle(160); await halka(x, y, 'var'); await bekle(220); await halka(x, y, ''); await bekle(650);
     },
     async dugme(secici) {
+      await A.gorunsun(secici);
       const k = await p.locator(secici).first().boundingBox();
       if (!k) throw new Error('düğme görünmüyor: ' + secici);
       await A.dokun(k.x + k.width / 2, k.y + k.height / 2);
     },
+    // Öğe ekranın dışındaysa sayfa yumuşakça kaydırılır.
+    async gorunsun(secici) {
+      const kaydi = await p.locator(secici).first().evaluate((el) => {
+        const k = el.getBoundingClientRect();
+        const alt = document.elementFromPoint(k.left + k.width / 2, Math.min(innerHeight - 1, k.top + k.height / 2));
+        if (k.top >= 60 && k.bottom <= innerHeight - 20 && alt && (alt === el || el.contains(alt) || alt.contains(el))) return false;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return true;
+      });
+      if (kaydi) await bekle(900);
+    },
+    // Kutuya dokunur ve değeri harf harf yazar.
+    async yaz(secici, deger) {
+      await A.dugme(secici);
+      await p.locator(secici).first().fill('');
+      await p.keyboard.type(String(deger), { delay: 140 });
+      await p.locator(secici).first().dispatchEvent('change');
+      await bekle(450);
+    },
     async nokta(x, y, z) { const e = await A.D('ekran', x, y, z); await A.dokun(e.x, e.y); },
     async surukle(x0, y0, x1, y1, ms = 900) {
-      const n = Math.max(8, Math.round(ms / 16));
+      const n = Math.max(8, Math.round(ms / 22));
       await halka(x0, y0, 'var'); await bekle(380); await halka(x0, y0, 'var bas');
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp([[x0, y0]]) });
+      const b0 = simdi();
       for (let i = 1; i <= n; i++) {
         const k = (1 - Math.cos((Math.PI * i) / n)) / 2, x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k;
         await halka(x, y, 'var bas');
-        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: tp([[x, y]]) }); await bekle(16);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: tp([[x, y]]) }); await bekle(6);
       }
+      hizli(b0, ms);
       await bekle(120);
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await halka(x1, y1, 'var'); await bekle(220); await halka(x1, y1, ''); await bekle(500);
+    },
+    // İki parmak: (a0 → a1) ve (b0 → b1) birlikte hareket eder (yaklaştırma, uzaklaştırma, kaydırma).
+    async ikiParmak(a0, a1, b0, b1, ms = 900) {
+      const n = Math.max(8, Math.round(ms / 22));
+      await p.evaluate(() => { if (!document.getElementById('__halka2')) { const h = document.getElementById('__halka').cloneNode(); h.id = '__halka2'; h.style.cssText = getComputedStyle(document.getElementById('__halka')).cssText; document.documentElement.appendChild(h); window.__halka2 = (x, y, g) => { h.style.translate = `${x}px ${y}px`; h.style.opacity = g ? 1 : 0; h.style.scale = g === 2 ? 0.72 : 1; h.style.transition = 'opacity .25s, scale .18s'; }; } });
+      const h2 = (x, y, g) => p.evaluate(([x, y, g]) => window.__halka2(x, y, g), [x, y, g]);
+      await halka(a0[0], a0[1], 'var'); await h2(b0[0], b0[1], 1); await bekle(420);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp([a0, b0]) });
+      const bas = simdi();
+      for (let i = 1; i <= n; i++) {
+        const k = (1 - Math.cos((Math.PI * i) / n)) / 2;
+        const a = [a0[0] + (a1[0] - a0[0]) * k, a0[1] + (a1[1] - a0[1]) * k], c = [b0[0] + (b1[0] - b0[0]) * k, b0[1] + (b1[1] - b0[1]) * k];
+        await halka(a[0], a[1], 'var bas'); await h2(c[0], c[1], 2);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: tp([a, c]) }); await bekle(6);
+      }
+      hizli(bas, ms);
+      await bekle(120);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await halka(a1[0], a1[1], ''); await h2(b1[0], b1[1], 0); await bekle(600);
+    },
+    // Dosya seçme penceresi Android'in kendi ekranıdır, kayda girmez: düğmeye dokunulur, dosya hazır verilir.
+    async dosyaSec(secici, ornek, ad) {
+      const veri = Buffer.from(await p.evaluate((o) => Array.from(new Uint8Array(window.__ornek[o]())), ornek));
+      const bekleyen = p.waitForEvent('filechooser', { timeout: 8000 });
+      await A.dugme(secici);
+      await (await bekleyen).setFiles({ name: ad, mimeType: 'model/stl', buffer: veri });
+      await p.waitForFunction(() => document.getElementById('bildirim').hidden, null, { timeout: 8000 });
+      await bekle(600);
+    },
+    // Denetim: tamamlanmış ölçü sayısı beklenen değilse çekim durur (yanlış video çıkmasın).
+    async say(n, ad) {
+      const o = await A.D('olculer'), tam = o.filter((q) => q.deger !== null && q.deger !== undefined).length;
+      if (tam !== n) throw new Error(`${ad}: ${n} ölçü bekleniyordu, ${tam} var`);
+    },
+    // Uygulama bir işi bitirene kadar bekler (bildirim kapanır).
+    async hazir() { await bekle(300); await p.waitForFunction(() => document.getElementById('bildirim').hidden, null, { timeout: 20000 }).catch(() => {}); },
+    // Fotoğraf seçme de Android'in kendi ekranıdır: düğmeye dokunulur, örnek fotoğraf hazır verilir.
+    async fotoSec(secici, dosya) {
+      const bekleyen = p.waitForEvent('filechooser', { timeout: 8000 });
+      await A.dugme(secici);
+      await (await bekleyen).setFiles(dosya);
+      await bekle(1200);
     },
     async yukle(ornek, ad) {
       await p.evaluate(([o, ad]) => window.__atolye.tampondanYukle(window.__ornek[o](), ad), [ornek, ad]);
@@ -124,13 +193,19 @@ async function ac(uygulamaKok, gecici) {
     },
     async bitir(hedef) {
       await bekle(1400);
-      const sure = (Date.now() - t0) / 1000 - A.baslangic;
+      const son = simdi();
       const v = p.video();
       await ctx.close(); await b.close();
       const ham = await v.path();
       fs.mkdirSync(path.dirname(hedef), { recursive: true });
-      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', A.baslangic.toFixed(2), '-i', ham, '-t', sure.toFixed(2), '-an',
-        '-vf', 'scale=720:-2:flags=lanczos,fps=30', '-c:v', 'libx264', '-profile:v', 'main', '-pix_fmt', 'yuv420p', '-crf', '27', '-preset', 'slow',
+      // Parçalar: normal hızda aralıklar ve sıkıştırılan sürükleme aralıkları, sırayla birleştirilir.
+      const parca = []; let t = A.baslangic;
+      for (const q of bolumler.filter((q) => q.a >= A.baslangic)) { parca.push({ a: t, b: q.a, k: 1 }); parca.push({ a: q.a, b: q.b, k: (q.b - q.a) / q.sure }); t = q.b; }
+      parca.push({ a: t, b: son, k: 1 });
+      const sure = parca.reduce((s, q) => s + (q.b - q.a) / q.k, 0);
+      const suz = parca.map((q, i) => `[0:v]trim=start=${q.a.toFixed(3)}:end=${q.b.toFixed(3)},setpts=(PTS-STARTPTS)/${q.k.toFixed(4)}[v${i}]`).join(';')
+        + `;${parca.map((_, i) => `[v${i}]`).join('')}concat=n=${parca.length}:v=1:a=0,scale=720:-2:flags=lanczos,fps=30[c]`;
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', ham, '-an', '-filter_complex', suz, '-map', '[c]', '-c:v', 'libx264', '-profile:v', 'main', '-pix_fmt', 'yuv420p', '-crf', '27', '-preset', 'slow',
         '-movflags', '+faststart', hedef]);
       fs.rmSync(ham);
       return { sure, kb: Math.round(fs.statSync(hedef).size / 1024), hata };
