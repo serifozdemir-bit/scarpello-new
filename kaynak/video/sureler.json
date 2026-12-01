@@ -1,7 +1,14 @@
 {
  "align-mirror": 15,
+ "boolean": 21,
+ "brush-first": 44,
  "brush-symmetry": 34,
+ "brush-types": 80,
  "drafts": 16,
+ "draw-on-face": 40,
+ "edit-dimensions": 19,
+ "face-to-sketch": 28,
+ "fillet": 27,
  "hole": 23,
  "inch-to-mm": 16,
  "layers": 23,
@@ -10,6 +17,7 @@
  "measure-radius": 11,
  "measure-section": 15,
  "move-rotate": 20,
+ "multi-select": 25,
  "navigate": 18,
  "open-stl": 10,
  "part-from-profile": 28,
@@ -19,6 +27,11 @@
  "push-pull": 28,
  "repair": 22,
  "resize": 17,
+ "revolve": 33,
  "save": 14,
- "technical-view": 27
+ "sketch-pattern": 54,
+ "sketch-to-solid": 31,
+ "sketch-tools": 46,
+ "technical-view": 27,
+ "template": 33
 }
