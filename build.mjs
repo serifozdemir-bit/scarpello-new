@@ -209,7 +209,7 @@ function atolye(dil) {
 function gizlilik(dil) {
   const yol = ['privacy'], t = dil.privacy;
   const govde = `${sayfaBasi(t.baslik, t.giris)}
-<section class="bolum acik"><div class="ic metin">${t.metin.map((p) => `<p>${e(p)}</p>`).join('')}</div></section>`;
+<section class="bolum acik"><div class="ic metin">${t.tarih ? `<p class="tarih">${e(t.tarih)}</p>` : ''}${(t.bolumler || [{ metin: t.metin || [] }]).map((b) => `${b.ad ? `<h2>${e(b.ad)}</h2>` : ''}${b.metin.map((p) => `<p>${e(p)}</p>`).join('')}`).join('')}</div></section>`;
   return [yol, iskelet(dil, yol, { baslik: t.baslik, tanim: t.tanim, govde })];
 }
 

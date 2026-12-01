@@ -107,8 +107,49 @@
   },
   "privacy": {
     "baslik": "Privacy policy",
-    "tanim": "The privacy policy of Scarpello STL Atelier.",
-    "giris": "This page is in preparation.",
-    "metin": ["The full text of the privacy policy will be here before the app is published in the stores.", "For questions: hello@scarpello.dev"]
+    "tanim": "The privacy policy of Scarpello STL Atelier: the app collects no data, and your files stay on your phone.",
+    "giris": "Scarpello STL Atelier collects no data from you. Your files, photos and dimensions stay on your phone.",
+    "tarih": "Effective date: 1 December 2026",
+    "bolumler": [
+      { "ad": "In short", "metin": [
+        "The app has no accounts, shows no ads, and contains no usage counters or tracking tools.",
+        "The files you open, the photos you take and the dimensions you enter never leave your phone; they are not sent to us or to anyone else.",
+        "This policy covers the Scarpello STL Atelier Android app and the scarpello.dev website."
+      ] },
+      { "ad": "What the app can access", "metin": [
+        "Files: the app opens only the file you choose and saves only where you choose. It has no access to the other files on your phone.",
+        "Photos: in the schematic tool you can pick a photo or take one with your phone's camera app. The app itself has no camera permission. The photo is used only on the phone, as the background of the schematic.",
+        "The app does not access your location, contacts, microphone or accounts."
+      ] },
+      { "ad": "What is stored on the phone", "metin": [
+        "Your last session, drafts, templates and settings are kept in the app's own storage on the phone. This data never reaches us.",
+        "It is deleted when you uninstall the app or clear the app's data in your phone's settings. Files you saved yourself (STL, PNG, SVG) stay where you saved them."
+      ] },
+      { "ad": "Buying Pro", "metin": [
+        "Pro is bought through the store you downloaded the app from (Google Play or Huawei AppGallery). The store takes the payment; we never see your card or payment details.",
+        "The app learns from the store only whether Pro is unlocked. In its sales records the store shows us limited information about the order (such as order number, date, country and amount). We use it only for accounting and refunds.",
+        "The store's own handling of your data is governed by the store's privacy policy."
+      ] },
+      { "ad": "This website", "metin": [
+        "scarpello.dev uses no cookies and has no visit counters, ads or forms. Fonts and images are served from the site itself; nothing is loaded from anywhere else.",
+        "The site is hosted on GitHub Pages. Like any web server, GitHub may process technical information such as your IP address in order to deliver the page and for security. We have no access to those records. Details are in GitHub's privacy statement."
+      ] },
+      { "ad": "Email", "metin": [
+        "If you write to us, we receive your email address and what you wrote. We use them only to reply and to fix the problem you reported; we do not share them and we send no marketing mail.",
+        "Our mailbox is with Zoho Mail, in its European Union data centre. If you want your correspondence deleted, just write to us."
+      ] },
+      { "ad": "Children", "metin": [
+        "The app collects personal data from no one, children included."
+      ] },
+      { "ad": "Your rights", "metin": [
+        "We hold no data about you through the app. If you have exchanged email with us, you have the right to ask what we hold from that correspondence, to have it corrected and to have it deleted (including under the GDPR and the Turkish KVKK, as the law where you live provides). Write to the address below."
+      ] },
+      { "ad": "Changes", "metin": [
+        "If a feature that sends data is ever added to the app, it will not work without your explicit consent, and this page will be updated before the feature is released. The date at the top of the page changes with every update."
+      ] },
+      { "ad": "Contact", "metin": [
+        "For any question about privacy: hello@scarpello.dev"
+      ] }
+    ]
   }
 }

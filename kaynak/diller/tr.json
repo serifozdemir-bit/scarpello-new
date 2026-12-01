@@ -107,8 +107,49 @@
   },
   "privacy": {
     "baslik": "Gizlilik politikası",
-    "tanim": "Scarpello STL Atelier gizlilik politikası.",
-    "giris": "Bu sayfa hazırlanıyor.",
-    "metin": ["Uygulama mağazalarda yayına girmeden önce gizlilik politikasının tam metni burada yer alacak.", "Soruların için: hello@scarpello.dev"]
+    "tanim": "Scarpello STL Atelier gizlilik politikası: uygulama senden veri toplamaz, dosyaların telefonunda kalır.",
+    "giris": "Scarpello STL Atelier senden veri toplamaz. Dosyaların, fotoğrafların ve ölçülerin telefonunda kalır.",
+    "tarih": "Yürürlük tarihi: 1 Aralık 2026",
+    "bolumler": [
+      { "ad": "Kısaca", "metin": [
+        "Uygulamada hesap açılmaz, reklam gösterilmez, kullanım sayacı ya da izleme aracı bulunmaz.",
+        "Açtığın dosyalar, çektiğin fotoğraflar ve girdiğin ölçüler telefonundan çıkmaz; bize ya da başka birine gönderilmez.",
+        "Bu politika Scarpello STL Atelier Android uygulamasını ve scarpello.dev sitesini kapsar."
+      ] },
+      { "ad": "Uygulamanın eriştiği şeyler", "metin": [
+        "Dosyalar: uygulama yalnız senin seçtiğin dosyayı açar ve yalnız senin seçtiğin yere kaydeder. Telefonundaki öbür dosyalara erişmez.",
+        "Fotoğraflar: şema aracında bir fotoğraf seçebilir ya da telefonunun kamera uygulamasıyla çekebilirsin. Uygulamanın kendi kamera izni yoktur. Fotoğraf yalnız telefonda, şemanın altlığı olarak kullanılır.",
+        "Uygulama konumuna, rehberine, mikrofonuna ya da hesaplarına erişmez."
+      ] },
+      { "ad": "Telefonda saklananlar", "metin": [
+        "Son çalışman, taslakların, şablonların ve ayarların uygulamanın telefondaki kendi alanında saklanır. Bu veriler bize ulaşmaz.",
+        "Uygulamayı kaldırdığında ya da telefonun ayarlarından uygulama verisini sildiğinde bu veriler silinir. Kendi kaydettiğin dosyalar (STL, PNG, SVG) kaydettiğin yerde kalır."
+      ] },
+      { "ad": "Pro satın alma", "metin": [
+        "Pro, uygulamayı indirdiğin mağaza (Google Play ya da Huawei AppGallery) üzerinden satın alınır. Ödemeyi mağaza alır; kart ve ödeme bilgilerini biz görmeyiz.",
+        "Uygulama mağazadan yalnız Pro'nun açık olup olmadığını öğrenir. Mağaza, satış kayıtlarında bize siparişle ilgili sınırlı bilgi gösterir (sipariş numarası, tarih, ülke ve tutar gibi). Bu bilgiyi yalnız muhasebe ve iade işlemleri için kullanırız.",
+        "Mağazanın kendi veri işlemesi mağazanın gizlilik politikasına bağlıdır."
+      ] },
+      { "ad": "Bu site", "metin": [
+        "scarpello.dev çerez kullanmaz; ziyaret sayacı, reklam ya da form içermez. Yazı tipleri ve görseller sitenin kendisinden yüklenir, başka bir yerden bir şey çağrılmaz.",
+        "Site GitHub Pages üzerinde barınır. Her internet sunucusu gibi GitHub da, sayfayı sana gönderebilmek ve güvenlik için IP adresi gibi teknik bilgileri işleyebilir. Bu kayıtlara biz erişmeyiz. Ayrıntı GitHub'ın gizlilik bildirimindedir."
+      ] },
+      { "ad": "E-posta", "metin": [
+        "Bize yazarsan e-posta adresin ve yazdıkların bize ulaşır. Bunları yalnız sana cevap vermek ve bildirdiğin sorunu çözmek için kullanırız; başkasıyla paylaşmayız, tanıtım postası göndermeyiz.",
+        "Posta kutumuz Zoho Mail'de, Avrupa Birliği'ndeki veri merkezinde durur. Yazışmanın silinmesini istersen bize yazman yeter."
+      ] },
+      { "ad": "Çocuklar", "metin": [
+        "Uygulama kimseden kişisel veri toplamaz; buna çocuklar da dahildir."
+      ] },
+      { "ad": "Hakların", "metin": [
+        "Uygulama üzerinden elimizde sana ait bir veri bulunmaz. Bizimle e-postayla yazıştıysan, bu yazışmayla ilgili bilgi isteme, düzeltme ve sildirme hakkın vardır (KVKK ve GDPR dahil, bulunduğun yerin yasaları ne tanıyorsa). Bunun için aşağıdaki adrese yaz."
+      ] },
+      { "ad": "Değişiklikler", "metin": [
+        "Uygulamaya veri gönderen bir özellik eklenirse, bu özellik senin açık onayın olmadan çalışmaz ve bu sayfa özellik yayına girmeden önce güncellenir. Değişikliklerde sayfanın başındaki tarih yenilenir."
+      ] },
+      { "ad": "İletişim", "metin": [
+        "Gizlilikle ilgili her soru için: hello@scarpello.dev"
+      ] }
+    ]
   }
 }

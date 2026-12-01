@@ -177,3 +177,4 @@ img{max-width:100%}
 .parca{background-image:url("gorsel/parca.webp")}
 .sema{background-image:url("gorsel/sema.webp")}
 @media (max-width:760px){.sag{gap:0 20px}}
+.metin .tarih{color:var(--soluk);font-size:.9rem}
