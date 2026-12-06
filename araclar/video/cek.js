@@ -1,5 +1,5 @@
 // Ders videolarını çeker: node araclar/video/cek.js <stl-atolyesi uygulama klasörü> [ders-adı …]
-// Çıktı: kaynak/video/<ders-adı>.mp4 (sessiz, 720 px genişlik). Sonra `node build.mjs`.
+// Çıktı: docs/video/<ders-adı>.mp4 (sessiz, 720 px genişlik). Sonra `node build.mjs`.
 const path = require('path');
 const os = require('os');
 const fs = require('fs');
@@ -9,7 +9,7 @@ const DERSLER = require('./dersler.js');
 (async () => {
   const [kok, ...istenen] = process.argv.slice(2);
   if (!kok) { console.error('Kullanım: node araclar/video/cek.js <stl-atolyesi uygulama klasörü> [ders-adı …]'); process.exit(1); }
-  const hedefKlasor = path.resolve(__dirname, '..', '..', 'kaynak', 'video');
+  const hedefKlasor = path.resolve(__dirname, '..', '..', 'docs', 'video');
   for (const ad of istenen.length ? istenen : Object.keys(DERSLER)) {
     if (!DERSLER[ad]) { console.error('Böyle bir ders yok: ' + ad); process.exit(1); }
     const gecici = fs.mkdtempSync(path.join(os.tmpdir(), 'ders-'));

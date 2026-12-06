@@ -1,5 +1,5 @@
 // Ders videolarından kapak görseli çıkarır: node araclar/video/afis.js [ders-adı …]
-// Çıktı: kaynak/gorsel/ders/<ders-adı>.webp (videonun bir karesi, 720 px genişlik) ve kaynak/video/sureler.json (saniye). Sonra `node build.mjs`.
+// Çıktı: kaynak/gorsel/ders/<ders-adı>.webp (videonun bir karesi, 720 px genişlik) ve docs/video/sureler.json (saniye). Sonra `node build.mjs`.
 const path = require('path');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
@@ -11,7 +11,7 @@ const ZAMAN = {
   'template': 0.3, 'drafts': 0.95, 'save': 0.2, 'inch-to-mm': 0.95, 'measure-section': 0.6,
 };
 
-const video = path.resolve(__dirname, '..', '..', 'kaynak', 'video');
+const video = path.resolve(__dirname, '..', '..', 'docs', 'video');
 const hedef = path.resolve(__dirname, '..', '..', 'kaynak', 'gorsel', 'ders');
 fs.mkdirSync(hedef, { recursive: true });
 const istenen = process.argv.slice(2);

@@ -12,11 +12,11 @@
 | `kaynak/site.js` | Tepedeki cetvelin sayıları ve sürgüsü. Sayfa içeriği bu betiğe bağlı değildir. |
 | `kaynak/gorsel/` | Amblem, ikonlar ve uygulamadan ekran görüntüleri. |
 | `kaynak/yazi/` | Yazı tipleri (Marcellus, Instrument Sans) ve lisansları (SIL OFL 1.1). |
-| `kaynak/video/` | Ders videoları: `<ders-adı>.mp4` (ör. `measure-radius.mp4`). Dosya varsa ders sayfasında oynatıcı çıkar. |
-| `kaynak/video/tanitim/` | Ana sayfadaki tanıtım videoları: `<ad>-<dil>.mp4` (ör. `tutacak-tr.mp4`), kapakları `kaynak/gorsel/tanitim/<ad>-<dil>.webp` (yoksa `<ad>.webp`). Liste ve videoda kullanılan araçlar `build.mjs` başındaki `TANITIM`'da, yazıları dil dosyasında `ana.tanitim`. Bir dilin dosyası yoksa video o dilde görünmez. |
+| `docs/video/` | Videoların TEK kopyası (depo büyümesin diye `kaynak/`ta durmaz; üretim bu klasörü silmez). Ders videoları: `<ders-adı>.mp4` (ör. `measure-radius.mp4`). Dosya varsa ders sayfasında oynatıcı çıkar. |
+| `docs/video/tanitim/` | Ana sayfadaki tanıtım videoları: `<ad>-<dil>.mp4` (ör. `tutacak-tr.mp4`), kapakları `kaynak/gorsel/tanitim/<ad>-<dil>.webp` (yoksa `<ad>.webp`). Liste ve videoda kullanılan araçlar `build.mjs` başındaki `TANITIM`'da, yazıları dil dosyasında `ana.tanitim`. Bir dilin dosyası yoksa video o dilde görünmez. |
 | `araclar/video/` | Ders videolarını çeken betikler (aşağıda). |
 | `build.mjs` | Sayfaları üretir. Sayfa listesi, ders sırası ve dil sırası bu dosyanın başındadır. |
-| `docs/` | Üretilen site. **Elle düzenlenmez**; her üretimde silinip yeniden yazılır. |
+| `docs/` | Üretilen site. **Elle düzenlenmez**; her üretimde silinip yeniden yazılır (`docs/video/` hariç). |
 
 ## Siteyi yeniden üretmek
 
@@ -42,7 +42,7 @@ sayfalarını üretir ve dil seçiciye ekler. Hintçe ve Çince metinler yayınd
 
 1. `build.mjs` içindeki `DERSLER` listesine satır eklenir (adres adı, grup, görsel).
 2. Her dil dosyasında `dersler` altına aynı adla ders adı ve adımlar yazılır.
-3. Video varsa `kaynak/video/<ders-adı>.mp4` olarak konur (kısa, sessiz ekran kaydı; anlatım yazılı adımlardadır).
+3. Video varsa `docs/video/<ders-adı>.mp4` olarak konur (kısa, sessiz ekran kaydı; anlatım yazılı adımlardadır).
 
 ## Ders videolarını yeniden çekmek
 
