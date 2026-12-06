@@ -140,7 +140,7 @@ function tanitimBolumu(dil, yol) {
     return `<article class="film">
   <div class="perde"><video controls playsinline preload="none"${kapak} aria-label="${e(y.ad)}"><source src="${k}${tanitimVideo(v.ad, dil)}" type="video/mp4"></video><button class="oynat" type="button" hidden aria-label="${e(t.oynat)}: ${e(y.ad)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#efebdd"/></svg></button></div>
   <div class="filmAlt">
-    <div class="metin" style="gap:12px"><h3>${e(y.ad)}</h3><p>${e(y.metin)}</p>${y.not ? `<p class="not">${e(y.not)}</p>` : ''}</div>
+    <div class="metin filmMetin"><h3>${e(y.ad)}</h3><p>${e(y.metin)}</p>${y.not ? `<p class="not">${e(y.not)}</p>` : ''}</div>
     <div><b class="etiket">${e(t.araclar)}</b><ul class="araclar">${v.araclar.map(arac).join('')}</ul></div>
   </div>
 </article>`;
@@ -160,7 +160,7 @@ function anaSayfa(dil) {
     <p>${e(t.giris)}</p>
     <div class="magaza"><span>Google Play<small>${e(dil.site.yakinda)}</small></span><span>AppGallery<small>${e(dil.site.yakinda)}</small></span></div>
   </div>
-  <figure>${telefon('olc', t.gorselAlt)}<figcaption>${e(t.uc[0].olcu)} · ø 30${dil.kod === 'en' ? '.' : ','}00 mm</figcaption></figure>
+  <figure>${telefon('olc', t.gorselAlt)}<figcaption>${e(t.uc[0].olcu)} · ø 30${dil.kod === 'tr' ? ',' : '.'}00 mm</figcaption></figure>
 </div></section>
 ${tanitimBolumu(dil, yol)}<section class="bolum acik"><div class="ic">
   <h2>${e(t.h2)}</h2>

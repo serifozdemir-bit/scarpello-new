@@ -209,3 +209,4 @@ img{max-width:100%}
 .perde .oynat svg{width:30px;height:30px;margin-left:5px}
 .perde .oynat:hover,.perde .oynat:focus-visible{background:rgba(12,23,19,.95);outline:2px solid var(--pirinc);outline-offset:3px}
 @media (max-width:760px){.perde .oynat{width:64px;height:64px}.perde .oynat svg{width:24px;height:24px}}
+.filmAlt .filmMetin{gap:12px}
