@@ -1,4 +1,5 @@
-// Ders videolarından kapak görseli çıkarır: node araclar/video/afis.js [ders-adı …]
+// Ders videolarından kapak görseli çıkarır: [HEDEF=<klasör>] node araclar/video/afis.js [ders-adı …]
+// HEDEF verilirse videolar oradan okunur, kapaklar (<ders-adı>.webp) ve sureler.json da oraya yazılır (dil klasörü düzeni).
 // Çıktı: kaynak/gorsel/ders/<ders-adı>.webp (videonun bir karesi, 720 px genişlik) ve kaynak/video/sureler.json (saniye). Sonra `node build.mjs`.
 const path = require('path');
 const fs = require('fs');
@@ -11,8 +12,8 @@ const ZAMAN = {
   'template': 0.3, 'drafts': 0.95, 'save': 0.2, 'inch-to-mm': 0.95, 'measure-section': 0.6,
 };
 
-const video = path.resolve(__dirname, '..', '..', 'kaynak', 'video');
-const hedef = path.resolve(__dirname, '..', '..', 'kaynak', 'gorsel', 'ders');
+const video = process.env.HEDEF ? path.resolve(process.env.HEDEF) : path.resolve(__dirname, '..', '..', 'kaynak', 'video');
+const hedef = process.env.HEDEF ? path.resolve(process.env.HEDEF) : path.resolve(__dirname, '..', '..', 'kaynak', 'gorsel', 'ders');
 fs.mkdirSync(hedef, { recursive: true });
 const istenen = process.argv.slice(2);
 const dersler = istenen.length ? istenen : fs.readdirSync(video).filter((d) => d.endsWith('.mp4')).map((d) => d.slice(0, -4)).sort();

@@ -5,13 +5,18 @@ const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
+const YAZILAR = require('./yazilar.js');
 
+// Çekim dili: DIL ortam değişkeni (en, tr, hi, zh-Hans). Uygulama dili localStorage 'dil' kaydından ve tarayıcı dilinden seçer.
+const YEREL = { en: 'en-US', tr: 'tr-TR', hi: 'hi-IN', 'zh-Hans': 'zh-CN' };
+const DIL = process.env.DIL || 'tr';
+if (!YEREL[DIL]) throw new Error('DIL şunlardan biri olmalı: ' + Object.keys(YEREL).join(', '));
 const EN = 400, BOY = 820; // CSS pikseli; site oynatıcısının oranı 440/902 ile aynı
 
 async function ac(uygulamaKok, gecici) {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await b.newContext({
-    viewport: { width: EN * 2, height: BOY * 2 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, locale: 'tr-TR',
+    viewport: { width: EN * 2, height: BOY * 2 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, locale: YEREL[DIL],
     recordVideo: { dir: gecici, size: { width: EN * 2, height: BOY * 2 } },
   });
   // Ekran kaydı CSS pikseliyle alınır; net görüntü için sayfa 2 kat büyütülür (aşağıdaki viewport satırı) ve
@@ -23,6 +28,7 @@ async function ac(uygulamaKok, gecici) {
   const yeni = html.replace(/<meta name="viewport"[^>]*>/, `<meta name="viewport" content="width=${EN}, initial-scale=2, minimum-scale=2, maximum-scale=2, user-scalable=no">`);
   if (yeni === html) throw new Error('viewport satırı bulunamadı');
   fs.writeFileSync(sayfa, yeni);
+  await ctx.addInitScript((d) => { try { localStorage.setItem('dil', d); } catch (e) {} }, DIL);
   await ctx.addInitScript(() => {
     Object.defineProperty(window, 'devicePixelRatio', { get: () => 2 });
     // İkili STL yazıcı ve örnek parçalar.
@@ -106,6 +112,9 @@ async function ac(uygulamaKok, gecici) {
   const t0 = Date.now();
   await p.goto(`file://${www}/index.html?koru=1`);
   await p.evaluate(() => localStorage.clear());
+  // Dil denetimi: arayüz beklenen dilde açılmadıysa çekim durur (yanlış dilde video çıkmasın).
+  const dilVar = await p.evaluate(() => document.documentElement.lang);
+  if (dilVar !== DIL) { await ctx.close().catch(() => {}); await b.close().catch(() => {}); throw new Error(`arayüz dili ${dilVar}, beklenen ${DIL}`); }
   const cdp = await ctx.newCDPSession(p);
   const tp = (pts) => pts.map(([x, y], i) => ({ x, y, id: i }));
   const bekle = (ms) => p.waitForTimeout(ms);
@@ -115,7 +124,9 @@ async function ac(uygulamaKok, gecici) {
   const bolumler = []; // { a, b, sure }: [a, b] aralığı "sure" saniyeye iner
   const hizli = (a, ms) => { const b = simdi(); if (b - a > ms / 1000 + 0.05) bolumler.push({ a, b, sure: ms / 1000 }); };
   const A = {
-    p, hata, bekle, t0, baslangic: 0,
+    p, hata, bekle, t0, baslangic: 0, dil: DIL,
+    // Derste elle yazılan metin, çekim dilinde (yazilar.js).
+    metin: (ad) => { const m = YAZILAR[ad]; if (!m || !m[DIL]) throw new Error('yazilar.js: ' + ad + ' / ' + DIL + ' yok'); return m[DIL]; },
     D: (ad, ...a) => p.evaluate(([ad, a]) => window.__dene[ad](...a), [ad, a]),
     // Kaydın kullanılacak kısmı buradan başlar (yükleme ve hazırlık kesilir).
     async basla() { await bekle(500); A.baslangic = (Date.now() - t0) / 1000; await bekle(900); },
@@ -160,6 +171,23 @@ async function ac(uygulamaKok, gecici) {
         const k = (1 - Math.cos((Math.PI * i) / n)) / 2, x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k;
         await halka(x, y, 'var bas');
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: tp([[x, y]]) }); await bekle(6);
+      }
+      hizli(b0, ms);
+      await bekle(120);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await halka(x1, y1, 'var'); await bekle(220); await halka(x1, y1, ''); await bekle(500);
+    },
+    // Fırça sürüşü: adımlar eşit ve en az 5 px (fırça 4 px'ten kısa adımı darbe saymaz; kosinüs yumuşatması uçlarda adımı küçültür).
+    // Kayıtta "ms" süresine sıkıştırılır.
+    async fircaSur(x0, y0, x1, y1, ms = 1200) {
+      const n = Math.max(2, Math.floor(Math.hypot(x1 - x0, y1 - y0) / 5));
+      await halka(x0, y0, 'var'); await bekle(380); await halka(x0, y0, 'var bas');
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: tp([[x0, y0]]) });
+      const b0 = simdi();
+      for (let i = 1; i <= n; i++) {
+        const k = i / n, x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k;
+        await halka(x, y, 'var bas');
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: tp([[x, y]]) }); await bekle(30);
       }
       hizli(b0, ms);
       await bekle(120);
@@ -269,6 +297,8 @@ async function ac(uygulamaKok, gecici) {
       await p.evaluate(([o, ad]) => window.__atolye.tampondanYukle(window.__ornek[o](), ad), [ornek, ad]);
       await p.waitForFunction(() => document.getElementById('bildirim').hidden, null, { timeout: 8000 });
     },
+    // Bozulan çekimde tarayıcıyı kapatır (video yazılmaz).
+    async kapat() { await ctx.close().catch(() => {}); await b.close().catch(() => {}); },
     async bitir(hedef) {
       await bekle(1400);
       const son = simdi();
@@ -299,4 +329,4 @@ async function ac(uygulamaKok, gecici) {
   };
   return A;
 }
-module.exports = { ac };
+module.exports = { ac, DIL };
