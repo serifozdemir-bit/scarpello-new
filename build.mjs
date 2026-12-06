@@ -134,7 +134,9 @@ function tanitimBolumu(dil, yol) {
   if (!filmler.length) return '';
   const film = (v) => {
     const y = t.videolar[v.ad];
-    const kapak = existsSync(join(KAYNAK, 'gorsel', 'tanitim', v.ad + '.webp')) ? ` poster="${k}gorsel/tanitim/${v.ad}.webp"` : '';
+    // Kapak: önce dile özel (<ad>-<dil>.webp, ör. sloganlı kapanış kartı), yoksa ortak (<ad>.webp).
+    const kapakAdi = [`${v.ad}-${dil.kod}`, v.ad].find((a) => existsSync(join(KAYNAK, 'gorsel', 'tanitim', a + '.webp')));
+    const kapak = kapakAdi ? ` poster="${k}gorsel/tanitim/${kapakAdi}.webp"` : '';
     const arac = (slug) => { const d = DERSLER.find((x) => x.slug === slug);
       return `<li><a href="${k}${adres(dil, ['guide', slug])}">${e(dil.dersler[slug].ad)}</a>${d.plan === 'pro' ? `<i class="pro">${e(g.planlar.pro.ad)}</i>` : ''}</li>`; };
     return `<article class="film">
