@@ -391,7 +391,7 @@ module.exports = {
     await A.dugme('#btnSigdir');
     await A.basla();
     await A.dugme('[data-mod=katman]');
-    await A.dugme('#katmanListe >> text=kutu'); // hedef: kutu
+    await A.dugme('#katmanListe >> text=' + A.parcaAdi('kutu')); // hedef: kutu (adı çekim dilinde)
     await A.dugme('#btnKatIslem');
     await A.dugme('[data-islem="cikar"]');
     await A.bekle(700);
@@ -515,7 +515,7 @@ module.exports = {
     await A.yaz('#sbBoy', 200);
     await A.dugme('[data-durus=yatik]');
     await A.dugme('#sbSablon');
-    await A.yaz('#sablonAd', 'Boru 32');
+    await A.yaz('#sablonAd', A.metin('sablonAd'));
     await A.dugme('#sablonKaydet'); await A.bekle(1200);
     await A.dugme('#sbVazgec'); await A.bekle(500);
     await A.dugme('#sbOnayEvet').catch(() => {});

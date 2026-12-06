@@ -126,6 +126,10 @@ async function ac(uygulamaKok, gecici) {
   const A = {
     p, hata, bekle, t0, baslangic: 0, dil: DIL,
     // Derste elle yazılan metin, çekim dilinde (yazilar.js).
+    // Örnek dosya adı çekim dilinde: 'flans.stl' → 'flange.stl' (yazilar.js 'dosya:flans').
+    dosyaAdi: (ad) => { const k = ad.replace(/\.stl$/i, ''); return A.metin('dosya:' + k) + '.stl'; },
+    // Parça adı (uzantısız), listede aramak için.
+    parcaAdi: (k) => A.metin('dosya:' + k),
     metin: (ad) => { const m = YAZILAR[ad]; if (!m || !m[DIL]) throw new Error('yazilar.js: ' + ad + ' / ' + DIL + ' yok'); return m[DIL]; },
     D: (ad, ...a) => p.evaluate(([ad, a]) => window.__dene[ad](...a), [ad, a]),
     // Kaydın kullanılacak kısmı buradan başlar (yükleme ve hazırlık kesilir).
@@ -241,7 +245,7 @@ async function ac(uygulamaKok, gecici) {
       const veri = Buffer.from(await p.evaluate((o) => Array.from(new Uint8Array(window.__ornek[o]())), ornek));
       const bekleyen = p.waitForEvent('filechooser', { timeout: 8000 });
       await A.dugme(secici);
-      await (await bekleyen).setFiles({ name: ad, mimeType: 'model/stl', buffer: veri });
+      await (await bekleyen).setFiles({ name: A.dosyaAdi(ad), mimeType: 'model/stl', buffer: veri });
       await p.waitForFunction(() => document.getElementById('bildirim').hidden, null, { timeout: 8000 });
       await bekle(600);
     },
@@ -290,11 +294,11 @@ async function ac(uygulamaKok, gecici) {
       await bekle(600);
     },
     async katman(ornek, ad) {
-      await p.evaluate(([o, ad]) => window.__atolye.katmanYukle(window.__ornek[o](), ad), [ornek, ad]);
+      await p.evaluate(([o, ad]) => window.__atolye.katmanYukle(window.__ornek[o](), ad), [ornek, A.dosyaAdi(ad)]);
       await p.waitForFunction(() => document.getElementById('bildirim').hidden, null, { timeout: 8000 });
     },
     async yukle(ornek, ad) {
-      await p.evaluate(([o, ad]) => window.__atolye.tampondanYukle(window.__ornek[o](), ad), [ornek, ad]);
+      await p.evaluate(([o, ad]) => window.__atolye.tampondanYukle(window.__ornek[o](), ad), [ornek, A.dosyaAdi(ad)]);
       await p.waitForFunction(() => document.getElementById('bildirim').hidden, null, { timeout: 8000 });
     },
     // Bozulan çekimde tarayıcıyı kapatır (video yazılmaz).
