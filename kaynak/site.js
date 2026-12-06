@@ -28,3 +28,18 @@
   sayilar();
   olc();
 })();
+
+// Ana sayfadaki tanıtım videoları: sağ alttaki büyük düğme (kapaktaki yazıyı örtmesin) videoyu oynatır (ses açık). Betik çalışmazsa oynatıcının kendi düğmeleri kalır.
+(function () {
+  var perdeler = document.querySelectorAll('.perde');
+  for (var i = 0; i < perdeler.length; i++) (function (perde) {
+    var video = perde.querySelector('video'), dugme = perde.querySelector('.oynat');
+    if (!video || !dugme) return;
+    // Kapakta tek düğme görünsün: oynatıcının kendi çubuğu oynatma başlayınca açılır.
+    video.controls = false;
+    dugme.hidden = false;
+    dugme.addEventListener('click', function () { video.muted = false; var s = video.play(); if (s && s.catch) s.catch(function () {}); });
+    video.addEventListener('play', function () { dugme.hidden = true; video.controls = true; });
+    video.addEventListener('ended', function () { dugme.hidden = false; video.controls = false; });
+  })(perdeler[i]);
+})();

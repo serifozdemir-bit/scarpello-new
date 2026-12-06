@@ -30,6 +30,19 @@
     "h1": "An STL workshop on your phone that works by measurement.",
     "giris": "Open your STL file, measure it, edit it by entering dimensions, and build new parts from a profile and a length. All on the phone, with no internet.",
     "gorselAlt": "The radius measuring screen in the app",
+    "tanitim": {
+      "baslik": "The missing piece",
+      "metin": "Short films: an everyday need, a measurement taken with calipers and a part drawn in the app.",
+      "araclar": "Tools used in the video",
+      "oynat": "Play video",
+      "videolar": {
+        "tutacak": {
+          "ad": "Phone holder",
+          "metin": "The phone has nowhere to sit in the car. The air vent louvre is measured with calipers, the holder is drawn to size in the app, then printed and mounted.",
+          "not": "The dimensions in the video are illustrative."
+        }
+      }
+    },
     "h2": "Measured, not eyeballed.",
     "uc": [
       { "olcu": "R 15.00", "ad": "Measure", "metin": "Distance, angle, radius and section. Every value is on screen, in mm." },

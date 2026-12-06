@@ -39,6 +39,12 @@ const PLANLAR = [
 const DERSLER = PLANLAR.flatMap((q) => q.gruplar.flatMap(([grup, liste]) => liste.map((slug) => ({ slug, plan: q.plan, grup }))));
 const OZELLIK_GORSEL = ['olc', 'parca', 'sema', 'teknik', null];
 const ANA_DERSLER = ['measure-radius', 'part-from-profile', 'brush-types'];
+// Tanıtım videoları (ana sayfa): kaynak/video/tanitim/<ad>-<dil>.mp4, kapak kaynak/gorsel/tanitim/<ad>.webp.
+// Bir dilin dosyası yoksa o video o dilin sayfasında hiç görünmez. araclar: videoda kullanılan araçların ders adları.
+const TANITIM = [
+  { ad: 'tutacak', araclar: ['sketch-tools', 'sketch-to-solid', 'boolean', 'move-rotate', 'fillet'] },
+];
+const tanitimVideo = (ad, dil) => `video/tanitim/${ad}-${dil.kod}.mp4`;
 
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const gorselVar = (ad) => ad && existsSync(join(KAYNAK, 'gorsel', ad + '.webp'));
@@ -122,6 +128,32 @@ ${govde}
 
 const sayfaBasi = (h1, giris, on = '') => `<section class="sayfa-bas"><div class="ic">${on}<h1>${e(h1)}</h1>${giris ? `<p>${e(giris)}</p>` : ''}</div></section>`;
 
+function tanitimBolumu(dil, yol) {
+  const k = kokten(dil, yol), t = dil.ana.tanitim, g = dil.guide;
+  const filmler = TANITIM.filter((v) => existsSync(join(KAYNAK, tanitimVideo(v.ad, dil))) && t.videolar[v.ad]);
+  if (!filmler.length) return '';
+  const film = (v) => {
+    const y = t.videolar[v.ad];
+    // Kapak: önce dile özel (<ad>-<dil>.webp, ör. sloganlı kapanış kartı), yoksa ortak (<ad>.webp).
+    const kapakAdi = [`${v.ad}-${dil.kod}`, v.ad].find((a) => existsSync(join(KAYNAK, 'gorsel', 'tanitim', a + '.webp')));
+    const kapak = kapakAdi ? ` poster="${k}gorsel/tanitim/${kapakAdi}.webp"` : '';
+    const arac = (slug) => { const d = DERSLER.find((x) => x.slug === slug);
+      return `<li><a href="${k}${adres(dil, ['guide', slug])}">${e(dil.dersler[slug].ad)}</a>${d.plan === 'pro' ? `<i class="pro">${e(g.planlar.pro.ad)}</i>` : ''}</li>`; };
+    return `<article class="film">
+  <div class="perde"><video controls playsinline preload="none"${kapak} aria-label="${e(y.ad)}"><source src="${k}${tanitimVideo(v.ad, dil)}" type="video/mp4"></video><button class="oynat" type="button" hidden aria-label="${e(t.oynat)}: ${e(y.ad)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#efebdd"/></svg></button></div>
+  <div class="filmAlt">
+    <div class="metin filmMetin"><h3>${e(y.ad)}</h3><p>${e(y.metin)}</p>${y.not ? `<p class="not">${e(y.not)}</p>` : ''}</div>
+    <div><b class="etiket">${e(t.araclar)}</b><ul class="araclar">${v.araclar.map(arac).join('')}</ul></div>
+  </div>
+</article>`;
+  };
+  return `<section class="bolum acik tanitim"><div class="ic">
+  <div class="baslikSatir"><h2>${e(t.baslik)}</h2><p>${e(t.metin)}</p></div>
+  ${filmler.map(film).join('\n')}
+</div></section>
+`;
+}
+
 function anaSayfa(dil) {
   const yol = [], t = dil.ana, k = kokten(dil, yol);
   const govde = `<section class="kahraman"><div class="ic">
@@ -130,9 +162,9 @@ function anaSayfa(dil) {
     <p>${e(t.giris)}</p>
     <div class="magaza"><span>Google Play<small>${e(dil.site.yakinda)}</small></span><span>AppGallery<small>${e(dil.site.yakinda)}</small></span></div>
   </div>
-  <figure>${telefon('olc', t.gorselAlt)}<figcaption>${e(t.uc[0].olcu)} · ø 30${dil.kod === 'en' ? '.' : ','}00 mm</figcaption></figure>
+  <figure>${telefon('olc', t.gorselAlt)}<figcaption>${e(t.uc[0].olcu)} · ø 30${dil.kod === 'tr' ? ',' : '.'}00 mm</figcaption></figure>
 </div></section>
-<section class="bolum acik"><div class="ic">
+${tanitimBolumu(dil, yol)}<section class="bolum acik"><div class="ic">
   <h2>${e(t.h2)}</h2>
   <ul class="uc">${t.uc.map((u) => `<li><span class="olcu">${e(u.olcu)}</span><h3>${e(u.ad)}</h3><p>${e(u.metin)}</p></li>`).join('')}</ul>
   <p style="margin-top:36px"><a class="bag" href="${k}${adres(dil, ['features'])}">${e(dil.gezin.features)}</a></p>
