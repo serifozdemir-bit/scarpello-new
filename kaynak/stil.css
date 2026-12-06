@@ -210,3 +210,8 @@ img{max-width:100%}
 .perde .oynat:hover,.perde .oynat:focus-visible{background:rgba(12,23,19,.95);outline:2px solid var(--pirinc);outline-offset:3px}
 @media (max-width:760px){.perde .oynat{width:46px;height:46px}.perde .oynat svg{width:18px;height:18px;margin-left:3px}}
 .filmAlt .filmMetin{gap:12px}
+/* ---- Hintçe ve Çince: Marcellus ve Instrument Sans bu harfleri içermez; telefonun kendi Noto yazı tipleri kullanılır (dışarıdan yükleme yok) ---- */
+:lang(hi){--baslik:"Noto Serif Devanagari","Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari","Marcellus",serif;--govde:"Instrument Sans","Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari",system-ui,sans-serif}
+:lang(zh-Hans){--baslik:"Marcellus","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC",serif;--govde:"Instrument Sans","Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+:lang(hi) body,:lang(zh-Hans) body{line-height:1.75}
+:lang(zh-Hans) .etiket,:lang(hi) .etiket{letter-spacing:.02em}
