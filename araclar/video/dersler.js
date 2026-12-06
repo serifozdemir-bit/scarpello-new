@@ -1,7 +1,9 @@
 // Her ders, sitedeki yazılı adımların aynısını uygulamada oynatır. A: ortak.js'teki yardımcılar.
 // Fırça derslerinin kayıt dışı hazırlığı: örnek küre, iki parmakla yaklaştırma; hazir verilirse fırça aracına girilir (sik: önce sıklaştır).
-async function fircaOrnek(A, hazir, sik = true) {
+async function fircaOrnek(A, hazir, sik = true, onden = false) {
   await A.p.tap('#btnOrnek'); await A.hazir();
+  // onden: kamera Z çevresinde döndürülüp önden bakılır; X ekranda yatay olur, simetri düzlemi (X = 0) ekranın ortasında dik durur.
+  if (onden) await A.surukle(200, 600, 280, 600, 400);
   await A.ikiParmak([170, 380], [150, 360], [230, 440], [250, 460], 600); // ~1,6 kat
   if (hazir !== undefined) await A.fircaHazirla(hazir && sik);
 }
@@ -304,7 +306,7 @@ module.exports = {
     await A.cevirGoster();
   },
   'brush-symmetry': async (A) => {
-    await fircaOrnek(A, false);
+    await fircaOrnek(A, false, true, true);
     await A.kaydirici('#fircaBoy', 16); await A.kaydirici('#fircaGuc', 50);
     await A.basla();
     await A.dugme('#btnSimetri');
