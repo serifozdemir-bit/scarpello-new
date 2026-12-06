@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 const KOK = dirname(fileURLToPath(import.meta.url));
 const KAYNAK = join(KOK, 'kaynak');
 const CIKTI = join(KOK, 'docs');
+// Videolar depoda tek kopya durur: docs/video/ (yayınlanan klasör). Üretim bu klasörü silmez, yalnız okur.
+const VIDEO = join(CIKTI, 'video');
 const ALAN = 'https://scarpello.dev';
 const POSTA = 'hello@scarpello.dev';
 
@@ -20,7 +22,7 @@ const diller = DIL_SIRASI.filter((k) => existsSync(join(KAYNAK, 'diller', k + '.
   .map((k) => JSON.parse(readFileSync(join(KAYNAK, 'diller', k + '.json'), 'utf8')));
 
 // Dersler: sıra, plan (free / pro) ve grup dilden bağımsızdır; adlar ve adımlar dil dosyasındadır.
-// video: kaynak/video/<slug>.mp4 varsa oynatıcıya konur, yoksa "video yakında" görünür.
+// video: docs/video/<slug>.mp4 varsa oynatıcıya konur, yoksa "video yakında" görünür.
 // afiş: kaynak/gorsel/ders/<slug>.webp (video çekilirken kendiliğinden üretilir).
 const PLANLAR = [
   { plan: 'free', gruplar: [
@@ -39,7 +41,7 @@ const PLANLAR = [
 const DERSLER = PLANLAR.flatMap((q) => q.gruplar.flatMap(([grup, liste]) => liste.map((slug) => ({ slug, plan: q.plan, grup }))));
 const OZELLIK_GORSEL = ['olc', 'parca', 'sema', 'teknik', null];
 const ANA_DERSLER = ['measure-radius', 'part-from-profile', 'brush-types'];
-// Tanıtım videoları (ana sayfa): kaynak/video/tanitim/<ad>-<dil>.mp4, kapak kaynak/gorsel/tanitim/<ad>.webp.
+// Tanıtım videoları (ana sayfa): docs/video/tanitim/<ad>-<dil>.mp4, kapak kaynak/gorsel/tanitim/<ad>.webp.
 // Bir dilin dosyası yoksa o video o dilin sayfasında hiç görünmez. araclar: videoda kullanılan araçların ders adları.
 const TANITIM = [
   { ad: 'tutacak', araclar: ['sketch-tools', 'sketch-to-solid', 'boolean', 'move-rotate', 'fillet'] },
@@ -48,7 +50,7 @@ const tanitimVideo = (ad, dil) => `video/tanitim/${ad}-${dil.kod}.mp4`;
 
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const gorselVar = (ad) => ad && existsSync(join(KAYNAK, 'gorsel', ad + '.webp'));
-const videoVar = (slug) => existsSync(join(KAYNAK, 'video', slug + '.mp4'));
+const videoVar = (slug) => existsSync(join(VIDEO, slug + '.mp4'));
 
 // Bir sayfanın adresi: dil + yol parçaları. Örnek: ('tr', ['guide','measure-radius']) → tr/guide/measure-radius/
 const klasor = (dil, yol) => [...(dil.kod === diller[0].kod ? [] : [dil.kod]), ...yol];
@@ -60,7 +62,7 @@ function telefon(sinif, alt) {
   return `<div class="tel ${sinif}" role="img" aria-label="${e(alt)}"></div>`;
 }
 // Video süreleri (saniye): araclar/video/afis.js yazar.
-const SURELER = existsSync(join(KAYNAK, 'video', 'sureler.json')) ? JSON.parse(readFileSync(join(KAYNAK, 'video', 'sureler.json'), 'utf8')) : {};
+const SURELER = existsSync(join(VIDEO, 'sureler.json')) ? JSON.parse(readFileSync(join(VIDEO, 'sureler.json'), 'utf8')) : {};
 const sureYazi = (sn) => `${Math.floor(sn / 60)}:${String(Math.round(sn % 60)).padStart(2, '0')}`;
 const afisVar = (slug) => existsSync(join(KAYNAK, 'gorsel', 'ders', slug + '.webp'));
 function afis(k, slug) {
@@ -130,7 +132,7 @@ const sayfaBasi = (h1, giris, on = '') => `<section class="sayfa-bas"><div class
 
 function tanitimBolumu(dil, yol) {
   const k = kokten(dil, yol), t = dil.ana.tanitim, g = dil.guide;
-  const filmler = TANITIM.filter((v) => existsSync(join(KAYNAK, tanitimVideo(v.ad, dil))) && t.videolar[v.ad]);
+  const filmler = TANITIM.filter((v) => existsSync(join(CIKTI, tanitimVideo(v.ad, dil))) && t.videolar[v.ad]);
   if (!filmler.length) return '';
   const film = (v) => {
     const y = t.videolar[v.ad];
@@ -257,8 +259,8 @@ function gizlilik(dil) {
 }
 
 // ---- üretim ----
-rmSync(CIKTI, { recursive: true, force: true });
 mkdirSync(CIKTI, { recursive: true });
+for (const ad of readdirSync(CIKTI)) if (ad !== 'video') rmSync(join(CIKTI, ad), { recursive: true, force: true });
 let sayi = 0;
 for (const dil of diller) {
   const sayfalar = [anaSayfa(dil), ozellikler(dil), kilavuz(dil), ...DERSLER.map((d, i) => ders(dil, d, i)), fiyat(dil), atolye(dil), gizlilik(dil)];
@@ -280,7 +282,7 @@ for (const dil of diller) {
   writeFileSync(join(CIKTI, '404.html'), html);
 }
 for (const d of ['stil.css', 'site.js']) cpSync(join(KAYNAK, d), join(CIKTI, d));
-for (const d of ['gorsel', 'yazi', 'video']) if (existsSync(join(KAYNAK, d))) cpSync(join(KAYNAK, d), join(CIKTI, d), { recursive: true });
+for (const d of ['gorsel', 'yazi']) if (existsSync(join(KAYNAK, d))) cpSync(join(KAYNAK, d), join(CIKTI, d), { recursive: true });
 writeFileSync(join(CIKTI, 'CNAME'), 'scarpello.dev\n');
 writeFileSync(join(CIKTI, '.nojekyll'), '');
 writeFileSync(join(CIKTI, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ALAN}/sitemap.xml\n`);
