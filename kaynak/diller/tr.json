@@ -30,6 +30,19 @@
     "h1": "Telefonda, ölçüyle çalışan STL atölyesi.",
     "giris": "STL dosyanı aç, ölç, ölçü vererek düzenle; kesitten ve boydan yeni parça üret. Hepsi telefonda, internet olmadan.",
     "gorselAlt": "Uygulamada yarıçap ölçme ekranı",
+    "tanitim": {
+      "baslik": "Eksik parça",
+      "metin": "Kısa filmler: günlük bir ihtiyaç, kumpasla alınan ölçü ve uygulamada çizilen parça.",
+      "araclar": "Videoda kullanılan araçlar",
+      "oynat": "Videoyu oynat",
+      "videolar": {
+        "tutacak": {
+          "ad": "Telefon tutacağı",
+          "metin": "Telefon arabada bir yere sabitlenemiyor. Havalandırma kanadı kumpasla ölçülüyor, tutacak uygulamada ölçüyle çiziliyor, basılıp takılıyor.",
+          "not": "Videodaki ölçüler temsilidir."
+        }
+      }
+    },
     "h2": "Göz kararı değil, ölçü.",
     "uc": [
       { "olcu": "R 15,00", "ad": "Ölç", "metin": "Mesafe, açı, yarıçap ve kesit. Her değer ekranda, mm ile." },

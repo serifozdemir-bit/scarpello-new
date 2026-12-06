@@ -13,6 +13,7 @@
 | `kaynak/gorsel/` | Amblem, ikonlar ve uygulamadan ekran görüntüleri. |
 | `kaynak/yazi/` | Yazı tipleri (Marcellus, Instrument Sans) ve lisansları (SIL OFL 1.1). |
 | `kaynak/video/` | Ders videoları: `<ders-adı>.mp4` (ör. `measure-radius.mp4`). Dosya varsa ders sayfasında oynatıcı çıkar. |
+| `kaynak/video/tanitim/` | Ana sayfadaki tanıtım videoları: `<ad>-<dil>.mp4` (ör. `tutacak-tr.mp4`), kapakları `kaynak/gorsel/tanitim/<ad>.webp`. Liste ve videoda kullanılan araçlar `build.mjs` başındaki `TANITIM`'da, yazıları dil dosyasında `ana.tanitim`. Bir dilin dosyası yoksa video o dilde görünmez. |
 | `araclar/video/` | Ders videolarını çeken betikler (aşağıda). |
 | `build.mjs` | Sayfaları üretir. Sayfa listesi, ders sırası ve dil sırası bu dosyanın başındadır. |
 | `docs/` | Üretilen site. **Elle düzenlenmez**; her üretimde silinip yeniden yazılır. |
