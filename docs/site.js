@@ -29,7 +29,7 @@
   olc();
 })();
 
-// Ana sayfadaki tanıtım videoları: ortadaki büyük düğme videoyu oynatır (ses açık). Betik çalışmazsa oynatıcının kendi düğmeleri kalır.
+// Ana sayfadaki tanıtım videoları: sağ alttaki büyük düğme (kapaktaki yazıyı örtmesin) videoyu oynatır (ses açık). Betik çalışmazsa oynatıcının kendi düğmeleri kalır.
 (function () {
   var perdeler = document.querySelectorAll('.perde');
   for (var i = 0; i < perdeler.length; i++) (function (perde) {
@@ -40,6 +40,6 @@
     dugme.hidden = false;
     dugme.addEventListener('click', function () { video.muted = false; var s = video.play(); if (s && s.catch) s.catch(function () {}); });
     video.addEventListener('play', function () { dugme.hidden = true; video.controls = true; });
-    video.addEventListener('ended', function () { dugme.hidden = false; });
+    video.addEventListener('ended', function () { dugme.hidden = false; video.controls = false; });
   })(perdeler[i]);
 })();
