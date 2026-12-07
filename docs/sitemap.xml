@@ -43,6 +43,7 @@
 <url><loc>https://scarpello.dev/pricing/</loc></url>
 <url><loc>https://scarpello.dev/atelier/</loc></url>
 <url><loc>https://scarpello.dev/privacy/</loc></url>
+<url><loc>https://scarpello.dev/terms/</loc></url>
 <url><loc>https://scarpello.dev/tr/</loc></url>
 <url><loc>https://scarpello.dev/tr/features/</loc></url>
 <url><loc>https://scarpello.dev/tr/guide/</loc></url>
@@ -86,6 +87,7 @@
 <url><loc>https://scarpello.dev/tr/pricing/</loc></url>
 <url><loc>https://scarpello.dev/tr/atelier/</loc></url>
 <url><loc>https://scarpello.dev/tr/privacy/</loc></url>
+<url><loc>https://scarpello.dev/tr/terms/</loc></url>
 <url><loc>https://scarpello.dev/hi/</loc></url>
 <url><loc>https://scarpello.dev/hi/features/</loc></url>
 <url><loc>https://scarpello.dev/hi/guide/</loc></url>
@@ -129,6 +131,7 @@
 <url><loc>https://scarpello.dev/hi/pricing/</loc></url>
 <url><loc>https://scarpello.dev/hi/atelier/</loc></url>
 <url><loc>https://scarpello.dev/hi/privacy/</loc></url>
+<url><loc>https://scarpello.dev/hi/terms/</loc></url>
 <url><loc>https://scarpello.dev/zh-hans/</loc></url>
 <url><loc>https://scarpello.dev/zh-hans/features/</loc></url>
 <url><loc>https://scarpello.dev/zh-hans/guide/</loc></url>
@@ -172,4 +175,5 @@
 <url><loc>https://scarpello.dev/zh-hans/pricing/</loc></url>
 <url><loc>https://scarpello.dev/zh-hans/atelier/</loc></url>
 <url><loc>https://scarpello.dev/zh-hans/privacy/</loc></url>
+<url><loc>https://scarpello.dev/zh-hans/terms/</loc></url>
 </urlset>

@@ -22,7 +22,8 @@
     "guide": "Guide",
     "pricing": "Free and Pro",
     "atelier": "Atelier",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "terms": "Terms of service"
   },
   "ana": {
     "baslik": "Scarpello STL Atelier",
@@ -194,6 +195,90 @@
       { "ad": "Contact", "metin": [
         "For any question about privacy: hello@scarpello.dev"
       ] }
+    ]
+  },
+  "terms": {
+    "baslik": "Terms of service",
+    "tanim": "The terms of use of the Scarpello STL Atelier app and the scarpello.dev website.",
+    "giris": "The rules that apply when you use the app and the website. We have tried to keep them short and plain.",
+    "tarih": "Effective date: 7 December 2026",
+    "bolumler": [
+      {
+        "ad": "Who we are",
+        "metin": [
+          "Scarpello STL Atelier is offered by Şerif Özdemir, an independent developer based in Türkiye, acting as an individual. In these terms, \"we\" means this developer and \"you\" means the person using the app or the website.",
+          "Contact: hello@scarpello.dev"
+        ]
+      },
+      {
+        "ad": "Scope",
+        "metin": [
+          "These terms cover the Scarpello STL Atelier Android app and the scarpello.dev website. By installing or using the app you accept these terms.",
+          "The terms of the store you downloaded the app from (Google Play or Huawei AppGallery) also apply."
+        ]
+      },
+      {
+        "ad": "Licence",
+        "metin": [
+          "We give you a non-transferable, non-exclusive right to use the app for your personal or commercial work.",
+          "You may not sell the app itself, copy and distribute it, modify and republish it, or reverse engineer it, except where the applicable law expressly allows this.",
+          "The app's name, emblem and code, and the website's own text, images and videos, belong to us. Third-party parts such as openly licensed fonts are governed by their own licences."
+        ]
+      },
+      {
+        "ad": "Your files",
+        "metin": [
+          "The STL files, drawings and designs you open, edit and create are yours. We claim no rights over them.",
+          "The app keeps your files on your phone and does not send them to us or to any other server. Details are in the privacy policy.",
+          "If a feature that sends data is ever added to the app (for example, to improve the AI models inside the app), it will work only with your explicit consent. These terms and the privacy policy will be updated before the feature is released.",
+          "When you open and modify a file that belongs to someone else, it is your responsibility to follow that file's licence."
+        ]
+      },
+      {
+        "ad": "Pro",
+        "metin": [
+          "Part of the app is free. Pro features are unlocked with a one-time in-app purchase; there is no subscription. The current price is shown in the store before you buy.",
+          "The store takes the payment. The purchase is tied to your store account; when you reinstall the app with the same account, Pro is restored.",
+          "In test versions (for example, a closed test) all features may be unlocked free of charge. This does not mean they will be free in the released version.",
+          "Refunds follow the refund rules of the store you downloaded the app from. You send your refund request to the store; you can also write to us at hello@scarpello.dev.",
+          "If you bought through Google Play and live in the European Economic Area or the United Kingdom: when you buy digital content on Google Play, you agree that it is made available to you immediately, and you thereby waive your statutory right of withdrawal. Your right to a refund or another remedy remains if the content is defective, unavailable or does not perform as described."
+        ]
+      },
+      {
+        "ad": "Dimensions and the parts you make",
+        "metin": [
+          "Scarpello STL Atelier is a measuring and design aid. It calculates dimensions from the numbers you enter.",
+          "Before you make or use a part you created or edited, you must check its dimensions, strength and fitness for its intended use yourself. That check is your responsibility.",
+          "Do not use parts prepared with the app where safety of life or property depends on them: load-bearing parts, parts under pressure, medical devices, vehicle safety parts and the like.",
+          "Your printer, material and manufacturing settings affect the result; the app cannot know them."
+        ]
+      },
+      {
+        "ad": "Warranty and liability",
+        "metin": [
+          "The app and the website are provided \"as is\". We do not guarantee that they will work without errors or interruption, open every file correctly, or suit every purpose. Keep backups of important files.",
+          "To the extent the law allows, we are not liable for indirect damage arising from the use of the app or the website (such as lost profit, lost data or faulty parts). In any case our liability is limited to the amount you paid for Pro, if any.",
+          "This section does not limit any rights you have as a consumer under the laws of your country that cannot be excluded by contract."
+        ]
+      },
+      {
+        "ad": "Changes",
+        "metin": [
+          "We may update these terms from time to time. The current text is always on this page, and the date at the top changes with every update."
+        ]
+      },
+      {
+        "ad": "Governing law",
+        "metin": [
+          "These terms are governed by the laws of the Republic of Türkiye. If you are a consumer, the mandatory rights given to you by the laws of your country remain."
+        ]
+      },
+      {
+        "ad": "Contact",
+        "metin": [
+          "For any question about these terms: hello@scarpello.dev"
+        ]
+      }
     ]
   }
 }

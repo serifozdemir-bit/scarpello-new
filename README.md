@@ -31,8 +31,8 @@ Sonra `kaynak/` ile birlikte `docs/` de depoya gönderilir.
 
 ## Adresler
 
-İngilizce kökte durur (`/`, `/features/`, `/guide/`, `/pricing/`, `/atelier/`, `/privacy/`); öbür diller kendi klasöründedir (`/tr/…`).
-Dersler `/guide/<ders-adı>/` adresindedir. Mağazalara verilecek gizlilik politikası adresi: `https://scarpello.dev/privacy/`.
+İngilizce kökte durur (`/`, `/features/`, `/guide/`, `/pricing/`, `/atelier/`, `/privacy/`, `/terms/`); öbür diller kendi klasöründedir (`/tr/…`).
+Dersler `/guide/<ders-adı>/` adresindedir. Mağazalara verilecek gizlilik politikası adresi: `https://scarpello.dev/privacy/`. Hizmet şartları adresi: `https://scarpello.dev/terms/`.
 
 ## Yeni dil eklemek
 
