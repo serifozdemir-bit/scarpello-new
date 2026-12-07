@@ -12,7 +12,8 @@
 | `kaynak/site.js` | Tepedeki cetvelin sayıları ve sürgüsü. Sayfa içeriği bu betiğe bağlı değildir. |
 | `kaynak/gorsel/` | Amblem, ikonlar ve uygulamadan ekran görüntüleri. |
 | `kaynak/yazi/` | Yazı tipleri (Marcellus, Instrument Sans) ve lisansları (SIL OFL 1.1). |
-| `docs/video/` | Videoların TEK kopyası (depo büyümesin diye `kaynak/`ta durmaz; üretim bu klasörü silmez). Ders videoları: `<ders-adı>.mp4` (ör. `measure-radius.mp4`). Dosya varsa ders sayfasında oynatıcı çıkar. |
+| `docs/video/` | Videoların TEK kopyası (depo büyümesin diye `kaynak/`ta durmaz; üretim bu klasörü silmez). |
+| `docs/video/ders/<dil>/` | Ders videoları, dil başına (`en`, `tr`, `hi`, `zh-hans`): `<ders-adı>.mp4` ve `sureler.json`. Sayfanın dilinde dosya varsa ders sayfasında oynatıcı çıkar, yoksa "video yakında". Kapaklar `kaynak/gorsel/ders/<dil>/<ders-adı>.webp`. Biçim: H.264 Main, yuv420p, 720 px genişlik, 30 fps, sessiz, `moov` başta (telefonda oynar). |
 | `docs/video/tanitim/` | Ana sayfadaki tanıtım videoları: `<ad>-<dil>.mp4` (ör. `tutacak-tr.mp4`), kapakları `kaynak/gorsel/tanitim/<ad>-<dil>.webp` (yoksa `<ad>.webp`). Liste ve videoda kullanılan araçlar `build.mjs` başındaki `TANITIM`'da, yazıları dil dosyasında `ana.tanitim`. Bir dilin dosyası yoksa video o dilde görünmez. |
 | `araclar/video/` | Ders videolarını çeken betikler (aşağıda). |
 | `build.mjs` | Sayfaları üretir. Sayfa listesi, ders sırası ve dil sırası bu dosyanın başındadır. |
@@ -40,9 +41,10 @@ sayfalarını üretir ve dil seçiciye ekler. Hintçe ve Çince metinler yayınd
 
 ## Yeni ders eklemek
 
-1. `build.mjs` içindeki `DERSLER` listesine satır eklenir (adres adı, grup, görsel).
+1. `build.mjs` içindeki `PLANLAR` dizisinde dersin adres adı ilgili grubun listesine eklenir (plan ve grup buradan gelir).
 2. Her dil dosyasında `dersler` altına aynı adla ders adı ve adımlar yazılır.
-3. Video varsa `docs/video/<ders-adı>.mp4` olarak konur (kısa, sessiz ekran kaydı; anlatım yazılı adımlardadır).
+3. Video her dil için `docs/video/ders/<dil>/<ders-adı>.mp4` olarak konur (kısa, sessiz ekran kaydı; anlatım yazılı adımlardadır).
+4. Kaldırılan bir dersin adresi `build.mjs` içindeki `ESKI_DERSLER`'e yazılırsa eski adres yeni derse yönlendirilir.
 
 ## Ders videolarını yeniden çekmek
 
@@ -51,12 +53,21 @@ Dokunulan yerde halka görünür. Dosya ve fotoğraf seçme pencereleri (Android
 
 Gerekenler: Node, Playwright ve Chromium, `ffmpeg`; yanında `stl-atolyesi` deposu, içinde `web` klasöründe `npm ci && npm run build` çalıştırılmış olmalı.
 
+Dil `DIL` ortam değişkeniyle seçilir (`en`, `tr`, `hi`, `zh-Hans`; verilmezse `tr`). Çekim, arayüz o dilde değilse durur.
+`HEDEF` verilmezse videolar doğrudan sitenin klasörüne (`docs/video/ders/<dil>/`), kapaklar `kaynak/gorsel/ders/<dil>/` içine yazılır.
+`HEDEF=<klasör>` verilirse hepsi (video, kapak, `sureler.json`, `kayit.txt`) o klasöre yazılır; incelemeden sonra siteye kopyalanır.
+
 ```
-node araclar/video/cek.js <stl-atolyesi deposundaki uygulama klasörü>            (bütün dersler)
-node araclar/video/cek.js <stl-atolyesi deposundaki uygulama klasörü> navigate   (tek ders)
-node araclar/video/afis.js            (kapak görselleri ve süreler; ders adı verilirse yalnız o)
+DIL=en node araclar/video/cek.js <stl-atolyesi deposundaki uygulama klasörü>            (bütün dersler)
+DIL=en node araclar/video/cek.js <stl-atolyesi deposundaki uygulama klasörü> navigate   (tek ders)
+DIL=en node araclar/video/afis.js            (kapak görselleri ve süreler; ders adı verilirse yalnız o)
 node build.mjs
 ```
+
+İnceleme araçları (yayına girmez): `HEDEF=<dil klasörü> node araclar/video/kareler.js` saniyede bir kare tablosu çıkarır (`FPS=4` ile
+saniyede dört). `node araclar/video/sina.js <kök> [işaretli.json]` dört dil klasörünün (`en`, `tr`, `hi`, `zh-Hans`) hepsini denetler:
+dosyalar, biçim (H.264, 720 px, 30 fps, sessiz), süre ve çekim günlüğü. `sina.js` yalnız `HEDEF` düzenindeki çekim klasörlerini denetler (video, kapak ve `kayit.txt` yan yana); sitedeki
+`docs/video/ders/` klasörünü denetlemez. `HEDEF` verilmeden çekilirse günlük geçici klasöre yazılır, yayına girmez. Elle yazılan dile bağlı metinler `araclar/video/yazilar.js`'tedir.
 
 Kılavuzdaki ders listesi, Free / Pro ayrımı ve gruplar `build.mjs` içindeki `PLANLAR` dizisindedir; ders adları ve yazılı adımlar
 `kaynak/diller/*.json` içinde `dersler` altındadır. Kapak görselinin videonun neresinden alınacağı `araclar/video/afis.js` içindeki

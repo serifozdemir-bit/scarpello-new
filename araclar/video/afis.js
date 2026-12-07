@@ -1,5 +1,7 @@
-// Ders videolarından kapak görseli çıkarır: node araclar/video/afis.js [ders-adı …]
-// Çıktı: kaynak/gorsel/ders/<ders-adı>.webp (videonun bir karesi, 720 px genişlik) ve docs/video/sureler.json (saniye). Sonra `node build.mjs`.
+// Ders videolarından kapak görseli çıkarır: DIL=<en|tr|hi|zh-Hans> [HEDEF=<klasör>] node araclar/video/afis.js [ders-adı …]
+// HEDEF verilmezse sitenin düzeni: videolar docs/video/ders/<dil>/ içinden okunur, sureler.json oraya,
+// kapaklar kaynak/gorsel/ders/<dil>/<ders-adı>.webp olarak yazılır (dil klasör adı küçük harf: zh-hans). Sonra `node build.mjs`.
+// HEDEF verilirse videolar oradan okunur, kapaklar ve sureler.json da oraya yazılır (çekim/inceleme düzeni).
 const path = require('path');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
@@ -11,8 +13,9 @@ const ZAMAN = {
   'template': 0.3, 'drafts': 0.95, 'save': 0.2, 'inch-to-mm': 0.95, 'measure-section': 0.6,
 };
 
-const video = path.resolve(__dirname, '..', '..', 'docs', 'video');
-const hedef = path.resolve(__dirname, '..', '..', 'kaynak', 'gorsel', 'ders');
+const { siteKlasoru } = require('./ortak.js');
+const video = process.env.HEDEF ? path.resolve(process.env.HEDEF) : siteKlasoru('video');
+const hedef = process.env.HEDEF ? path.resolve(process.env.HEDEF) : siteKlasoru('kapak');
 fs.mkdirSync(hedef, { recursive: true });
 const istenen = process.argv.slice(2);
 const dersler = istenen.length ? istenen : fs.readdirSync(video).filter((d) => d.endsWith('.mp4')).map((d) => d.slice(0, -4)).sort();

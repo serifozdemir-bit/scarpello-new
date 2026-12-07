@@ -1,4 +1,13 @@
 // Her ders, sitedeki yazılı adımların aynısını uygulamada oynatır. A: ortak.js'teki yardımcılar.
+// Fırça derslerinin kayıt dışı hazırlığı: örnek küre, iki parmakla yaklaştırma; hazir verilirse fırça aracına girilir (sik: önce sıklaştır).
+async function fircaOrnek(A, hazir, sik = true, onden = false) {
+  await A.p.tap('#btnOrnek'); await A.hazir();
+  // onden: kamera Z çevresinde döndürülüp önden bakılır; X ekranda yatay olur, simetri düzlemi (X = 0) ekranın ortasında dik durur.
+  if (onden) await A.surukle(200, 600, 280, 600, 400);
+  await A.ikiParmak([170, 380], [150, 360], [230, 440], [250, 460], 600); // ~1,6 kat
+  if (hazir !== undefined) await A.fircaHazirla(hazir && sik);
+}
+
 module.exports = {
   'measure-radius': async (A) => {
     await A.yukle('flans', 'flans.stl');
@@ -96,8 +105,8 @@ module.exports = {
     await A.dokun(185, 342); // üst görünüşün sağ kenarı: boyu ölçülür
     await A.bekle(900);
     await A.dugme('#tgBilgi');
-    await A.yaz('#tgAd', 'Kutu profil');
-    await A.yaz('#tgMalzeme', 'Alüminyum');
+    await A.yaz('#tgAd', A.metin('tgAd'));
+    await A.yaz('#tgMalzeme', A.metin('tgMalzeme'));
     await A.dugme('#tgBilgiTamam');
     await A.bekle(900);
     await A.dugme('#tgKaydet');
@@ -196,9 +205,9 @@ module.exports = {
     await A.dugme('#btnOlustur');
     await A.hazir(); await A.bekle(900);
     await A.dugme('[data-mod=katman]'); // ekleme Boyut sekmesine geçirir; listeye dön
-    await A.dugme('#panelKatman [aria-label="Gizle"]'); // ilk katmanı gizle
+    await A.dugme('#katmanListe .katSatir:first-child .goz'); // ilk katmanı gizle (göz düğmesi; dile bağlı yazıyla seçilmez)
     await A.bekle(800);
-    await A.dugme('#panelKatman [aria-label="Göster"]');
+    await A.dugme('#katmanListe .katSatir:first-child .goz'); // yeniden göster
     await A.bekle(500);
     await A.dugme('#btnKatKopya');
     await A.bekle(900);
@@ -216,9 +225,11 @@ module.exports = {
     await A.hazir(); await A.bekle(1200);
   },
   // ---------- Pro: ölçüsüz fırçalar ----------
-  'brush-first': async (A) => {
-    const p = A.p;
-    await p.tap('#btnOrnek'); await A.hazir();
+  // ---------- Pro: serbest fırçalar (5 ders; her fırça ve ters yönü gösterilir) ----------
+  // Ortak hazırlık kayda girmez: örnek küre (⌀ 40) açılır, iki parmakla yaklaştırılır (yakın plan, önce/sonra belli olsun).
+  // Açık fırça hataları görüntüye girmez (SURUM-HATALARI 8-10): küre küçük ve sık; Oy ince kenara, Yassılt kesilmiş düz yüze sürülmez.
+  'brush-raise': async (A) => {
+    await fircaOrnek(A);
     await A.basla();
     await A.dugme('#btnAyar');
     await A.dugme('#serbestAc'); // Serbest şekillendirme (deneysel)
@@ -230,57 +241,82 @@ module.exports = {
     await A.dugme('#btnSik'); // sıklaştır: fırça daha temiz iz bırakır
     await A.hazir(); await A.bekle(700);
     await A.dokun(30, 110);
-    await A.kaydirici('#fircaBoy', 16);
-    await A.kaydirici('#fircaGuc', 30);
-    await A.surukle(155, 290, 240, 290, 1500); // Kabart
+    await A.kaydirici('#fircaBoy', 18);
+    await A.kaydirici('#fircaGuc', 60);
+    await A.fircaSur(150, 330, 250, 330, 1500); // Kabart: yüzeyi kabartır
     await A.bekle(800);
     await A.dugme('#btnYon'); // artı / eksi: Oy
-    await A.surukle(155, 375, 240, 375, 1500);
-    await A.bekle(600);
+    await A.fircaSur(150, 430, 250, 430, 1500); // Oy: yüzeyi oyar
+    await A.bekle(800);
     await A.cevirGoster();
   },
-  'brush-types': async (A) => {
-    const p = A.p;
-    await p.tap('#btnOrnek'); await A.hazir();
-    await A.fircaHazirla(true);
+  'brush-grab-inflate': async (A) => {
+    await fircaOrnek(A, true);
     await A.basla();
     await A.firca('tut'); await A.kaydirici('#fircaBoy', 24);
-    await A.surukle(200, 245, 200, 180, 1300); // Tut-çek: tepeden yukarı çeker
+    await A.fircaSur(200, 175, 200, 105, 1300); // Tut-çek: kürenin üst kenarını tutup dışarı çeker
     await A.bekle(800);
     await A.firca('sisir'); await A.kaydirici('#fircaBoy', 20); await A.kaydirici('#fircaGuc', 30);
-    await A.surukle(135, 295, 180, 295, 1400); // Şişir: yüzeyi dışarı şişirir
+    await A.fircaSur(140, 400, 190, 400, 1400); // Şişir: yüzeyi her yönde dışarı şişirir
     await A.bekle(800);
-    await A.firca('yassi'); await A.kaydirici('#fircaGuc', 60);
-    await A.surukle(225, 285, 265, 300, 1400); // Yassılt: düz bir yüz açar
+    await A.kaydirici('#fircaGuc', 60); await A.dugme('#btnYon'); // artı / eksi: Söndür
+    await A.fircaSur(215, 400, 265, 400, 1400); // Söndür: yüzeyi içeri çeker
     await A.bekle(800);
-    await A.firca('sirt'); await A.kaydirici('#fircaGuc', 50);
-    await A.surukle(140, 360, 260, 360, 1400); // Sırt: keskin bir hat çıkarır
+    await A.cevirGoster();
+  },
+  'brush-crease-pinch': async (A) => {
+    await fircaOrnek(A, true);
+    await A.basla();
+    // Geren fırçalar (Sırt, Çimdik) yüksek güçte "Yüzey gerildi" deyip darbeyi keser; orta güçte iki geçiş yapılır.
+    await A.firca('sirt'); await A.kaydirici('#fircaBoy', 18); await A.kaydirici('#fircaGuc', 55);
+    await A.fircaSur(140, 330, 260, 330, 1200); await A.fircaSur(140, 330, 260, 330, 1000); // Sırt: keskin bir hat çıkarır
     await A.bekle(800);
-    await A.firca('cimdik');
-    await A.surukle(140, 360, 200, 360, 1300); // Çimdik: hattın yarısını sıkıştırıp keskinleştirir
+    await A.dugme('#btnYon'); // artı / eksi: Oluk
+    await A.fircaSur(140, 440, 260, 440, 1200); await A.fircaSur(140, 440, 260, 440, 1000); // Oluk: keskin bir yiv açar
     await A.bekle(800);
-    await A.firca('duz'); await A.kaydirici('#fircaGuc', 70);
-    await A.surukle(260, 360, 205, 360, 1300); await A.surukle(205, 360, 260, 360, 1300); // Düzleştir: öbür yarıyı yumuşatır
+    await A.firca('cimdik'); await A.kaydirici('#fircaBoy', 18); await A.kaydirici('#fircaGuc', 55);
+    await A.fircaSur(140, 330, 200, 330, 1000); await A.fircaSur(140, 330, 200, 330, 900); // Çimdik: hattın yarısını sıkıştırıp keskinleştirir
     await A.bekle(800);
-    await A.firca('dolgu'); await A.kaydirici('#fircaGuc', 60);
-    await A.surukle(150, 405, 250, 405, 1400); // Doldur: malzeme ekler
+    await A.dugme('#btnYon'); // artı / eksi: Yay
+    await A.fircaSur(200, 440, 260, 440, 1000); await A.fircaSur(200, 440, 260, 440, 900); // Yay: yivin yarısını açıp yumuşatır
+    await A.bekle(800);
+    await A.cevirGoster();
+  },
+  'brush-flatten-fill': async (A) => {
+    await fircaOrnek(A, true);
+    // Kayıt dışı hazırlık: Doldur yalnız çukuru, Kazı yalnız tümseği düzler; önce bir tümsek hattı (Kabart) ve bir yiv (Oy) açılır.
+    await A.firca('kabart'); await A.kaydirici('#fircaBoy', 18); await A.kaydirici('#fircaGuc', 60);
+    await A.fircaSur(130, 330, 270, 330, 600); await A.fircaSur(130, 330, 270, 330, 600);
+    await A.dugme('#btnYon');
+    await A.fircaSur(130, 440, 270, 440, 600); await A.fircaSur(130, 440, 270, 440, 600);
+    await A.dugme('#btnYon');
+    await A.basla();
+    await A.firca('yassi'); await A.kaydirici('#fircaBoy', 24); await A.kaydirici('#fircaGuc', 90);
+    await A.fircaSur(345, 250, 365, 330, 1100); await A.fircaSur(365, 330, 345, 250, 1100); // Yassılt: kenarda düz bir yüz açar
+    await A.bekle(800);
+    await A.firca('dolgu'); await A.kaydirici('#fircaBoy', 18); await A.kaydirici('#fircaGuc', 90);
+    await A.fircaSur(130, 440, 200, 440, 1100); await A.fircaSur(200, 440, 130, 440, 1000); // Doldur: yivin yarısını doldurur
+    await A.bekle(800);
+    await A.dugme('#btnYon'); // artı / eksi: Kazı
+    await A.fircaSur(130, 330, 200, 330, 1100); await A.fircaSur(200, 330, 130, 330, 1000); // Kazı: tümseğin yarısını indirir
+    await A.bekle(800);
+    await A.firca('duz'); await A.kaydirici('#fircaBoy', 18); await A.kaydirici('#fircaGuc', 90);
+    await A.fircaSur(205, 330, 270, 330, 1000); await A.fircaSur(270, 330, 205, 330, 900); // Düzleştir: tümseğin öbür yarısını yumuşatır
     await A.bekle(800);
     await A.cevirGoster();
   },
   'brush-symmetry': async (A) => {
-    const p = A.p;
-    await p.tap('#btnOrnek'); await A.hazir();
-    await A.fircaHazirla(true);
+    await fircaOrnek(A, false, true, true);
     await A.kaydirici('#fircaBoy', 16); await A.kaydirici('#fircaGuc', 50);
     await A.basla();
     await A.dugme('#btnSimetri');
-    await A.surukle(232, 275, 242, 335, 1500); // sağa sür: solda da olur
+    await A.fircaSur(240, 310, 250, 380, 1500); // sağa sür: solda da olur
     await A.bekle(900);
     await A.yaz('#fircaSinir', 1); // derinlik sınırı 1 mm
-    await A.surukle(228, 385, 236, 410, 1500);
+    await A.fircaSur(235, 430, 245, 470, 1500);
     await A.bekle(800);
-    await A.dugme('#btnFirca'); // üçgen sayısı ve Sıklaştır burada
-    await A.bekle(900);
+    await A.dugme('#btnFirca'); // üçgen sayısı, Sıklaştır ve "Gerekince kendiliğinden sıklaştır" burada
+    await A.bekle(1200);
     await A.dugme('#btnSik');
     await A.hazir(); await A.bekle(1200);
     await A.dokun(30, 110);
@@ -357,7 +393,7 @@ module.exports = {
     await A.dugme('#btnSigdir');
     await A.basla();
     await A.dugme('[data-mod=katman]');
-    await A.dugme('#katmanListe >> text=kutu'); // hedef: kutu
+    await A.dugme('#katmanListe >> text=' + A.parcaAdi('kutu')); // hedef: kutu (adı çekim dilinde)
     await A.dugme('#btnKatIslem');
     await A.dugme('[data-islem="cikar"]');
     await A.bekle(700);
@@ -394,7 +430,7 @@ module.exports = {
     await A.csYol([[25, 60], [30, 72], [42, 76], [52, 68], [50, 56], [38, 52], [27, 57]], 1600);
     await A.dugme('[data-cs-arac=yazi]');
     await A.csDokun(60, 60);
-    await A.yaz('#csAlt input[data-alan=metin]', 'M8');
+    await A.yaz('#csAlt [data-alan=metin]', 'M8');
     await A.bekle(800);
     await A.yaz('#csDeger', 5);
     await A.dugme('#csKati'); await A.hazir(); await A.bekle(900);
@@ -481,7 +517,7 @@ module.exports = {
     await A.yaz('#sbBoy', 200);
     await A.dugme('[data-durus=yatik]');
     await A.dugme('#sbSablon');
-    await A.yaz('#sablonAd', 'Boru 32');
+    await A.yaz('#sablonAd', A.metin('sablonAd'));
     await A.dugme('#sablonKaydet'); await A.bekle(1200);
     await A.dugme('#sbVazgec'); await A.bekle(500);
     await A.dugme('#sbOnayEvet').catch(() => {});
@@ -539,7 +575,7 @@ module.exports = {
     await A.basla();
     await A.dugme('[data-mod=katman]');
     await A.dugme('#btnCoklu');
-    await A.dugme('[aria-label="kutu: seç"]'); // silindir zaten seçili; kutu da eklenir
+    await A.dugme('#katmanListe .katSatir:first-child .kutucuk'); // ilk satır kutu; silindir zaten seçili, kutu da eklenir
     await A.bekle(800);
     await A.dugme('[data-mod=boyut]');
     await A.yaz('#girKX', 30);
