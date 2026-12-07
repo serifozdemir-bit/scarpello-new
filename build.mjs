@@ -22,8 +22,9 @@ const diller = DIL_SIRASI.filter((k) => existsSync(join(KAYNAK, 'diller', k + '.
   .map((k) => JSON.parse(readFileSync(join(KAYNAK, 'diller', k + '.json'), 'utf8')));
 
 // Dersler: sıra, plan (free / pro) ve grup dilden bağımsızdır; adlar ve adımlar dil dosyasındadır.
-// video: docs/video/<slug>.mp4 varsa oynatıcıya konur, yoksa "video yakında" görünür.
-// afiş: kaynak/gorsel/ders/<slug>.webp (video çekilirken kendiliğinden üretilir).
+// Ders videoları dil başına: docs/video/ders/<dil>/<slug>.mp4 (dil kodu küçük harf: en, tr, hi, zh-hans). Sayfanın dilinde video
+// varsa oynatıcıya konur, yoksa "video yakında" görünür. Süreler: docs/video/ders/<dil>/sureler.json.
+// Afiş (kapak): kaynak/gorsel/ders/<dil>/<slug>.webp. Üçü de araclar/video/ betikleriyle üretilir.
 const PLANLAR = [
   { plan: 'free', gruplar: [
     ['baslangic', ['open-stl', 'navigate', 'save', 'drafts']],
@@ -35,12 +36,12 @@ const PLANLAR = [
     ['uretme', ['part-from-profile', 'template', 'edit-dimensions', 'photo-schematic', 'photo-family', 'technical-view']],
     ['duzenleme', ['hole', 'fillet', 'push-pull', 'plane-cut', 'boolean', 'face-to-sketch']],
     ['cizim', ['sketch-to-solid', 'sketch-tools', 'sketch-pattern', 'revolve', 'draw-on-face']],
-    ['firca', ['brush-first', 'brush-types', 'brush-symmetry']],
+    ['firca', ['brush-raise', 'brush-grab-inflate', 'brush-crease-pinch', 'brush-flatten-fill', 'brush-symmetry']],
   ] },
 ];
 const DERSLER = PLANLAR.flatMap((q) => q.gruplar.flatMap(([grup, liste]) => liste.map((slug) => ({ slug, plan: q.plan, grup }))));
 const OZELLIK_GORSEL = ['olc', 'parca', 'sema', 'teknik', null];
-const ANA_DERSLER = ['measure-radius', 'part-from-profile', 'brush-types'];
+const ANA_DERSLER = ['measure-radius', 'part-from-profile', 'brush-raise'];
 // Tanıtım videoları (ana sayfa): docs/video/tanitim/<ad>-<dil>.mp4, kapak kaynak/gorsel/tanitim/<ad>.webp.
 // Bir dilin dosyası yoksa o video o dilin sayfasında hiç görünmez. araclar: videoda kullanılan araçların ders adları.
 const TANITIM = [
@@ -50,7 +51,8 @@ const tanitimVideo = (ad, dil) => `video/tanitim/${ad}-${dil.kod}.mp4`;
 
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const gorselVar = (ad) => ad && existsSync(join(KAYNAK, 'gorsel', ad + '.webp'));
-const videoVar = (slug) => existsSync(join(VIDEO, slug + '.mp4'));
+const dersVideo = (slug, dil) => `video/ders/${dil.kod}/${slug}.mp4`;
+const videoVar = (slug, dil) => existsSync(join(CIKTI, dersVideo(slug, dil)));
 
 // Bir sayfanın adresi: dil + yol parçaları. Örnek: ('tr', ['guide','measure-radius']) → tr/guide/measure-radius/
 const klasor = (dil, yol) => [...(dil.kod === diller[0].kod ? [] : [dil.kod]), ...yol];
@@ -62,17 +64,20 @@ function telefon(sinif, alt) {
   return `<div class="tel ${sinif}" role="img" aria-label="${e(alt)}"></div>`;
 }
 // Video süreleri (saniye): araclar/video/afis.js yazar.
-const SURELER = existsSync(join(VIDEO, 'sureler.json')) ? JSON.parse(readFileSync(join(VIDEO, 'sureler.json'), 'utf8')) : {};
+const sureDosya = (dil) => join(VIDEO, 'ders', dil.kod, 'sureler.json');
+const SURELER = Object.fromEntries(diller.map((d) => [d.kod, existsSync(sureDosya(d)) ? JSON.parse(readFileSync(sureDosya(d), 'utf8')) : {}]));
 const sureYazi = (sn) => `${Math.floor(sn / 60)}:${String(Math.round(sn % 60)).padStart(2, '0')}`;
-const afisVar = (slug) => existsSync(join(KAYNAK, 'gorsel', 'ders', slug + '.webp'));
-function afis(k, slug) {
-  return `<div class="afis"${afisVar(slug) ? ` style="background-image:url(${k}gorsel/ders/${slug}.webp)"` : ''}></div>`;
+const afisYolu = (slug, dil) => `gorsel/ders/${dil.kod}/${slug}.webp`;
+const afisVar = (slug, dil) => existsSync(join(KAYNAK, afisYolu(slug, dil)));
+function afis(k, slug, dil) {
+  return `<div class="afis"${afisVar(slug, dil) ? ` style="background-image:url(${k}${afisYolu(slug, dil)})"` : ''}></div>`;
 }
 function dersKarti(dil, yol, d, sureli = false) {
   const k = kokten(dil, yol);
   const t = dil.dersler[d.slug], g = dil.guide;
-  const alt = !videoVar(d.slug) ? dil.site.videoYakinda : sureli && SURELER[d.slug] ? sureYazi(SURELER[d.slug]) : g.gruplar[d.grup];
-  return `<a class="ders" href="${k}${adres(dil, ['guide', d.slug])}">${afis(k, d.slug)}<b>${e(t.ad)}</b><span>${d.plan === 'pro' ? `<i class="pro">${e(g.planlar.pro.ad)}</i>` : ''}${e(alt)}</span></a>`;
+  const sn = SURELER[dil.kod][d.slug];
+  const alt = !videoVar(d.slug, dil) ? dil.site.videoYakinda : sureli && sn ? sureYazi(sn) : g.gruplar[d.grup];
+  return `<a class="ders" href="${k}${adres(dil, ['guide', d.slug])}">${afis(k, d.slug, dil)}<b>${e(t.ad)}</b><span>${d.plan === 'pro' ? `<i class="pro">${e(g.planlar.pro.ad)}</i>` : ''}${e(alt)}</span></a>`;
 }
 
 function iskelet(dil, yol, { baslik, tanim, govde, etkin }) {
@@ -210,8 +215,8 @@ function ders(dil, d, i) {
   const yol = ['guide', d.slug], t = dil.guide, y = dil.dersler[d.slug], k = kokten(dil, yol);
   const sonraki = DERSLER[(i + 1) % DERSLER.length];
   const iz = `<div class="iz"><a href="${k}${adres(dil, ['guide'])}">${e(t.baslik)}</a><span>/</span><span>${e(t.planlar[d.plan].ad)}</span><span>/</span><span>${e(t.gruplar[d.grup])}</span></div>`;
-  const ekran = videoVar(d.slug)
-    ? `<div class="ekran"><video controls playsinline preload="metadata" muted${afisVar(d.slug) ? ` poster="${k}gorsel/ders/${d.slug}.webp"` : ''} aria-label="${e(y.ad)}"><source src="${k}video/${d.slug}.mp4" type="video/mp4"></video></div>`
+  const ekran = videoVar(d.slug, dil)
+    ? `<div class="ekran"><video controls playsinline preload="metadata" muted${afisVar(d.slug, dil) ? ` poster="${k}${afisYolu(d.slug, dil)}"` : ''} aria-label="${e(y.ad)}"><source src="${k}${dersVideo(d.slug, dil)}" type="video/mp4"></video></div>`
     : `<div class="ekran"><em>${e(dil.site.videoYakinda)}</em></div>`;
   const adimlar = y.adimlar.length ? `<ol class="adim">${y.adimlar.map((a) => `<li><p>${e(a)}</p></li>`).join('')}</ol>` : `<p>${e(t.adimYok)}</p>`;
   const govde = `${sayfaBasi(y.ad, '', iz)}
@@ -258,6 +263,24 @@ function gizlilik(dil) {
   return [yol, iskelet(dil, yol, { baslik: t.baslik, tanim: t.tanim, govde })];
 }
 
+// Kaldırılan derslerin eski adresleri: yeni derse yönlendiren küçük sayfa (eski bağlantılar kırılmasın). Site haritasına girmez.
+const ESKI_DERSLER = { 'brush-first': 'brush-raise', 'brush-types': 'brush-raise' };
+function yonlendirme(dil, eski, yeni) {
+  const yol = ['guide', eski], hedef = kokten(dil, yol) + adres(dil, ['guide', yeni]);
+  return `<!doctype html>
+<html lang="${HTML_DILI[dil.kod]}">
+<head>
+<meta charset="utf-8">
+<title>${e(dil.dersler[yeni].ad)} · Scarpello STL Atelier</title>
+<link rel="canonical" href="${ALAN}/${adres(dil, ['guide', yeni])}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${hedef}">
+</head>
+<body><p><a href="${hedef}">${e(dil.dersler[yeni].ad)}</a></p></body>
+</html>
+`;
+}
+
 // ---- üretim ----
 mkdirSync(CIKTI, { recursive: true });
 for (const ad of readdirSync(CIKTI)) if (ad !== 'video') rmSync(join(CIKTI, ad), { recursive: true, force: true });
@@ -269,6 +292,11 @@ for (const dil of diller) {
     mkdirSync(hedef, { recursive: true });
     writeFileSync(join(hedef, 'index.html'), html);
     sayi++;
+  }
+  for (const [eski, yeni] of Object.entries(ESKI_DERSLER)) {
+    const hedef = join(CIKTI, ...klasor(dil, ['guide', eski]));
+    mkdirSync(hedef, { recursive: true });
+    writeFileSync(join(hedef, 'index.html'), yonlendirme(dil, eski, yeni));
   }
 }
 // 404: kök dilde, adresler kökten verilir (hangi derinlikte açılacağı bilinmez).
