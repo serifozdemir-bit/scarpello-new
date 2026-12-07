@@ -74,7 +74,7 @@
   "guide": {
     "baslik": "使用指南",
     "tanim": "如何使用 Scarpello STL Atelier：短视频和文字步骤。",
-    "giris": "短视频和文字步骤。视频没有声音；讲解在旁边的步骤里。视频中的应用界面为土耳其语；步骤中的按钮名称按应用的简体中文界面书写。",
+    "giris": "短视频和文字步骤。视频没有声音；讲解在旁边的步骤里。",
     "gruplar": { "baslangic": "入门", "olcme": "测量", "yerlestirme": "大小与放置", "bakim": "修复与单位", "uretme": "生成零件", "duzenleme": "按尺寸编辑", "cizim": "草图页", "firca": "自由造型" },
     "planlar": { "free": { "ad": "Free", "alt": "免费。打开、查看、测量、调整大小、放置和保存。" }, "pro": { "ad": "Pro", "alt": "3 美元，一次付清。生成零件、按尺寸编辑、绘图和自由造型。" } },
     "adimlar": "步骤",
