@@ -125,7 +125,7 @@ ${govde}
   <div><a class="marka" href="${anaYol || './'}"><span>SCARPELLO<small>STL ATELIER</small></span></a><p>${e(dil.site.altbaslik)}</p></div>
   <div><b>${e(dil.site.sayfalar)}</b><ul>${['features', 'guide', 'pricing', 'atelier'].map((s) => `<li><a href="${k}${adres(dil, [s])}">${e(dil.gezin[s])}</a></li>`).join('')}</ul></div>
   <div><b>${e(dil.site.dil)}</b><ul><li>${dilBag('</li><li>')}</li></ul></div>
-  <div><b>${e(dil.site.belgeler)}</b><ul><li><a href="${k}${adres(dil, ['privacy'])}">${e(dil.gezin.privacy)}</a></li><li><a href="${k}${adres(dil, ['atelier'])}#iletisim">${e(dil.site.iletisim)}</a></li></ul></div>
+  <div><b>${e(dil.site.belgeler)}</b><ul><li><a href="${k}${adres(dil, ['privacy'])}">${e(dil.gezin.privacy)}</a></li><li><a href="${k}${adres(dil, ['terms'])}">${e(dil.gezin.terms)}</a></li><li><a href="${k}${adres(dil, ['atelier'])}#iletisim">${e(dil.site.iletisim)}</a></li></ul></div>
 </div></footer>
 <script src="${k}site.js" defer></script>
 </body>
@@ -256,10 +256,13 @@ function atolye(dil) {
   return [yol, iskelet(dil, yol, { baslik: t.baslik, tanim: t.tanim, govde, etkin: 'atelier' })];
 }
 
-function gizlilik(dil) {
-  const yol = ['privacy'], t = dil.privacy;
+// Belge sayfaları (gizlilik, hizmet şartları): aynı düzen, yazılar dil dosyasında (privacy, terms). Sonda öbür belgeye bağlantı.
+const BELGELER = ['privacy', 'terms'];
+function belge(dil, ad) {
+  const yol = [ad], t = dil[ad], k = kokten(dil, yol);
+  const obur = BELGELER.filter((b) => b !== ad).map((b) => `<p><a class="bag" href="${k}${adres(dil, [b])}">${e(dil.gezin[b])}</a></p>`).join('');
   const govde = `${sayfaBasi(t.baslik, t.giris)}
-<section class="bolum acik"><div class="ic metin">${t.tarih ? `<p class="tarih">${e(t.tarih)}</p>` : ''}${(t.bolumler || [{ metin: t.metin || [] }]).map((b) => `${b.ad ? `<h2>${e(b.ad)}</h2>` : ''}${b.metin.map((p) => `<p>${e(p)}</p>`).join('')}`).join('')}</div></section>`;
+<section class="bolum acik"><div class="ic metin">${t.tarih ? `<p class="tarih">${e(t.tarih)}</p>` : ''}${(t.bolumler || [{ metin: t.metin || [] }]).map((b) => `${b.ad ? `<h2>${e(b.ad)}</h2>` : ''}${b.metin.map((p) => `<p>${e(p)}</p>`).join('')}`).join('')}${obur}</div></section>`;
   return [yol, iskelet(dil, yol, { baslik: t.baslik, tanim: t.tanim, govde })];
 }
 
@@ -286,7 +289,7 @@ mkdirSync(CIKTI, { recursive: true });
 for (const ad of readdirSync(CIKTI)) if (ad !== 'video') rmSync(join(CIKTI, ad), { recursive: true, force: true });
 let sayi = 0;
 for (const dil of diller) {
-  const sayfalar = [anaSayfa(dil), ozellikler(dil), kilavuz(dil), ...DERSLER.map((d, i) => ders(dil, d, i)), fiyat(dil), atolye(dil), gizlilik(dil)];
+  const sayfalar = [anaSayfa(dil), ozellikler(dil), kilavuz(dil), ...DERSLER.map((d, i) => ders(dil, d, i)), fiyat(dil), atolye(dil), ...BELGELER.map((b) => belge(dil, b))];
   for (const [yol, html] of sayfalar) {
     const hedef = join(CIKTI, ...klasor(dil, yol));
     mkdirSync(hedef, { recursive: true });
@@ -314,6 +317,6 @@ for (const d of ['gorsel', 'yazi']) if (existsSync(join(KAYNAK, d))) cpSync(join
 writeFileSync(join(CIKTI, 'CNAME'), 'scarpello.dev\n');
 writeFileSync(join(CIKTI, '.nojekyll'), '');
 writeFileSync(join(CIKTI, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ALAN}/sitemap.xml\n`);
-const adresler = diller.flatMap((dil) => [[], ['features'], ['guide'], ...DERSLER.map((d) => ['guide', d.slug]), ['pricing'], ['atelier'], ['privacy']].map((y) => `${ALAN}/${adres(dil, y)}`));
+const adresler = diller.flatMap((dil) => [[], ['features'], ['guide'], ...DERSLER.map((d) => ['guide', d.slug]), ['pricing'], ['atelier'], ...BELGELER.map((b) => [b])].map((y) => `${ALAN}/${adres(dil, y)}`));
 writeFileSync(join(CIKTI, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${adresler.map((a) => `<url><loc>${a}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${diller.map((d) => d.kod).join(', ')}: ${sayi} sayfa yazıldı → docs/ (${readdirSync(CIKTI).length} kök öğe)`);

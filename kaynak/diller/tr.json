@@ -22,7 +22,8 @@
     "guide": "Kılavuz",
     "pricing": "Free ve Pro",
     "atelier": "Atölye",
-    "privacy": "Gizlilik politikası"
+    "privacy": "Gizlilik politikası",
+    "terms": "Hizmet şartları"
   },
   "ana": {
     "baslik": "Scarpello STL Atelier",
@@ -194,6 +195,90 @@
       { "ad": "İletişim", "metin": [
         "Gizlilikle ilgili her soru için: hello@scarpello.dev"
       ] }
+    ]
+  },
+  "terms": {
+    "baslik": "Hizmet şartları",
+    "tanim": "Scarpello STL Atelier uygulamasının ve scarpello.dev sitesinin kullanım şartları.",
+    "giris": "Uygulamayı ve siteyi kullanırken geçerli kurallar. Kısa ve sade tutmaya çalıştık.",
+    "tarih": "Yürürlük tarihi: 7 Aralık 2026",
+    "bolumler": [
+      {
+        "ad": "Taraflar",
+        "metin": [
+          "Scarpello STL Atelier'i Türkiye'de yaşayan bağımsız geliştirici Şerif Özdemir şahıs olarak sunar. Bu metinde \"biz\" bu geliştiriciyi, \"sen\" uygulamayı ya da siteyi kullanan kişiyi anlatır.",
+          "İletişim: hello@scarpello.dev"
+        ]
+      },
+      {
+        "ad": "Kapsam",
+        "metin": [
+          "Bu şartlar Scarpello STL Atelier Android uygulamasını ve scarpello.dev sitesini kapsar. Uygulamayı kurarak ya da kullanarak bu şartları kabul etmiş olursun.",
+          "Uygulamayı indirdiğin mağazanın (Google Play ya da Huawei AppGallery) kendi şartları da ayrıca geçerlidir."
+        ]
+      },
+      {
+        "ad": "Kullanım hakkı",
+        "metin": [
+          "Sana uygulamayı kişisel ya da ticari işlerinde kullanman için devredilemez, münhasır olmayan bir kullanım hakkı veriyoruz.",
+          "Uygulamanın kendisini satamaz, kopyalayıp dağıtamaz, değiştirip yeniden yayımlayamaz ve tersine mühendislikle çözemezsin. Yürürlükteki yasaların buna açıkça izin verdiği durumlar saklıdır.",
+          "Uygulamanın adı, amblemi ve kodu ile sitenin kendi yazıları, görselleri ve videoları bize aittir. Açık lisanslı yazı tipleri gibi başkalarına ait parçalar kendi lisanslarına bağlıdır."
+        ]
+      },
+      {
+        "ad": "Senin dosyaların",
+        "metin": [
+          "Açtığın, düzenlediğin ve ürettiğin STL dosyaları, çizimler ve tasarımlar senindir. Onlar üzerinde hiçbir hak iddia etmeyiz.",
+          "Uygulama dosyalarını telefonunda tutar; bize ya da başka bir sunucuya göndermez. Ayrıntı gizlilik politikasındadır.",
+          "Uygulamaya ileride veri gönderen bir özellik eklenirse (örneğin uygulamadaki yapay zekâ modellerini geliştirmek için), bu özellik yalnız senin açık onayınla çalışır. Bu şartlar ve gizlilik politikası, özellik yayına girmeden önce güncellenir.",
+          "Başkasına ait bir dosyayı açıp değiştirirken o dosyanın lisansına uymak senin sorumluluğundadır."
+        ]
+      },
+      {
+        "ad": "Pro",
+        "metin": [
+          "Uygulamanın bir bölümü ücretsizdir. Pro özellikleri tek seferlik bir uygulama içi satın almayla açılır; abonelik yoktur. Güncel fiyat, satın almadan önce mağazada gösterilir.",
+          "Ödemeyi mağaza alır. Satın alma mağaza hesabına bağlıdır; uygulamayı aynı hesapla yeniden kurduğunda Pro geri yüklenir.",
+          "Test sürümlerinde (örneğin kapalı testte) bütün özellikler ücretsiz açık olabilir. Bu, yayımlanan sürümde de ücretsiz olacakları anlamına gelmez.",
+          "İadeler, uygulamayı indirdiğin mağazanın iade kurallarına göre yapılır. İade isteğini mağazaya iletirsin; bize de hello@scarpello.dev adresinden yazabilirsin.",
+          "Avrupa Ekonomik Alanı'nda ya da Birleşik Krallık'ta yaşıyorsan: Google Play'in kurallarına göre dijital içerik satın alındığında hemen kullanıma açılır ve bu yüzden yasal cayma hakkından vazgeçmiş olursun. İçerik kusurluysa, kullanılamıyorsa ya da tanımlandığı gibi çalışmıyorsa iade ya da başka bir çözüm isteme hakkın saklıdır."
+        ]
+      },
+      {
+        "ad": "Ölçü ve üretim sorumluluğu",
+        "metin": [
+          "Scarpello STL Atelier bir ölçü ve tasarım yardımcısıdır. Ölçüleri senin girdiğin sayılardan hesaplar.",
+          "Ürettiğin ya da düzenlediğin bir parçanın ölçülerini, dayanımını ve kullanılacağı işe uygunluğunu, üretmeden ve kullanmadan önce kendin denetlemelisin. Bu denetim senin sorumluluğundadır.",
+          "Uygulamayla hazırlanan parçaları can ya da mal güvenliği bakımından kritik yerlerde kullanma: yük taşıyan parçalar, basınç altında çalışan parçalar, tıbbi araç ve gereçler, taşıtların güvenlik parçaları ve benzerleri.",
+          "Yazıcı, malzeme ve üretim ayarları sonucu etkiler; uygulama bunları bilemez."
+        ]
+      },
+      {
+        "ad": "Garanti ve sorumluluk",
+        "metin": [
+          "Uygulama ve site \"olduğu gibi\" sunulur. Hatasız ya da kesintisiz çalışacağını, her dosyayı doğru açacağını ya da her işine uyacağını garanti etmeyiz. Önemli dosyalarının yedeğini tut.",
+          "Yasaların izin verdiği ölçüde, uygulamanın ya da sitenin kullanımından doğan dolaylı zararlardan (kâr kaybı, veri kaybı, hatalı üretim gibi) sorumlu değiliz. Her durumda sorumluluğumuz, uygulama için ödediğin bedelle sınırlıdır.",
+          "Bu bölüm, yaşadığın ülkenin yasalarının sana tüketici olarak tanıdığı ve sözleşmeyle kaldırılamayan hakları kısıtlamaz."
+        ]
+      },
+      {
+        "ad": "Değişiklikler",
+        "metin": [
+          "Bu şartları zaman zaman güncelleyebiliriz. Güncel metin her zaman bu sayfadadır ve sayfanın başındaki tarih her değişiklikte yenilenir."
+        ]
+      },
+      {
+        "ad": "Uygulanacak hukuk",
+        "metin": [
+          "Bu şartlara Türkiye Cumhuriyeti hukuku uygulanır. Tüketiciysen, yaşadığın ülkenin yasalarının sana tanıdığı zorunlu haklar saklıdır."
+        ]
+      },
+      {
+        "ad": "İletişim",
+        "metin": [
+          "Bu şartlarla ilgili her soru için: hello@scarpello.dev"
+        ]
+      }
     ]
   }
 }
