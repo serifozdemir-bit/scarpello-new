@@ -41,7 +41,7 @@ sayfalarını üretir ve dil seçiciye ekler. Hintçe ve Çince metinler yayınd
 
 ## Yeni ders eklemek
 
-1. `build.mjs` içindeki `DERSLER` listesine satır eklenir (adres adı, grup, görsel).
+1. `build.mjs` içindeki `PLANLAR` dizisinde dersin adres adı ilgili grubun listesine eklenir (plan ve grup buradan gelir).
 2. Her dil dosyasında `dersler` altına aynı adla ders adı ve adımlar yazılır.
 3. Video her dil için `docs/video/ders/<dil>/<ders-adı>.mp4` olarak konur (kısa, sessiz ekran kaydı; anlatım yazılı adımlardadır).
 4. Kaldırılan bir dersin adresi `build.mjs` içindeki `ESKI_DERSLER`'e yazılırsa eski adres yeni derse yönlendirilir.
@@ -66,7 +66,8 @@ node build.mjs
 
 İnceleme araçları (yayına girmez): `HEDEF=<dil klasörü> node araclar/video/kareler.js` saniyede bir kare tablosu çıkarır (`FPS=4` ile
 saniyede dört). `node araclar/video/sina.js <kök> [işaretli.json]` dört dil klasörünün (`en`, `tr`, `hi`, `zh-Hans`) hepsini denetler:
-dosyalar, biçim (H.264, 720 px, 30 fps, sessiz), süre ve çekim günlüğü. Elle yazılan dile bağlı metinler `araclar/video/yazilar.js`'tedir.
+dosyalar, biçim (H.264, 720 px, 30 fps, sessiz), süre ve çekim günlüğü. `sina.js` yalnız `HEDEF` düzenindeki çekim klasörlerini denetler (video, kapak ve `kayit.txt` yan yana); sitedeki
+`docs/video/ders/` klasörünü denetlemez. `HEDEF` verilmeden çekilirse günlük geçici klasöre yazılır, yayına girmez. Elle yazılan dile bağlı metinler `araclar/video/yazilar.js`'tedir.
 
 Kılavuzdaki ders listesi, Free / Pro ayrımı ve gruplar `build.mjs` içindeki `PLANLAR` dizisindedir; ders adları ve yazılı adımlar
 `kaynak/diller/*.json` içinde `dersler` altındadır. Kapak görselinin videonun neresinden alınacağı `araclar/video/afis.js` içindeki

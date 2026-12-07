@@ -1,5 +1,6 @@
-// Ders videolarını çeker: DIL=<en|tr|hi|zh-Hans> HEDEF=<klasör> node araclar/video/cek.js <stl-atolyesi uygulama klasörü> [ders-adı …]
+// Ders videolarını çeker: DIL=<en|tr|hi|zh-Hans> [HEDEF=<klasör>] node araclar/video/cek.js <stl-atolyesi uygulama klasörü> [ders-adı …]
 // Çıktı: <HEDEF>/<ders-adı>.mp4 (sessiz, 720 px genişlik) ve <HEDEF>/kayit.txt (her çekimin sonucu, sırayla eklenir).
+// HEDEF verilmezse çekim günlüğü yayına girmesin diye geçici klasöre yazılır (yolu ekrana basılır).
 // HEDEF verilmezse sitenin düzeni: docs/video/ders/<dil>/ (dil klasör adı küçük harf: zh-hans). Bir ders bozulursa öbürlerine devam edilir; sonunda bozulan varsa çıkış kodu 1.
 const path = require('path');
 const os = require('os');
@@ -9,10 +10,11 @@ const DERSLER = require('./dersler.js');
 
 (async () => {
   const [kok, ...istenen] = process.argv.slice(2);
-  if (!kok) { console.error('Kullanım: DIL=<dil> HEDEF=<klasör> node araclar/video/cek.js <stl-atolyesi uygulama klasörü> [ders-adı …]'); process.exit(1); }
+  if (!kok) { console.error('Kullanım: DIL=<dil> [HEDEF=<klasör>] node araclar/video/cek.js <stl-atolyesi uygulama klasörü> [ders-adı …]'); process.exit(1); }
   const hedefKlasor = process.env.HEDEF ? path.resolve(process.env.HEDEF) : siteKlasoru('video');
   fs.mkdirSync(hedefKlasor, { recursive: true });
-  const kayit = path.join(hedefKlasor, 'kayit.txt');
+  const kayit = process.env.HEDEF ? path.join(hedefKlasor, 'kayit.txt') : path.join(os.tmpdir(), `scarpello-kayit-${DIL}.txt`);
+  if (!process.env.HEDEF) console.log('Çekim günlüğü: ' + kayit);
   const yaz = (satir) => { console.log(satir); fs.appendFileSync(kayit, satir + '\n'); };
   const liste = istenen.length ? istenen : Object.keys(DERSLER);
   for (const ad of liste) if (!DERSLER[ad]) { console.error('Böyle bir ders yok: ' + ad); process.exit(1); }
