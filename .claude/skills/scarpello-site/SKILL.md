@@ -66,7 +66,7 @@ Kullanım ve dosya düzeni `README.md:49-77`'de; burada yalnız kararlar ve tuza
   güç (~55) + iki geçiş; Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
 - Ekranda görünen ve betiğin yazdığı her metin (şablon adı, örnek dosya adı) dil başına `araclar/video/yazilar.js`'te; seçiciler Türkçe
   düğme adına bağlanmaz (TECRUBE:49). Çekim, arayüz istenen dilde değilse durur (`README.md:56`): yanlış dilde video çıkabilirdi.
-- Çekim önce `HEDEF` klasörüne yazılır, `sina.js` ve göz denetiminden (`işaretli.json`) sonra siteye kopyalanır (`README.md:57-58`, `:67-70`).
+- `HEDEF` isteğe bağlıdır: verilmezse videolar doğrudan sitenin klasörüne yazılır (`README.md:57`). Önerilen yol `HEDEF=<klasör>` ile ayrı yere yazmak, `sina.js` ve göz denetiminden (`işaretli.json`) sonra siteye kopyalamaktır (`README.md:58`, `:67-70`).
 - Kapak videodan oranla alınır: varsayılan 0,9, derse göre `ZAMAN` tablosu, webp (`araclar/video/afis.js:10-29`, `README.md:72-74`).
 - Fotoğraf derslerindeki `ornek/plaka.jpg` ve `profil.jpg` Gemini ile üretildi (~0,044 $ her biri); arayüz ve sonuç gerçek kayıt
   (`README.md:77`; hafıza `scarpello-site`).
@@ -108,8 +108,8 @@ kareleri (Şerif seçer) → uygulama kayıtları (web derlemesi, betik, 4 dil) 
 
 **Bütçe:** video üretim fiyatı önce çıkarılır, bütçe sorulur, tek sahneyle denenir (Şerif'e söylenen, 1 Aralık 19:20 ve 19:33; hafıza
 `scarpello-site`). Her üretimden sonra harcama yazılır, ör. "Replicate ~7,9 $ / 10 $" (hafıza `telefon-tutacagi`). Tavan Gemini ve Replicate
-için ayrı ayrı 10 $ (Şerif 5 Aralık 17:06; TECRUBE:9). Tutacak videosunun toplamı (kendi hesap, faturadan doğrulanmadı): Gemini ~6,25 $,
-Replicate ~8,2 $ (RAP:34). İş parçacığı başına 96 ek sınırı var (TECRUBE:35).
+için ayrı ayrı 10 $ (Şerif 5 Aralık 17:06; TECRUBE:9). Toplam harcama hafızadaki rakamdır: Gemini ~5,8 $, Replicate ~7,4 $
+(Şerif 10 Aralık 2026'da doğru dedi, K6). RAP:34'teki tutacak videosu toplamı (Gemini ~6,25 $, Replicate ~8,2 $) bununla uyuşmuyor; kullanılmaz. İş parçacığı başına 96 ek sınırı var (TECRUBE:35).
 
 **Kurgu (`/mnt/project-files/site/tanitim/3-tutacak/kurgu/`):**
 - `dil.sh <dil>` bütün hattı kurar: uygulama bölümü → `kurgu.py` → müzik karışımı (RAP:12).
