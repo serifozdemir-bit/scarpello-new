@@ -172,7 +172,7 @@
       ] },
       { "ad": "Buying Pro", "metin": [
         "Pro is bought through Google Play. The store takes the payment; we never see your card or payment details.",
-        "The app learns from the store the price of Pro and the state of your purchase (completed or pending); the phone keeps only whether Pro is unlocked. In its sales records the store shows us limited information about the order (such as order number, date, country and amount). We use it only for accounting and refunds.",
+        "The app learns from the store the price of Pro and the state of your purchase (completed or pending); the phone keeps only whether Pro is unlocked. To confirm the purchase, the app sends the purchase token it got from the store back to the store; the token never reaches us. In its sales records the store shows us limited information about the order (such as order number, date, country and amount). We use it only for accounting and refunds.",
         "The store's own handling of your data is governed by the store's privacy policy."
       ] },
       { "ad": "This website", "metin": [
@@ -201,7 +201,7 @@
     "baslik": "Terms of service",
     "tanim": "The terms of use of the Scarpello STL Atelier app and the scarpello.dev website.",
     "giris": "The rules that apply when you use the app and the website. We have tried to keep them short and plain.",
-    "tarih": "Effective date: 7 December 2026",
+    "tarih": "Effective date: 20 December 2026",
     "bolumler": [
       {
         "ad": "Who we are",
@@ -214,7 +214,7 @@
         "ad": "Scope",
         "metin": [
           "These terms cover the Scarpello STL Atelier Android app and the scarpello.dev website. By installing or using the app you accept these terms.",
-          "The terms of the store you downloaded the app from (Google Play or Huawei AppGallery) also apply."
+          "The terms of the store you downloaded the app from (Google Play) also apply."
         ]
       },
       {

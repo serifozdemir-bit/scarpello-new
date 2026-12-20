@@ -156,8 +156,9 @@ ilk aday animasyonun yarısında kalmış kareydi, Şerif uyardı (Şerif 6 Aral
   çözülerek okunur (base64 → `strings`). Ham Recraft çıktısı da saklanır. Depodaki `kaynak/gorsel/amblem.svg` ve `amblem-zeminli.svg`
   (~4,9 KB) temiz (0). Denetim depoya giren kopyada yapılır.
 - Recraft ticari kullanım şartı DOĞRULANDI (20 Aralık 2026; Replicate model sayfası, Replicate şartları §5.1, Recraft Geliştirici Şartları
-  §6.2): ücretli API ile üretilen görsel bizimdir, ticari kullanılabilir. Şart: Recraft görselleri hiçbir yapay zekâ modelini (Mergen dahil)
-  eğitmekte kullanılmaz. Doğrulanmadı: amblemin tescil benzerliği; işe yazılırken "doğrulanmadı" denir.
+  §6.2): ücretli API ile üretilen görselin hakları bize geçer (Recraft telif hakkını "varsa" devreder; yapay zekâ çıktısının telifle
+  korunup korunmadığı doğrulanmadı), ticari kullanılabilir. Şart: Recraft görselleri hiçbir yapay zekâ modelini (Mergen dahil) eğitmekte
+  kullanılmaz. Doğrulanmadı: amblemin tescil benzerliği; işe yazılırken "doğrulanmadı" denir.
 - Üretilen resim doğrudan ikon olmaz; seçilirse SVG olarak yeniden çizilir ya da vektör çıktı temizlenir (hafıza `scarpello-site` 18:36).
 
 ## Uygulamayla yapılan modeller (Kolezyum biblosu, telefon tutacağı)

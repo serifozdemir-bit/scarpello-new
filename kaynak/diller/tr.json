@@ -172,7 +172,7 @@
       ] },
       { "ad": "Pro satın alma", "metin": [
         "Pro, Google Play üzerinden satın alınır. Ödemeyi mağaza alır; kart ve ödeme bilgilerini biz görmeyiz.",
-        "Uygulama mağazadan Pro'nun fiyatını ve satın almanın durumunu (alındı ya da beklemede) öğrenir; telefonda yalnız Pro'nun açık olup olmadığı saklanır. Mağaza, satış kayıtlarında bize siparişle ilgili sınırlı bilgi gösterir (sipariş numarası, tarih, ülke ve tutar gibi). Bu bilgiyi yalnız muhasebe ve iade işlemleri için kullanırız.",
+        "Uygulama mağazadan Pro'nun fiyatını ve satın almanın durumunu (alındı ya da beklemede) öğrenir; telefonda yalnız Pro'nun açık olup olmadığı saklanır. Satın almayı onaylamak için uygulama, mağazanın verdiği satın alma jetonunu yine mağazaya gönderir; jeton bize ulaşmaz. Mağaza, satış kayıtlarında bize siparişle ilgili sınırlı bilgi gösterir (sipariş numarası, tarih, ülke ve tutar gibi). Bu bilgiyi yalnız muhasebe ve iade işlemleri için kullanırız.",
         "Mağazanın kendi veri işlemesi mağazanın gizlilik politikasına bağlıdır."
       ] },
       { "ad": "Bu site", "metin": [
@@ -201,7 +201,7 @@
     "baslik": "Hizmet şartları",
     "tanim": "Scarpello STL Atelier uygulamasının ve scarpello.dev sitesinin kullanım şartları.",
     "giris": "Uygulamayı ve siteyi kullanırken geçerli kurallar. Kısa ve sade tutmaya çalıştık.",
-    "tarih": "Yürürlük tarihi: 7 Aralık 2026",
+    "tarih": "Yürürlük tarihi: 20 Aralık 2026",
     "bolumler": [
       {
         "ad": "Taraflar",
@@ -214,7 +214,7 @@
         "ad": "Kapsam",
         "metin": [
           "Bu şartlar Scarpello STL Atelier Android uygulamasını ve scarpello.dev sitesini kapsar. Uygulamayı kurarak ya da kullanarak bu şartları kabul etmiş olursun.",
-          "Uygulamayı indirdiğin mağazanın (Google Play ya da Huawei AppGallery) kendi şartları da ayrıca geçerlidir."
+          "Uygulamayı indirdiğin mağazanın (Google Play) kendi şartları da ayrıca geçerlidir."
         ]
       },
       {
