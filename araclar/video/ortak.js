@@ -98,7 +98,7 @@ async function ac(uygulamaKok, gecici) {
       destek: () => stl(prizma([[0, 0], [60, 0], [60, 10], [25, 10], [10, 40], [0, 40]], 0, 30)),
     };
     // Birim her dilde mm: uygulama en-US'te kendiliğinden inç açar (2.5); site adımları mm ile yazılı (20 Aralık 2026).
-    try { localStorage.setItem('birim', 'mm'); } catch (e) { /* dosya sayfasında depolama yoksa uygulama zaten mm açar */ }
+    try { localStorage.setItem('birim', 'mm'); } catch (e) { /* depolama yoksa uygulama bölgeye göre açar (en-US'te inç); videoda birim yazısına bakılır */ }
     // Dokunuş halkası.
     addEventListener('DOMContentLoaded', () => {
       const s = document.createElement('style');

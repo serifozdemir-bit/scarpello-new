@@ -11,10 +11,11 @@
 | `kaynak/stil.css` | Görünüm: renkler, yazı tipleri, cetvel, sayfa düzenleri. |
 | `kaynak/site.js` | Tepedeki cetvelin sayıları ve sürgüsü. Sayfa içeriği bu betiğe bağlı değildir. |
 | `kaynak/gorsel/` | Amblem, ikonlar ve uygulamadan ekran görüntüleri. |
+| `kaynak/gorsel/ekran/<dil>/` | Ana sayfa ve Özellikler'deki telefon görselleri, dil başına (`olc`, `parca`, `sema`, `teknik` `.webp`, 600×1230). Ders videolarından alınır (olc ← measure-radius, parca ← part-from-profile, sema ← photo-family, teknik ← technical-view). Özelliklerde dosya yoksa "görüntü yakında" çıkar; ana sayfada `olc` yoksa üretim durur. |
 | `kaynak/yazi/` | Yazı tipleri (Marcellus, Instrument Sans) ve lisansları (SIL OFL 1.1). |
 | `docs/video/` | Videoların TEK kopyası (depo büyümesin diye `kaynak/`ta durmaz; üretim bu klasörü silmez). |
 | `docs/video/ders/<dil>/` | Ders videoları, dil başına (`en`, `tr`, `hi`, `zh-hans`): `<ders-adı>.mp4` ve `sureler.json`. Sayfanın dilinde dosya varsa ders sayfasında oynatıcı çıkar, yoksa "video yakında". Kapaklar `kaynak/gorsel/ders/<dil>/<ders-adı>.webp`. Biçim: H.264 Main, yuv420p, 720 px genişlik, 30 fps, sessiz, `moov` başta (telefonda oynar). |
-| `docs/video/tanitim/` | Ana sayfadaki tanıtım videoları: `<ad>-<dil>.mp4` (ör. `tutacak-tr.mp4`), kapakları `kaynak/gorsel/tanitim/<ad>-<dil>.webp` (yoksa `<ad>.webp`). Liste ve videoda kullanılan araçlar `build.mjs` başındaki `TANITIM`'da, yazıları dil dosyasında `ana.tanitim`. Bir dilin dosyası yoksa video o dilde görünmez. |
+| `docs/video/tanitim/` | Ana sayfadaki tanıtım videoları: `<ad>-<dil>.mp4` (ör. `tutacak-tr.mp4`), kapakları `kaynak/gorsel/tanitim/<ad>-<dil>.webp` (yoksa `<ad>.webp`). Liste ve videoda kullanılan araçlar `build.mjs` başındaki `TANITIM`'da, yazıları dil dosyasında `ana.tanitim`. Bir dilin dosyası yoksa video o dilde görünmez. Biçim: H.264 High, yuv420p, `moov` başta; denetim `node araclar/video/sina.js --tanitim docs/video/tanitim`. |
 | `araclar/video/` | Ders videolarını çeken betikler (aşağıda). |
 | `build.mjs` | Sayfaları üretir. Sayfa listesi, ders sırası ve dil sırası bu dosyanın başındadır. |
 | `docs/` | Üretilen site. **Elle düzenlenmez**; her üretimde silinip yeniden yazılır (`docs/video/` hariç). |

@@ -24,19 +24,19 @@ Kullanıcı Şerif'tir; çalışma düzeni (şef, iş parçacığı, kanıt, ona
   çerez, form yok (`README.md:3-4`). Alan adı scarpello.dev (Hostinger, 30 Kasım 2026); posta hello@scarpello.dev (Zoho Mail Lite)
   (hafıza `site-ve-video`, `scarpello-site`).
 - Üretim: `node build.mjs` (bağımlılıksız). Okur `kaynak/` (diller, stil.css, site.js, gorsel, yazi), yazar `docs/` (`build.mjs:1-4`).
-  `docs/` elle düzenlenmez; her üretimde `docs/video/` dışındaki her şey silinip yeniden yazılır (`build.mjs:289`). Sonra `kaynak/` ile
+  `docs/` elle düzenlenmez; her üretimde `docs/video/` dışındaki her şey silinip yeniden yazılır (`build.mjs:293`). Sonra `kaynak/` ile
   birlikte `docs/` de depoya gönderilir (`README.md:22-30`).
 - Yayın: GitHub Pages, `main` / `docs`, özel alan adı. `build.mjs` her üretimde `docs/CNAME` (scarpello.dev), `.nojekyll`, `robots.txt` ve
-  `sitemap.xml` yazar (`build.mjs:317-321`). Pages'i Şerif Settings → Pages'ten elle açtı; Pages API'si bu ortamdan kapalıydı (proxy 403),
+  `sitemap.xml` yazar (`build.mjs:321-325`). Pages'i Şerif Settings → Pages'ten elle açtı; Pages API'si bu ortamdan kapalıydı (proxy 403),
   "Enforce HTTPS" Şerif işaretledi; DNS 4 A kaydı (185.199.108-111.153) + www CNAME (1 Aralık 2026; hafıza `scarpello-site`).
 - Dört dil: `DIL_SIRASI = ['en', 'tr', 'hi', 'zh-hans']`, ilki kökte, öbürleri kendi klasöründe; HTML dili `zh-Hans` (`build.mjs:17-21`).
   `kaynak/diller/<dil>.json` konunca o dilin sayfaları ve dil seçicideki yeri kendiliğinden üretilir (`README.md:37-40`). Dil kendiliğinden
-  değişmez. Her sayfada `hreflang` bağlantıları (`build.mjs:89`, `:100`). Dil kodları yüzeye göre değişir: uygulama `zh-Hans`, site klasörü
+  değişmez. Her sayfada `hreflang` bağlantıları (`build.mjs:93`, `:104`). Dil kodları yüzeye göre değişir: uygulama `zh-Hans`, site klasörü
   `zh-hans`, Play `zh-CN` (eşleme `stl-atolyesi` becerisinin `yayin.md`'sinde).
 - Adresler: İngilizce kökte (`/`, `/features/`, `/guide/`, `/pricing/`, `/atelier/`, `/privacy/`, `/terms/`), dersler `/guide/<ders-adı>/`;
   gizlilik `https://scarpello.dev/privacy/`, hizmet şartları `https://scarpello.dev/terms/` (PR 7, avukat görmedi) (`README.md:32-35`).
 - Kılavuz: ders listesi, Free / Pro ve gruplar `build.mjs` `PLANLAR`'da; kaldırılan ders `ESKI_DERSLER` ile yeni derse yönlenir
-  (`README.md:42-47`). Ders sayfasında oynatıcı `preload="metadata" muted`, video yoksa "video yakında" (`build.mjs:218-220`).
+  (`README.md:42-47`). Ders sayfasında oynatıcı `preload="metadata" muted`, video yoksa "video yakında" (`build.mjs:223-224`).
 - Görünüm yönü (Şerif onaylı, 30 Kasım 18:34): ölçü aleti ustasının kataloğu: koyu yeşil, porselen kâğıt, pirinç, tepede mm bölüntülü cetvel
   ve kaydırmayı ölçen sürgü (`kaynak/stil.css:1-3`; hafıza `scarpello-site`). Kapsam yalnız uygulamanın tanıtımı; çatı ad konuşulmuyor, sorma
   (hafıza `site-ve-video`).
@@ -59,10 +59,19 @@ Kullanım ve dosya düzeni `README.md:49-77`'de; burada yalnız kararlar ve tuza
 - Videolar depoda TEK kopya: `docs/video/ders/<dil>/<ders>.mp4` + `sureler.json`; kapaklar `kaynak/gorsel/ders/<dil>/<ders>.webp`; dil
   klasörü küçük harf (`zh-hans`) (`README.md:15-16`; PR 4, 6 Aralık).
 - Biçim: H.264 Main, `yuv420p`, 720 px genişlik, 30 fps, sessiz, `moov` başta; süre 5-60 sn; diller arası süre farkı en çok %25
-  (`README.md:16`, `araclar/video/sina.js:35`, `:41`, `:52`).
+  (`README.md:16`, `araclar/video/sina.js:60`, `:68`, `:79`).
+- 2.6.3 yeniden çekimi (20 Aralık 2026, PR 10): bulut Chromium'u (SwiftShader) PR 64'ten beri tam opak alt paneli (`#alt`) 3B sahnenin
+  üstüne yanlış yerde örtüyor (sahnenin üstü kesilir, kesitte model hiç görünmez); telefonda yok (Şerif denedi). Çekimde `#alt{opacity:.999}`
+  (`ortak.js`), panel pikselleri aynı kalır. en-US uygulamayı inçle açar: çekimde `localStorage birim=mm`. Karşılama `karsilamaSure=0`.
+- Tuzak: `/mnt/project-files`'a yazılan her dosya Anthropic c2pa imzası alır (bayt değişir, içerik aynı). Depoya giden video ve görsel
+  `/tmp`'den kopyalanır; oradan geleni `ffmpeg -c copy -map_metadata -1 -movflags +faststart` ile `/tmp`'ye aktar. `sina.js` (ders) ve
+  `sina.js --tanitim docs/video/tanitim` yuv420p, `moov` başta ve c2pa yokluğunu da denetler.
+- Sitedeki telefon görselleri dile göre `kaynak/gorsel/ekran/<dil>/<olc|parca|sema|teknik>.webp` (600×1230), ders videolarından
+  süreye oranla alınan kare: olc ← measure-radius 0,68 (R 15 · ⌀ 30 görünür), parca ← part-from-profile 0,43, sema ← photo-family 0,59,
+  teknik ← technical-view 0,95. Ana sayfada `olc` yoksa `node build.mjs` durur (README tablosu).
 - Netlik: 400×820 CSS düzeni, 800×1640 kayıt, uygulamaya ekran yoğunluğu 2 bildirilir, 720 px'e küçültülür (`ortak.js:14`, `:23`).
-- Dokunuş halkası 44 px, pirinç dolgulu (`ortak.js:103`). Fırça sürüşü: fırça 4 px'ten kısa adımı darbe saymaz; `fircaSur` eşit ve en az
-  5 px adım atar (`ortak.js:184-186`). Geren fırçalar (Kabart, Şişir, Sırt, Çimdik) yüksek güçte "Yüzey gerildi" deyip darbeyi keser: orta
+- Dokunuş halkası 44 px, pirinç dolgulu (`ortak.js:108`). Fırça sürüşü: fırça 4 px'ten kısa adımı darbe saymaz; `fircaSur` eşit ve en az
+  5 px adım atar (`ortak.js:189-191`). Geren fırçalar (Kabart, Şişir, Sırt, Çimdik) yüksek güçte "Yüzey gerildi" deyip darbeyi keser: orta
   güç (~55) + iki geçiş; Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
 - Ekranda görünen ve betiğin yazdığı her metin (şablon adı, örnek dosya adı) dil başına `araclar/video/yazilar.js`'te; seçiciler Türkçe
   düğme adına bağlanmaz (TECRUBE:49). Çekim, arayüz istenen dilde değilse durur (`README.md:56`): yanlış dilde video çıkabilirdi.
@@ -120,6 +129,8 @@ için ayrı ayrı 10 $ (Şerif 5 Aralık 17:06; TECRUBE:9). Toplam harcama hafı
   oynamayabileceği için engel sayıldı, `yuv420p`'ye çevrildi (`/mnt/project-files/site/ana-sayfa/inceleme-pr1.md:10-14`, `:44`; Şerif 6 Aralık A).
 - Son dosya: H.264 High, level 3.1, `yuv420p`, AAC 44,1 kHz, `moov` başta, ~91 sn, ~19 MB (ffprobe `docs/video/tanitim/tutacak-tr.mp4`,
   10 Aralık 2026). Şerif: yeniden sıkıştırma yok, 19 MB sorun değil, yalnız kayıpsız faststart (`plan-ana-sayfa.md:30`, S5).
+- 20 Aralık 2026 (PR 10): uygulama bölümü yeniden kurulunca `xfade`/`fade` çıktısı yine `yuv444p` ve `moov` sonda çıktı; `kurgu.py`'ye son
+  `format=yuv420p` + `-pix_fmt yuv420p -profile:v high`, `dil.sh`'ye `-map_metadata -1 -movflags +faststart` eklendi (proje dosyalarında).
 
 **Kapanış kartı:** slogan videoya gömülür, yapay zekâya yaptırılmaz; kart kodla, kendi yazı tipimizle: amblem + "Scarpello STL Atelier" +
 slogan; montajda yalnız efekt; dil başına ayrı kart (Şerif 1 Aralık 19:37; hafıza `scarpello-site`; `video-plan.md` §1). Efektli kart
@@ -137,7 +148,7 @@ kendi çevirisi, geri bildirimle denetlenir (RAP:27-31).
 
 **Ana sayfadaki yeri (Şerif 6 Aralık 12:54; `plan-ana-sayfa.md:25-31`):** 90 sn'nin tamamı; dokununca müzikle başlar (`preload="none"`);
 yapılmamış 3 video görünmez; Pro araç varsa etiketlenir. Liste `build.mjs` `TANITIM` (`build.mjs:45-49`). Kapak: dile özel sloganlı
-kapanış kartının videonun bitiminden 1 sn önceki karesi (`kaynak/gorsel/tanitim/<ad>-<dil>.webp`, yoksa `<ad>.webp`; `build.mjs:144-146`);
+kapanış kartının videonun bitiminden 1 sn önceki karesi (`kaynak/gorsel/tanitim/<ad>-<dil>.webp`, yoksa `<ad>.webp`; `build.mjs:149-150`);
 ilk aday animasyonun yarısında kalmış kareydi, Şerif uyardı (Şerif 6 Aralık 13:34; `inceleme-pr1.md:48`). Oynat düğmesi sağ altta.
 `video-plan.md` §4b'deki öneriler onay değildir (Şerif 6 Aralık 12:43).
 

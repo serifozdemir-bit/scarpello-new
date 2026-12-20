@@ -63,6 +63,8 @@ const kokten = (dil, yol) => '../'.repeat(derinlik(dil, yol));
 const adres = (dil, yol) => klasor(dil, yol).map((p) => p + '/').join('');
 
 function telefon(ad, alt, dil, k) {
+  // Ekran görseli yoksa derleme durur (ana sayfada yedek kutu yok; özelliklerde gorselVar ile "görüntü yakında" gösterilir).
+  if (!gorselVar(ad, dil)) throw new Error(`ekran görseli yok: kaynak/${ekranYolu(ad, dil)}`);
   return `<div class="tel" role="img" aria-label="${e(alt)}" style="background-image:url('${k}${ekranYolu(ad, dil)}')"></div>`;
 }
 // Video süreleri (saniye): araclar/video/afis.js yazar.
