@@ -50,7 +50,9 @@ const TANITIM = [
 const tanitimVideo = (ad, dil) => `video/tanitim/${ad}-${dil.kod}.mp4`;
 
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const gorselVar = (ad) => ad && existsSync(join(KAYNAK, 'gorsel', ad + '.webp'));
+// Uygulama ekranı görselleri dil başına: kaynak/gorsel/ekran/<dil>/<ad>.webp (her dilin sayfası kendi arayüzünü gösterir; 20 Aralık 2026).
+const ekranYolu = (ad, dil) => `gorsel/ekran/${dil.kod}/${ad}.webp`;
+const gorselVar = (ad, dil) => ad && existsSync(join(KAYNAK, ekranYolu(ad, dil)));
 const dersVideo = (slug, dil) => `video/ders/${dil.kod}/${slug}.mp4`;
 const videoVar = (slug, dil) => existsSync(join(CIKTI, dersVideo(slug, dil)));
 
@@ -60,8 +62,8 @@ const derinlik = (dil, yol) => klasor(dil, yol).length;
 const kokten = (dil, yol) => '../'.repeat(derinlik(dil, yol));
 const adres = (dil, yol) => klasor(dil, yol).map((p) => p + '/').join('');
 
-function telefon(sinif, alt) {
-  return `<div class="tel ${sinif}" role="img" aria-label="${e(alt)}"></div>`;
+function telefon(ad, alt, dil, k) {
+  return `<div class="tel" role="img" aria-label="${e(alt)}" style="background-image:url('${k}${ekranYolu(ad, dil)}')"></div>`;
 }
 // Video süreleri (saniye): araclar/video/afis.js yazar.
 const sureDosya = (dil) => join(VIDEO, 'ders', dil.kod, 'sureler.json');
@@ -169,7 +171,7 @@ function anaSayfa(dil) {
     <p>${e(t.giris)}</p>
     <div class="magaza"><span>Google Play<small>${e(dil.site.yakinda)}</small></span></div>
   </div>
-  <figure>${telefon('olc', t.gorselAlt)}<figcaption>${e(t.uc[0].olcu)} · ø 30${dil.kod === 'tr' ? ',' : '.'}00 mm</figcaption></figure>
+  <figure>${telefon('olc', t.gorselAlt, dil, k)}<figcaption>${e(t.uc[0].olcu)} · ø 30${dil.kod === 'tr' ? ',' : '.'}00 mm</figcaption></figure>
 </div></section>
 ${tanitimBolumu(dil, yol)}<section class="bolum acik"><div class="ic">
   <h2>${e(t.h2)}</h2>
@@ -188,10 +190,10 @@ ${tanitimBolumu(dil, yol)}<section class="bolum acik"><div class="ic">
 }
 
 function ozellikler(dil) {
-  const yol = ['features'], t = dil.features;
+  const yol = ['features'], t = dil.features, k = kokten(dil, yol);
   const satir = (o, i) => {
     const g = OZELLIK_GORSEL[i];
-    const gorsel = g === null ? '' : `<figure>${gorselVar(g) ? telefon(g, o.alt) : `<div class="duz">${e(dil.site.goruntuYakinda)}</div>`}</figure>`;
+    const gorsel = g === null ? '' : `<figure>${gorselVar(g, dil) ? telefon(g, o.alt, dil, k) : `<div class="duz">${e(dil.site.goruntuYakinda)}</div>`}</figure>`;
     const ozet = o.ozet.length ? `<dl>${o.ozet.map(([a, b]) => `<dt>${e(a)}</dt><dd>${e(b)}</dd>`).join('')}</dl>` : '';
     return `<div class="oz${g === null ? ' tek' : ''}">${gorsel}<div><h2>${e(o.ad)}</h2><p>${e(o.metin)}</p>${ozet}</div></div>`;
   };

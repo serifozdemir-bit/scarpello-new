@@ -158,10 +158,6 @@ img{max-width:100%}
 [hidden]{display:none!important}
 .atla{position:absolute;left:-999px;top:0;background:var(--fildisi);color:var(--murekkep);padding:10px 16px;z-index:20}
 .atla:focus{left:8px;top:8px}
-.olc{background-image:url("gorsel/olc.webp")}
-.teknik{background-image:url("gorsel/teknik.webp")}
-.aci{background-image:url("gorsel/aci.webp")}
-.acilis{background-image:url("gorsel/acilis.webp")}
 .marka img{width:40px;height:40px;flex:none;display:block}
 .diller{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.85rem;color:var(--soluk-k)}
 .diller a{text-decoration:none;padding-block:6px}
@@ -173,9 +169,6 @@ img{max-width:100%}
 .gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .oz.tek{grid-template-columns:minmax(0,1fr)}
 .posta{max-width:none;font-size:clamp(1.2rem,3vw,1.9rem);text-decoration:none;border-bottom:1px solid var(--pirinc);color:var(--fildisi)}
-.kesit{background-image:url("gorsel/kesit.webp")}
-.parca{background-image:url("gorsel/parca.webp")}
-.sema{background-image:url("gorsel/sema.webp")}
 @media (max-width:760px){.sag{gap:0 20px}}
 .metin .tarih{color:var(--soluk);font-size:.9rem}
 .plan{padding-block:8px 40px}
