@@ -154,7 +154,7 @@
     "baslik": "Gizlilik politikası",
     "tanim": "Scarpello STL Atelier gizlilik politikası: uygulama senden veri toplamaz, dosyaların telefonunda kalır.",
     "giris": "Scarpello STL Atelier senden veri toplamaz. Dosyaların, fotoğrafların ve ölçülerin telefonunda kalır.",
-    "tarih": "Yürürlük tarihi: 1 Aralık 2026",
+    "tarih": "Yürürlük tarihi: 20 Aralık 2026",
     "bolumler": [
       { "ad": "Kısaca", "metin": [
         "Uygulamada hesap açılmaz, reklam gösterilmez, kullanım sayacı ya da izleme aracı bulunmaz.",
@@ -171,8 +171,8 @@
         "Uygulamayı kaldırdığında ya da telefonun ayarlarından uygulama verisini sildiğinde bu veriler silinir. Kendi kaydettiğin dosyalar (STL, PNG, SVG) kaydettiğin yerde kalır."
       ] },
       { "ad": "Pro satın alma", "metin": [
-        "Pro, uygulamayı indirdiğin mağaza (Google Play ya da Huawei AppGallery) üzerinden satın alınır. Ödemeyi mağaza alır; kart ve ödeme bilgilerini biz görmeyiz.",
-        "Uygulama mağazadan yalnız Pro'nun açık olup olmadığını öğrenir. Mağaza, satış kayıtlarında bize siparişle ilgili sınırlı bilgi gösterir (sipariş numarası, tarih, ülke ve tutar gibi). Bu bilgiyi yalnız muhasebe ve iade işlemleri için kullanırız.",
+        "Pro, Google Play üzerinden satın alınır. Ödemeyi mağaza alır; kart ve ödeme bilgilerini biz görmeyiz.",
+        "Uygulama mağazadan Pro'nun fiyatını ve satın almanın durumunu (alındı ya da beklemede) öğrenir; telefonda yalnız Pro'nun açık olup olmadığı saklanır. Mağaza, satış kayıtlarında bize siparişle ilgili sınırlı bilgi gösterir (sipariş numarası, tarih, ülke ve tutar gibi). Bu bilgiyi yalnız muhasebe ve iade işlemleri için kullanırız.",
         "Mağazanın kendi veri işlemesi mağazanın gizlilik politikasına bağlıdır."
       ] },
       { "ad": "Bu site", "metin": [

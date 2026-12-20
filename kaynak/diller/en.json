@@ -154,7 +154,7 @@
     "baslik": "Privacy policy",
     "tanim": "The privacy policy of Scarpello STL Atelier: the app collects no data, and your files stay on your phone.",
     "giris": "Scarpello STL Atelier collects no data from you. Your files, photos and dimensions stay on your phone.",
-    "tarih": "Effective date: 1 December 2026",
+    "tarih": "Effective date: 20 December 2026",
     "bolumler": [
       { "ad": "In short", "metin": [
         "The app has no accounts, shows no ads, and contains no usage counters or tracking tools.",
@@ -171,8 +171,8 @@
         "It is deleted when you uninstall the app or clear the app's data in your phone's settings. Files you saved yourself (STL, PNG, SVG) stay where you saved them."
       ] },
       { "ad": "Buying Pro", "metin": [
-        "Pro is bought through the store you downloaded the app from (Google Play or Huawei AppGallery). The store takes the payment; we never see your card or payment details.",
-        "The app learns from the store only whether Pro is unlocked. In its sales records the store shows us limited information about the order (such as order number, date, country and amount). We use it only for accounting and refunds.",
+        "Pro is bought through Google Play. The store takes the payment; we never see your card or payment details.",
+        "The app learns from the store the price of Pro and the state of your purchase (completed or pending); the phone keeps only whether Pro is unlocked. In its sales records the store shows us limited information about the order (such as order number, date, country and amount). We use it only for accounting and refunds.",
         "The store's own handling of your data is governed by the store's privacy policy."
       ] },
       { "ad": "This website", "metin": [
