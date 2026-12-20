@@ -59,7 +59,7 @@ Kullanım ve dosya düzeni `README.md:50-78`'de; burada yalnız kararlar ve tuza
 - Videolar depoda TEK kopya: `docs/video/ders/<dil>/<ders>.mp4` + `sureler.json`; kapaklar `kaynak/gorsel/ders/<dil>/<ders>.webp`; dil
   klasörü küçük harf (`zh-hans`) (`README.md:16-17`; PR 4, 6 Aralık).
 - Biçim: H.264 Main, `yuv420p`, 720 px genişlik, 30 fps, sessiz, `moov` başta; süre 5-60 sn; diller arası süre farkı en çok %25
-  (`README.md:17`, `araclar/video/sina.js:62`, `:70`, `:81`).
+  (`README.md:17`, `araclar/video/sina.js:63`, `:71`, `:82`).
 - 2.6.3 yeniden çekimi (20 Aralık 2026, PR 10): bulut Chromium'u (SwiftShader) PR 64'ten beri tam opak alt paneli (`#alt`) 3B sahnenin
   üstüne yanlış yerde örtüyor (sahnenin üstü kesilir, kesitte model hiç görünmez); telefonda yok (Şerif denedi). Çekimde `#alt{opacity:.999}`
   (`ortak.js`), panel pikselleri aynı kalır. en-US uygulamayı inçle açar: çekimde `localStorage birim=mm`. Karşılama `karsilamaSure=0`.
