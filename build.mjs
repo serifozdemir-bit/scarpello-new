@@ -167,7 +167,7 @@ function anaSayfa(dil) {
   <div class="yazi">
     <h1>${e(t.h1)}</h1>
     <p>${e(t.giris)}</p>
-    <div class="magaza"><span>Google Play<small>${e(dil.site.yakinda)}</small></span><span>AppGallery<small>${e(dil.site.yakinda)}</small></span></div>
+    <div class="magaza"><span>Google Play<small>${e(dil.site.yakinda)}</small></span></div>
   </div>
   <figure>${telefon('olc', t.gorselAlt)}<figcaption>${e(t.uc[0].olcu)} · ø 30${dil.kod === 'tr' ? ',' : '.'}00 mm</figcaption></figure>
 </div></section>

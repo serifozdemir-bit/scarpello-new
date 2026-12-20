@@ -150,11 +150,15 @@ ilk aday animasyonun yarısında kalmış kareydi, Şerif uyardı (Şerif 6 Aral
   paylı) ve tek renk katman, Play 512, favicon 32/48, ikon 192, apple-touch 180. Play simgesi 24 bit çıkmıştı, 32 bit kopyası kullanıldı
   (`stl-atolyesi` becerisinin `yayin.md`'si).
 - "Yalnız Gemini" kararı Mergen eğitim görselleri içindi; amblemde Replicate kullanıldı (Şerif, 30 Kasım 18:40; hafıza `scarpello-site`).
-- Recraft SVG'sindeki c2pa `<metadata>` bloğu silinir (dosya 2-5 KB). Gözlem (10 Aralık 2026, `grep -c c2pa`): `/mnt/project-files/site/amblem/*.svg`
-  ve `amblem-adaylari/*.temiz.svg` dosyalarında blok yeniden görünüyor (2 eşleşme); depodaki `kaynak/gorsel/amblem.svg` ve
-  `amblem-zeminli.svg` (~4,9 KB) temiz (0). Denetim depoya giren kopyada yapılır.
-- Doğrulanmadı: Recraft çıktısının ticari kullanım şartı ve amblemin tescil benzerliği (hafıza `scarpello-site`, amblem kararı). İşe yazılırken
-  "doğrulanmadı" denir.
+- c2pa `<metadata>` bloğu (Şerif, 20 Aralık 2026, "öneriler kabul"): yalnız Anthropic'in dosya imzası silinir (bloğun içinde "Anthropic, PBC"
+  ve "Claude provided this file" geçer; proje klasörüne yazılan dosyaya kendiliğinden eklenir, 2 eşleşme). Recraft'ın koyduğu işaret (meta
+  veri, filigran, köken bilgisi) silinmez ve değiştirilmez: Recraft Geliştirici Şartları §6.4 (20 Ekim 2026). Bloğun sahibi silmeden önce
+  çözülerek okunur (base64 → `strings`). Ham Recraft çıktısı da saklanır. Depodaki `kaynak/gorsel/amblem.svg` ve `amblem-zeminli.svg`
+  (~4,9 KB) temiz (0). Denetim depoya giren kopyada yapılır.
+- Recraft ticari kullanım şartı DOĞRULANDI (20 Aralık 2026; Replicate model sayfası, Replicate şartları §5.1, Recraft Geliştirici Şartları
+  §6.2): ücretli API ile üretilen görselin hakları bize geçer (Recraft telif hakkını "varsa" devreder; yapay zekâ çıktısının telifle
+  korunup korunmadığı doğrulanmadı), ticari kullanılabilir. Şart: Recraft görselleri hiçbir yapay zekâ modelini (Mergen dahil) eğitmekte
+  kullanılmaz. Doğrulanmadı: amblemin tescil benzerliği; işe yazılırken "doğrulanmadı" denir.
 - Üretilen resim doğrudan ikon olmaz; seçilirse SVG olarak yeniden çizilir ya da vektör çıktı temizlenir (hafıza `scarpello-site` 18:36).
 
 ## Uygulamayla yapılan modeller (Kolezyum biblosu, telefon tutacağı)
