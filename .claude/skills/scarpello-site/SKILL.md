@@ -75,7 +75,7 @@ Kullanım ve dosya düzeni `README.md:50-78`'de; burada yalnız kararlar ve tuza
   güç (~55) + iki geçiş; Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
 - Ekranda görünen ve betiğin yazdığı her metin (şablon adı, örnek dosya adı) dil başına `araclar/video/yazilar.js`'te; seçiciler Türkçe
   düğme adına bağlanmaz (TECRUBE:49). Çekim, arayüz istenen dilde değilse durur (`README.md:57`): yanlış dilde video çıkabilirdi.
-- `HEDEF` isteğe bağlıdır: verilmezse videolar doğrudan sitenin klasörüne yazılır (`README.md:58`). Önerilen yol `HEDEF=<klasör>` ile ayrı yere yazmak, `sina.js` ve göz denetiminden (`işaretli.json`) sonra siteye kopyalamaktır (`README.md:59`, `:67-70`).
+- `HEDEF` isteğe bağlıdır: verilmezse videolar doğrudan sitenin klasörüne yazılır (`README.md:58`). Önerilen yol `HEDEF=<klasör>` ile ayrı yere yazmak, `sina.js` ve göz denetiminden (`işaretli.json`) sonra siteye kopyalamaktır (`README.md:59`, `:68-71`).
 - Kapak videodan oranla alınır: varsayılan 0,9, derse göre `ZAMAN` tablosu, webp (`araclar/video/afis.js:10-29`, `README.md:73-75`).
 - Fotoğraf derslerindeki `ornek/plaka.jpg` ve `profil.jpg` Gemini ile üretildi (~0,044 $ her biri); arayüz ve sonuç gerçek kayıt
   (`README.md:78`; hafıza `scarpello-site`).

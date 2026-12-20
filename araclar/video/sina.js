@@ -39,6 +39,7 @@ if (TANITIM) {
     if (!v.streams.some((s) => s.codec_type === 'audio')) kal.push(`${d}: ses yok`);
     for (const n of bicimSorunu(f, v)) kal.push(`${d}: ${n}`);
   }
+  console.log(`Tanıtım videosu: ${dosyalar.length}`);
   console.log(kal.length ? kal.join('\n') : 'Bütün tanıtım videoları geçti.'); console.log(`KALAN: ${kal.length}`);
   process.exit(kal.length ? 1 : 0);
 }
