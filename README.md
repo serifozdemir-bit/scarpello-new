@@ -67,7 +67,7 @@ node build.mjs
 
 İnceleme araçları (yayına girmez): `HEDEF=<dil klasörü> node araclar/video/kareler.js` saniyede bir kare tablosu çıkarır (`FPS=4` ile
 saniyede dört). `node araclar/video/sina.js <kök> [işaretli.json]` dört dil klasörünün (`en`, `tr`, `hi`, `zh-Hans`) hepsini denetler:
-dosyalar, biçim (H.264, 720 px, 30 fps, sessiz), süre ve çekim günlüğü. `sina.js` yalnız `HEDEF` düzenindeki çekim klasörlerini denetler (video, kapak ve `kayit.txt` yan yana); sitedeki
+dosyalar, biçim (H.264 Main, yuv420p, 720 px, 30 fps, sessiz, `moov` başta, c2pa imzası yok), süre ve çekim günlüğü. `node araclar/video/sina.js --tanitim docs/video/tanitim` tanıtım videolarını (H.264 High/Main, yuv420p, sesli, `moov` başta, c2pa yok) denetler. `sina.js` yalnız `HEDEF` düzenindeki çekim klasörlerini denetler (video, kapak ve `kayit.txt` yan yana); sitedeki
 `docs/video/ders/` klasörünü denetlemez. `HEDEF` verilmeden çekilirse günlük geçici klasöre yazılır, yayına girmez. Elle yazılan dile bağlı metinler `araclar/video/yazilar.js`'tedir.
 
 Kılavuzdaki ders listesi, Free / Pro ayrımı ve gruplar `build.mjs` içindeki `PLANLAR` dizisindedir; ders adları ve yazılı adımlar

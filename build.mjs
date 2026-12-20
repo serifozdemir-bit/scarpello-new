@@ -289,6 +289,8 @@ function yonlendirme(dil, eski, yeni) {
 }
 
 // ---- üretim ----
+// Ana sayfanın ekran görseli her dilde olmalı; eksikse docs/ silinmeden durulur (yarım docs/ kalmasın).
+for (const dil of diller) if (!gorselVar('olc', dil)) throw new Error(`ekran görseli yok: kaynak/${ekranYolu('olc', dil)}`);
 mkdirSync(CIKTI, { recursive: true });
 for (const ad of readdirSync(CIKTI)) if (ad !== 'video') rmSync(join(CIKTI, ad), { recursive: true, force: true });
 let sayi = 0;

@@ -31,7 +31,9 @@ const bicimSorunu = (f, v) => {
 if (TANITIM) {
   const k = process.argv[3]; if (!k) { console.error('Kullanım: node araclar/video/sina.js --tanitim <klasör>'); process.exit(1); }
   const kal = [];
-  for (const d of fs.readdirSync(k).filter((d) => d.endsWith('.mp4')).sort()) {
+  const dosyalar = fs.existsSync(k) ? fs.readdirSync(k).filter((d) => d.endsWith('.mp4')) : [];
+  if (!dosyalar.length) kal.push(`${k}: mp4 yok`);
+  for (const d of dosyalar.sort()) {
     const f = path.join(k, d), v = probe(f), vs = v.streams.filter((s) => s.codec_type === 'video');
     if (vs.length !== 1 || vs[0].codec_name !== 'h264' || !['High', 'Main'].includes(vs[0].profile)) kal.push(`${d}: H.264 High/Main değil`);
     if (!v.streams.some((s) => s.codec_type === 'audio')) kal.push(`${d}: ses yok`);

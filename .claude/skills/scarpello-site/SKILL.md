@@ -24,19 +24,19 @@ Kullanıcı Şerif'tir; çalışma düzeni (şef, iş parçacığı, kanıt, ona
   çerez, form yok (`README.md:3-4`). Alan adı scarpello.dev (Hostinger, 30 Kasım 2026); posta hello@scarpello.dev (Zoho Mail Lite)
   (hafıza `site-ve-video`, `scarpello-site`).
 - Üretim: `node build.mjs` (bağımlılıksız). Okur `kaynak/` (diller, stil.css, site.js, gorsel, yazi), yazar `docs/` (`build.mjs:1-4`).
-  `docs/` elle düzenlenmez; her üretimde `docs/video/` dışındaki her şey silinip yeniden yazılır (`build.mjs:293`). Sonra `kaynak/` ile
-  birlikte `docs/` de depoya gönderilir (`README.md:22-30`).
+  `docs/` elle düzenlenmez; her üretimde `docs/video/` dışındaki her şey silinip yeniden yazılır (`build.mjs:295`). Sonra `kaynak/` ile
+  birlikte `docs/` de depoya gönderilir (`README.md:23-31`).
 - Yayın: GitHub Pages, `main` / `docs`, özel alan adı. `build.mjs` her üretimde `docs/CNAME` (scarpello.dev), `.nojekyll`, `robots.txt` ve
-  `sitemap.xml` yazar (`build.mjs:321-325`). Pages'i Şerif Settings → Pages'ten elle açtı; Pages API'si bu ortamdan kapalıydı (proxy 403),
+  `sitemap.xml` yazar (`build.mjs:323-327`). Pages'i Şerif Settings → Pages'ten elle açtı; Pages API'si bu ortamdan kapalıydı (proxy 403),
   "Enforce HTTPS" Şerif işaretledi; DNS 4 A kaydı (185.199.108-111.153) + www CNAME (1 Aralık 2026; hafıza `scarpello-site`).
 - Dört dil: `DIL_SIRASI = ['en', 'tr', 'hi', 'zh-hans']`, ilki kökte, öbürleri kendi klasöründe; HTML dili `zh-Hans` (`build.mjs:17-21`).
-  `kaynak/diller/<dil>.json` konunca o dilin sayfaları ve dil seçicideki yeri kendiliğinden üretilir (`README.md:37-40`). Dil kendiliğinden
+  `kaynak/diller/<dil>.json` konunca o dilin sayfaları ve dil seçicideki yeri kendiliğinden üretilir (`README.md:38-41`). Dil kendiliğinden
   değişmez. Her sayfada `hreflang` bağlantıları (`build.mjs:93`, `:104`). Dil kodları yüzeye göre değişir: uygulama `zh-Hans`, site klasörü
   `zh-hans`, Play `zh-CN` (eşleme `stl-atolyesi` becerisinin `yayin.md`'sinde).
 - Adresler: İngilizce kökte (`/`, `/features/`, `/guide/`, `/pricing/`, `/atelier/`, `/privacy/`, `/terms/`), dersler `/guide/<ders-adı>/`;
-  gizlilik `https://scarpello.dev/privacy/`, hizmet şartları `https://scarpello.dev/terms/` (PR 7, avukat görmedi) (`README.md:32-35`).
+  gizlilik `https://scarpello.dev/privacy/`, hizmet şartları `https://scarpello.dev/terms/` (PR 7, avukat görmedi) (`README.md:33-36`).
 - Kılavuz: ders listesi, Free / Pro ve gruplar `build.mjs` `PLANLAR`'da; kaldırılan ders `ESKI_DERSLER` ile yeni derse yönlenir
-  (`README.md:42-47`). Ders sayfasında oynatıcı `preload="metadata" muted`, video yoksa "video yakında" (`build.mjs:223-224`).
+  (`README.md:43-48`). Ders sayfasında oynatıcı `preload="metadata" muted`, video yoksa "video yakında" (`build.mjs:223-224`).
 - Görünüm yönü (Şerif onaylı, 30 Kasım 18:34): ölçü aleti ustasının kataloğu: koyu yeşil, porselen kâğıt, pirinç, tepede mm bölüntülü cetvel
   ve kaydırmayı ölçen sürgü (`kaynak/stil.css:1-3`; hafıza `scarpello-site`). Kapsam yalnız uygulamanın tanıtımı; çatı ad konuşulmuyor, sorma
   (hafıza `site-ve-video`).
@@ -47,7 +47,7 @@ Kullanıcı Şerif'tir; çalışma düzeni (şef, iş parçacığı, kanıt, ona
 ## Yazı tipleri
 
 - Marcellus (başlık) ve Instrument Sans (gövde), SIL OFL 1.1, dosya olarak `kaynak/yazi/`'de, lisans metinleriyle; dışarıdan yükleme yok
-  (`README.md:14`, `kaynak/stil.css:4-7`). Latin ve Latin-ext ayrı `unicode-range` dosyaları.
+  (`README.md:15`, `kaynak/stil.css:4-7`). Latin ve Latin-ext ayrı `unicode-range` dosyaları.
 - Hintçe ve Çince: bu iki yazı tipi o harfleri içermez; telefonun kendi Noto yazı tipleri `:lang(hi)` ve `:lang(zh-Hans)` ile seçilir, satır
   yüksekliği 1,75 (`kaynak/stil.css:213-217`).
 - Video kartında Hintçe ve Çince için Noto Sans Devanagari ve Noto Sans SC gerekti (npm `@fontsource`; GitHub raw kapalıydı)
@@ -55,11 +55,11 @@ Kullanıcı Şerif'tir; çalışma düzeni (şef, iş parçacığı, kanıt, ona
 
 ## Ders videoları (`araclar/video/`)
 
-Kullanım ve dosya düzeni `README.md:49-77`'de; burada yalnız kararlar ve tuzaklar.
+Kullanım ve dosya düzeni `README.md:50-78`'de; burada yalnız kararlar ve tuzaklar.
 - Videolar depoda TEK kopya: `docs/video/ders/<dil>/<ders>.mp4` + `sureler.json`; kapaklar `kaynak/gorsel/ders/<dil>/<ders>.webp`; dil
-  klasörü küçük harf (`zh-hans`) (`README.md:15-16`; PR 4, 6 Aralık).
+  klasörü küçük harf (`zh-hans`) (`README.md:16-17`; PR 4, 6 Aralık).
 - Biçim: H.264 Main, `yuv420p`, 720 px genişlik, 30 fps, sessiz, `moov` başta; süre 5-60 sn; diller arası süre farkı en çok %25
-  (`README.md:16`, `araclar/video/sina.js:60`, `:68`, `:79`).
+  (`README.md:17`, `araclar/video/sina.js:62`, `:70`, `:81`).
 - 2.6.3 yeniden çekimi (20 Aralık 2026, PR 10): bulut Chromium'u (SwiftShader) PR 64'ten beri tam opak alt paneli (`#alt`) 3B sahnenin
   üstüne yanlış yerde örtüyor (sahnenin üstü kesilir, kesitte model hiç görünmez); telefonda yok (Şerif denedi). Çekimde `#alt{opacity:.999}`
   (`ortak.js`), panel pikselleri aynı kalır. en-US uygulamayı inçle açar: çekimde `localStorage birim=mm`. Karşılama `karsilamaSure=0`.
@@ -74,11 +74,11 @@ Kullanım ve dosya düzeni `README.md:49-77`'de; burada yalnız kararlar ve tuza
   5 px adım atar (`ortak.js:189-191`). Geren fırçalar (Kabart, Şişir, Sırt, Çimdik) yüksek güçte "Yüzey gerildi" deyip darbeyi keser: orta
   güç (~55) + iki geçiş; Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
 - Ekranda görünen ve betiğin yazdığı her metin (şablon adı, örnek dosya adı) dil başına `araclar/video/yazilar.js`'te; seçiciler Türkçe
-  düğme adına bağlanmaz (TECRUBE:49). Çekim, arayüz istenen dilde değilse durur (`README.md:56`): yanlış dilde video çıkabilirdi.
-- `HEDEF` isteğe bağlıdır: verilmezse videolar doğrudan sitenin klasörüne yazılır (`README.md:57`). Önerilen yol `HEDEF=<klasör>` ile ayrı yere yazmak, `sina.js` ve göz denetiminden (`işaretli.json`) sonra siteye kopyalamaktır (`README.md:58`, `:67-70`).
-- Kapak videodan oranla alınır: varsayılan 0,9, derse göre `ZAMAN` tablosu, webp (`araclar/video/afis.js:10-29`, `README.md:72-74`).
+  düğme adına bağlanmaz (TECRUBE:49). Çekim, arayüz istenen dilde değilse durur (`README.md:57`): yanlış dilde video çıkabilirdi.
+- `HEDEF` isteğe bağlıdır: verilmezse videolar doğrudan sitenin klasörüne yazılır (`README.md:58`). Önerilen yol `HEDEF=<klasör>` ile ayrı yere yazmak, `sina.js` ve göz denetiminden (`işaretli.json`) sonra siteye kopyalamaktır (`README.md:59`, `:67-70`).
+- Kapak videodan oranla alınır: varsayılan 0,9, derse göre `ZAMAN` tablosu, webp (`araclar/video/afis.js:10-29`, `README.md:73-75`).
 - Fotoğraf derslerindeki `ornek/plaka.jpg` ve `profil.jpg` Gemini ile üretildi (~0,044 $ her biri); arayüz ve sonuç gerçek kayıt
-  (`README.md:77`; hafıza `scarpello-site`).
+  (`README.md:78`; hafıza `scarpello-site`).
 - Tuzaklar: uzun kayıtta tek ffmpeg süzgecinde çok dallı kesim SIGKILL yedi, `bitir()` parça parça işler (hafıza `scarpello-site`,
   1 Aralık 16:53). Hintçe ve Çince yazı 150-200 px kare tablosunda okunmaz, tam boy kırpılmış kareye ya da DOM taramasına bakılır
   (TECRUBE:56). `/mnt/project-files`'a kopyalanan mp4 ve webp'nin başına kutu eklenir, dosya md5'i değişir; karşılaştırma
