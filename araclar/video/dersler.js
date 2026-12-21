@@ -267,22 +267,23 @@ module.exports = {
   'brush-grab-inflate': async (A) => {
     await fircaOrnek(A, true);
     await A.basla();
-    // Hedef: armut. Büyük Tut-çek tepeyi boyun gibi çeker, Söndür boynun iki yanını inceltir, Şişir gövdeyi dolgunlaştırır,
-    // küçük Tut-çek sapı çeker.
-    await A.firca('tut'); await A.yaz('#fircaCap', 26); await A.kaydirici('#fircaGuc', 70);
-    await A.fircaSur(200, 205, 200, 120, 900); // Tut-çek: tepeyi yukarı çeker
+    // Hedef: tombul bir kuş (Şerif 21 Aralık 12:56, kart "B: Kuş"; armut yumru bırakıyordu). Ekranda yandan görünür: Tut-çek
+    // sol üstten başı, sağdan kuyruğu, başın ucundan gagayı çeker; Şişir göğsü doldurur, Söndür başa göz çukuru açar.
+    await A.firca('tut'); await A.yaz('#fircaCap', 18); await A.kaydirici('#fircaGuc', 70);
+    await A.fircaSur(95, 220, 75, 185, 800); // Tut-çek: baş
+    await A.bekle(300);
+    await A.yaz('#fircaCap', 16);
+    await A.fircaSur(355, 290, 395, 250, 800); // Tut-çek: kuyruk
+    await A.bekle(300);
+    await A.yaz('#fircaCap', 6);
+    await A.fircaSur(64, 226, 24, 232, 700); // Tut-çek: gaga
     await A.bekle(400);
-    await A.firca('sisir');
-    await yon(A, true); // artı / eksi: Söndür (kutuya yazmadan önce: yazıdan hemen sonraki dokunuş boşa gidebiliyor)
-    await A.yaz('#fircaCap', 16); await A.kaydirici('#fircaGuc', 70);
-    await A.fircaSur(140, 230, 152, 175, 600); await A.fircaSur(260, 230, 248, 175, 600); // Söndür: boynun iki yanı
+    await A.firca('sisir'); await A.yaz('#fircaCap', 30); await A.kaydirici('#fircaGuc', 30);
+    await A.fircaSur(110, 360, 130, 420, 700); // Şişir: göğüs, düşük güçle
     await A.bekle(300);
-    await yon(A, false); // yeniden Şişir
-    await A.yaz('#fircaCap', 26); await A.kaydirici('#fircaGuc', 40);
-    await A.fircaSur(110, 420, 290, 420, 800); // Şişir: gövde, düşük güçle
-    await A.bekle(300);
-    await A.firca('tut'); await A.yaz('#fircaCap', 3);
-    await A.fircaSur(200, 140, 206, 80, 800); // Tut-çek: sap
+    await yon(A, true); // artı / eksi: Söndür (sürüşten sonra: kutu odakta değil)
+    await A.yaz('#fircaCap', 7); await A.kaydirici('#fircaGuc', 90);
+    await A.fircaSur(98, 196, 106, 200, 500); await A.fircaSur(106, 200, 98, 196, 500); // Söndür: göz
     await A.bekle(800);
     await A.cevirGoster();
   },
