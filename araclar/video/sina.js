@@ -1,4 +1,5 @@
 // Ders videolarının sınaması (video-plan.md 5.7). Kullanım: node araclar/video/sina.js <kök klasör> [işaretli.json]
+// Tanıtım videoları: node araclar/video/sina.js --tanitim docs/video/tanitim
 // Kök klasörde en/, tr/, hi/, zh-Hans/ dil klasörleri beklenir. Ders listesi dersler.js'ten gelir.
 // işaretli.json (isteğe bağlı): { "<dil>/<ders>": "gözle bakıldı" , ... } kare tablosu incelemesinin kaydı (5. ölçüt).
 // Çıktı: her ölçüt için kalan sayısı; kalan 0 değilse çıkış kodu 1.
@@ -8,13 +9,40 @@ const { execFileSync } = require('child_process');
 const DERSLER = Object.keys(require('./dersler.js'));
 const DILLER = ['en', 'tr', 'hi', 'zh-Hans'];
 
-const [kok, isaretDosya] = process.argv.slice(2);
-if (!kok) { console.error('Kullanım: node araclar/video/sina.js <kök klasör> [işaretli.json]'); process.exit(1); }
+const TANITIM = process.argv[2] === '--tanitim';
+const [kok, isaretDosya] = TANITIM ? [] : process.argv.slice(2);
+if (!kok && !TANITIM) { console.error('Kullanım: node araclar/video/sina.js <kök klasör> [işaretli.json] | --tanitim <klasör>'); process.exit(1); }
 const isaret = isaretDosya && fs.existsSync(isaretDosya) ? JSON.parse(fs.readFileSync(isaretDosya, 'utf8')) : null;
 const kalan = [];
 const sorun = (olcut, yer, ne) => kalan.push(`${olcut} ${yer}: ${ne}`);
 const sureler = {}; // ders → { dil: sn }
 const probe = (f) => JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', f]).toString());
+// Dosya biçimi (20 Aralık 2026, PR 10 incelemesi N4): renk biçimi yuv420p, moov mdat'tan önce (faststart), dosyada c2pa imzası yok
+// (/mnt/project-files'a yazılan dosyalar Anthropic imzası alır; depoya oradan kopyalanmaz).
+const bicimSorunu = (f, v) => {
+  const vs = v.streams.find((s) => s.codec_type === 'video'), r = [];
+  if (vs && vs.pix_fmt !== 'yuv420p') r.push(`renk biçimi ${vs.pix_fmt} (yuv420p olmalı)`);
+  const b = fs.readFileSync(f), moov = b.indexOf('moov'), mdat = b.indexOf('mdat');
+  if (moov < 0 || mdat < 0 || moov > mdat) r.push('moov başta değil (faststart yok)');
+  if (b.indexOf('c2pa') >= 0) r.push('c2pa imzası var');
+  return r;
+};
+// Tanıtım videoları: node araclar/video/sina.js --tanitim docs/video/tanitim
+if (TANITIM) {
+  const k = process.argv[3]; if (!k) { console.error('Kullanım: node araclar/video/sina.js --tanitim <klasör>'); process.exit(1); }
+  const kal = [];
+  const dosyalar = fs.existsSync(k) ? fs.readdirSync(k).filter((d) => d.endsWith('.mp4')) : [];
+  if (!dosyalar.length) kal.push(`${k}: mp4 yok`);
+  for (const d of dosyalar.sort()) {
+    const f = path.join(k, d), v = probe(f), vs = v.streams.filter((s) => s.codec_type === 'video');
+    if (vs.length !== 1 || vs[0].codec_name !== 'h264' || !['High', 'Main'].includes(vs[0].profile)) kal.push(`${d}: H.264 High/Main değil`);
+    if (!v.streams.some((s) => s.codec_type === 'audio')) kal.push(`${d}: ses yok`);
+    for (const n of bicimSorunu(f, v)) kal.push(`${d}: ${n}`);
+  }
+  console.log(`Tanıtım videosu: ${dosyalar.length}`);
+  console.log(kal.length ? kal.join('\n') : 'Bütün tanıtım videoları geçti.'); console.log(`KALAN: ${kal.length}`);
+  process.exit(kal.length ? 1 : 0);
+}
 
 for (const dil of DILLER) {
   const k = path.join(kok, dil);
@@ -37,8 +65,11 @@ for (const dil of DILLER) {
       if (Math.abs(a / b - 30) > 0.01) sorun(2, yer, `fps ${vs[0].r_frame_rate}`);
     }
     if (as.length) sorun(2, yer, 'ses izi var');
+    if (vs[0] && vs[0].profile !== 'Main') sorun(2, yer, `profil ${vs[0].profile} (Main olmalı)`);
+    for (const n of bicimSorunu(mp4, v)) sorun(2, yer, n);
     const sn = parseFloat(v.format.duration);
-    if (!(sn >= 5 && sn <= 60)) sorun(3, yer, `süre ${sn.toFixed(1)} sn (5–60 dışı)`);
+    // Üst sınır yok (Şerif, 21 Aralık 2026: "Sınır yok ya kim sınır var dedi"); 7 Aralık'taki 60 sn sınırı kaldırıldı.
+    if (!(sn >= 5)) sorun(3, yer, `süre ${sn.toFixed(1)} sn (5 sn'den kısa)`);
     (sureler[ders] ||= {})[dil] = sn;
     const son = gunluk.filter((s) => s.split(' ')[2] === ders).pop();
     if (!son) sorun(4, yer, 'günlükte kaydı yok');

@@ -8,6 +8,14 @@ async function fircaOrnek(A, hazir, sik = true, onden = false) {
   if (hazir !== undefined) await A.fircaHazirla(hazir && sik);
 }
 
+// Fırça yönünü çevirir ve sonucu denetler: eksi = true ise eksi yön (Oy, Söndür, Oluk, Yay, Kazı) beklenir.
+// Kutuya yazıldıktan hemen sonraki Yön dokunuşu boşa gidebiliyor (PR 10, 5. inceleme E1); yanlış video çıkmasın diye çekim durur.
+async function yon(A, eksi) {
+  await A.dugme('#btnYon');
+  const durum = await A.p.evaluate(() => document.getElementById('btnYon').classList.contains('eksi'));
+  if (durum !== eksi) throw new Error(`Yön düğmesi ${eksi ? 'eksi' : 'artı'} olmadı`);
+}
+
 module.exports = {
   'measure-radius': async (A) => {
     await A.yukle('flans', 'flans.stl');
@@ -228,6 +236,10 @@ module.exports = {
   // ---------- Pro: serbest fırçalar (5 ders; her fırça ve ters yönü gösterilir) ----------
   // Ortak hazırlık kayda girmez: örnek küre (⌀ 40) açılır, iki parmakla yaklaştırılır (yakın plan, önce/sonra belli olsun).
   // Açık fırça hataları görüntüye girmez (SURUM-HATALARI 8-10): küre küçük ve sık; Oy ince kenara, Yassılt kesilmiş düz yüze sürülmez.
+  // Her derste bir hedef şekil (Şerif, 21 Aralık 2026: "Fırça videolarını bir hedef şekil belirleyerek tekrar yap"):
+  // raise: artı ve eksi, grab-inflate: baykuş, crease-pinch: tarak kabuğu, flatten-fill: önü düz kesilmiş top, symmetry: kedi yüzü.
+  // Çap mm ile yazılır (fircaCap). #fircaBoy kaydırıcısı logaritmiktir (0-1000 → 0,5-200 mm): eski betikteki 18 gibi değerler
+  // 0,56 mm'lik fırça veriyordu, izler bu yüzden seçilmiyordu. Örnek küre ⌀40 mm, yaklaştırılmış hali ekranda ~8,5 px/mm.
   'brush-raise': async (A) => {
     await fircaOrnek(A);
     await A.basla();
@@ -241,85 +253,111 @@ module.exports = {
     await A.dugme('#btnSik'); // sıklaştır: fırça daha temiz iz bırakır
     await A.hazir(); await A.bekle(700);
     await A.dokun(30, 110);
-    await A.kaydirici('#fircaBoy', 18);
-    await A.kaydirici('#fircaGuc', 60);
-    await A.fircaSur(150, 330, 250, 330, 1500); // Kabart: yüzeyi kabartır
-    await A.bekle(800);
-    await A.dugme('#btnYon'); // artı / eksi: Oy
-    await A.fircaSur(150, 430, 250, 430, 1500); // Oy: yüzeyi oyar
+    await A.yaz('#fircaCap', 7); // çap 7 mm
+    await A.kaydirici('#fircaGuc', 70);
+    // Hedef: üstte kabarık bir artı (+), altta oyulmuş bir eksi (−). Her kol iki kez sürülür.
+    await A.fircaSur(140, 270, 260, 270, 900); await A.fircaSur(260, 270, 140, 270, 900); // Kabart: artının yatay kolu
+    await A.fircaSur(200, 210, 200, 330, 900); await A.fircaSur(200, 330, 200, 210, 900); // Kabart: artının dik kolu
+    await A.bekle(600);
+    await yon(A, true); // artı / eksi: Oy
+    await A.fircaSur(140, 420, 260, 420, 900); await A.fircaSur(260, 420, 140, 420, 900); // Oy: eksi
     await A.bekle(800);
     await A.cevirGoster();
   },
   'brush-grab-inflate': async (A) => {
     await fircaOrnek(A, true);
     await A.basla();
-    await A.firca('tut'); await A.kaydirici('#fircaBoy', 24);
-    await A.fircaSur(200, 175, 200, 105, 1300); // Tut-çek: kürenin üst kenarını tutup dışarı çeker
-    await A.bekle(800);
-    await A.firca('sisir'); await A.kaydirici('#fircaBoy', 20); await A.kaydirici('#fircaGuc', 30);
-    await A.fircaSur(140, 400, 190, 400, 1400); // Şişir: yüzeyi her yönde dışarı şişirir
-    await A.bekle(800);
-    await A.kaydirici('#fircaGuc', 60); await A.dugme('#btnYon'); // artı / eksi: Söndür
-    await A.fircaSur(215, 400, 265, 400, 1400); // Söndür: yüzeyi içeri çeker
+    // Hedef: önden bakan baykuş. Referans görsel Gemini ile üretildi, Şerif seçti (21 Aralık 14:44 "Baykuş"; G3,
+    // /mnt/project-files/site/ders-2.6.3/firca-tr-hedef/kus-referans/G3-baykus.png). Tut-çek kulak tüylerini ve gaganın ucunu çeker,
+    // Söndür iki göz yuvası ve kanat çizgilerini açar, Şişir göz çemberlerini, bebekleri ve gagayı kabartır. Şişir/Söndür hep %60 (baykuşta %70 halka
+    // "Yüzey sıkıştı" dedi).
+    const halka = (cx, cy, r) => Array.from({ length: 19 }, (_, k) => [cx + r * Math.cos((k * Math.PI) / 9), cy + r * Math.sin((k * Math.PI) / 9)]);
+    const kanat = (y) => Array.from({ length: 9 }, (_, k) => { const t = k / 8; return [200 + y * (108 - 18 * Math.sin(t * Math.PI)), 340 + t * 120]; });
+    await A.firca('tut'); await A.yaz('#fircaCap', 10); await A.kaydirici('#fircaGuc', 80);
+    await A.fircaSur(130, 195, 112, 140, 800); await A.fircaSur(270, 195, 288, 140, 800); // Tut-çek: iki kulak tüyü
+    await A.firca('sisir'); await yon(A, true); // artı / eksi: Söndür (kutuya yazmadan önce)
+    await A.yaz('#fircaCap', 12); await A.kaydirici('#fircaGuc', 60);
+    await A.fircaSur(146, 290, 158, 290, 500); await A.fircaSur(254, 290, 242, 290, 500); // Söndür: iki göz yuvası
+    await yon(A, false); await A.yaz('#fircaCap', 5); // eksi / artı: Şişir (sürüşten sonra: kutu odakta değil)
+    await A.yol(halka(152, 290, 38), 1200); await A.yol(halka(248, 290, 38), 1200); // Şişir: göz çemberleri
+    await A.fircaSur(148, 292, 156, 292, 300); await A.fircaSur(252, 292, 244, 292, 300); // Şişir: göz bebekleri
+    await A.yaz('#fircaCap', 7); await A.fircaSur(196, 336, 204, 336, 400); // Şişir: gaga
+    await yon(A, true); await A.yaz('#fircaCap', 4); // artı / eksi: Söndür
+    await A.yol(kanat(-1), 1000); await A.yol(kanat(1), 1000); // Söndür: iki yanda kanat çizgisi
+    await A.firca('tut'); await A.yaz('#fircaCap', 5);
+    await A.fircaSur(200, 336, 200, 358, 600); // Tut-çek: gaganın ucu aşağı
     await A.bekle(800);
     await A.cevirGoster();
   },
   'brush-crease-pinch': async (A) => {
     await fircaOrnek(A, true);
     await A.basla();
-    // Geren fırçalar (Sırt, Çimdik) yüksek güçte "Yüzey gerildi" deyip darbeyi keser; orta güçte iki geçiş yapılır.
-    await A.firca('sirt'); await A.kaydirici('#fircaBoy', 18); await A.kaydirici('#fircaGuc', 55);
-    await A.fircaSur(140, 330, 260, 330, 1200); await A.fircaSur(140, 330, 260, 330, 1000); // Sırt: keskin bir hat çıkarır
-    await A.bekle(800);
-    await A.dugme('#btnYon'); // artı / eksi: Oluk
-    await A.fircaSur(140, 440, 260, 440, 1200); await A.fircaSur(140, 440, 260, 440, 1000); // Oluk: keskin bir yiv açar
-    await A.bekle(800);
-    await A.firca('cimdik'); await A.kaydirici('#fircaBoy', 18); await A.kaydirici('#fircaGuc', 55);
-    await A.fircaSur(140, 330, 200, 330, 1000); await A.fircaSur(140, 330, 200, 330, 900); // Çimdik: hattın yarısını sıkıştırıp keskinleştirir
-    await A.bekle(800);
-    await A.dugme('#btnYon'); // artı / eksi: Yay
-    await A.fircaSur(200, 440, 260, 440, 1000); await A.fircaSur(200, 440, 260, 440, 900); // Yay: yivin yarısını açıp yumuşatır
+    // Hedef: tarak kabuğu. Alttaki menteşeden yelpaze gibi açılan beş sırt (Sırt), aralarında dört yiv (Oluk),
+    // üç sırt Çimdik'le keskinleşir, menteşe Yay'la yumuşar. Geren fırçalar çok yüksek güçte "Yüzey gerildi" deyip darbeyi keser;
+    // bu derste Sırt %60 ile iki geçiş, Çimdik %55 ile. Süre için adım atlanmaz; ders uzun gelirse video hızlandırılır
+    // (Şerif, 21 Aralık 2026: "neden süre için kaliteden ödün verelim"). Eski 60 sn sınırı için tek geçişe inmiş, kulaklar çıkmıştı.
+    const uc = (x) => [x, 228 + Math.abs(x - 200) * 0.35], dip = (x) => [200 + (x - 200) * 0.15, 455];
+    await A.firca('sirt'); await A.yaz('#fircaCap', 6); await A.kaydirici('#fircaGuc', 60);
+    for (const x of [80, 140, 200, 260, 320]) { await A.fircaSur(...dip(x), ...uc(x), 700); await A.fircaSur(...dip(x), ...uc(x), 500); } // Sırt: beş ışın, iki geçiş
+    await A.fircaSur(150, 470, 250, 470, 700); // Sırt: menteşenin iki yanındaki kulaklar
+    await A.bekle(300);
+    await yon(A, true); // artı / eksi: Oluk
+    for (const x of [110, 170, 230, 290]) await A.fircaSur(...dip(x), ...uc(x), 700); // Oluk: sırtların arasında yivler
+    await A.bekle(300);
+    await A.firca('cimdik'); await A.yaz('#fircaCap', 6); await A.kaydirici('#fircaGuc', 55);
+    for (const x of [140, 200, 260]) await A.fircaSur(...dip(x), ...uc(x), 600); // Çimdik: sırtları keskinleştirir
+    await A.bekle(300);
+    await yon(A, true); // artı / eksi: Yay
+    await A.fircaSur(185, 452, 215, 452, 600); // Yay: menteşede birleşen izleri açıp yumuşatır
     await A.bekle(800);
     await A.cevirGoster();
   },
   'brush-flatten-fill': async (A) => {
     await fircaOrnek(A, true);
-    // Kayıt dışı hazırlık: Doldur yalnız çukuru, Kazı yalnız tümseği düzler; önce bir tümsek hattı (Kabart) ve bir yiv (Oy) açılır.
-    await A.firca('kabart'); await A.kaydirici('#fircaBoy', 18); await A.kaydirici('#fircaGuc', 60);
-    await A.fircaSur(130, 330, 270, 330, 600); await A.fircaSur(130, 330, 270, 330, 600);
-    await A.dugme('#btnYon');
-    await A.fircaSur(130, 440, 270, 440, 600); await A.fircaSur(130, 440, 270, 440, 600);
-    await A.dugme('#btnYon');
+    // Kayıt dışı hazırlık: küreye iki kusur açılır, bir tümsek hattı (Kabart) ve bir yiv (Oy). Doldur yalnız çukuru, Kazı yalnız tümseği düzler.
+    await A.firca('kabart'); await A.yaz('#fircaCap', 7); await A.kaydirici('#fircaGuc', 70);
+    await A.fircaSur(130, 290, 270, 290, 600); await A.fircaSur(270, 290, 130, 290, 600);
+    await yon(A, true); // Oy
+    await A.fircaSur(130, 390, 270, 390, 600); await A.fircaSur(270, 390, 130, 390, 600);
+    await yon(A, false); // yeniden Kabart
     await A.basla();
-    await A.firca('yassi'); await A.kaydirici('#fircaBoy', 24); await A.kaydirici('#fircaGuc', 90);
-    await A.fircaSur(345, 250, 365, 330, 1100); await A.fircaSur(365, 330, 345, 250, 1100); // Yassılt: kenarda düz bir yüz açar
-    await A.bekle(800);
-    await A.firca('dolgu'); await A.kaydirici('#fircaBoy', 18); await A.kaydirici('#fircaGuc', 90);
-    await A.fircaSur(130, 440, 200, 440, 1100); await A.fircaSur(200, 440, 130, 440, 1000); // Doldur: yivin yarısını doldurur
-    await A.bekle(800);
-    await A.dugme('#btnYon'); // artı / eksi: Kazı
-    await A.fircaSur(130, 330, 200, 330, 1100); await A.fircaSur(200, 330, 130, 330, 1000); // Kazı: tümseğin yarısını indirir
-    await A.bekle(800);
-    await A.firca('duz'); await A.kaydirici('#fircaBoy', 18); await A.kaydirici('#fircaGuc', 90);
-    await A.fircaSur(205, 330, 270, 330, 1000); await A.fircaSur(270, 330, 205, 330, 900); // Düzleştir: tümseğin öbür yarısını yumuşatır
+    // Hedef: tümseği indirilip yivi doldurulmuş, önü düz kesilmiş top. Doldur yivi, Kazı tümseği giderir (izleri biraz kalır), Düzleştir izleri yumuşatır, Yassılt önde düz bir yüz açar.
+    await A.firca('dolgu'); await A.yaz('#fircaCap', 10); await A.kaydirici('#fircaGuc', 90);
+    await A.fircaSur(125, 390, 275, 390, 900); await A.fircaSur(275, 390, 125, 390, 900); // Doldur: yivi doldurur
+    await A.bekle(500);
+    await yon(A, true); // artı / eksi: Kazı
+    await A.fircaSur(125, 290, 275, 290, 900); await A.fircaSur(275, 290, 125, 290, 900); // Kazı: tümseği indirir
+    await A.bekle(500);
+    await A.firca('duz'); await A.yaz('#fircaCap', 12); await A.kaydirici('#fircaGuc', 90);
+    await A.fircaSur(125, 290, 275, 290, 900); await A.fircaSur(275, 390, 125, 390, 900); // Düzleştir: kalan izleri yumuşatır
+    await A.bekle(500);
+    await A.firca('yassi'); await A.yaz('#fircaCap', 24); await A.kaydirici('#fircaGuc', 90);
+    await A.fircaSur(170, 340, 230, 340, 900); await A.fircaSur(200, 310, 200, 370, 900); // Yassılt: önde düz yüz
     await A.bekle(800);
     await A.cevirGoster();
   },
   'brush-symmetry': async (A) => {
     await fircaOrnek(A, false, true, true);
-    await A.kaydirici('#fircaBoy', 16); await A.kaydirici('#fircaGuc', 50);
     await A.basla();
-    await A.dugme('#btnSimetri');
-    await A.fircaSur(240, 310, 250, 380, 1500); // sağa sür: solda da olur
-    await A.bekle(900);
-    await A.yaz('#fircaSinir', 1); // derinlik sınırı 1 mm
-    await A.fircaSur(235, 430, 245, 470, 1500);
-    await A.bekle(800);
+    // Hedef: kedi yüzü. Önce Sıklaştır (ince göz ve bıyık için), sonra Simetri açıkken yalnız sağ yarıya sürülür, sol yarı aynalanır.
     await A.dugme('#btnFirca'); // üçgen sayısı, Sıklaştır ve "Gerekince kendiliğinden sıklaştır" burada
-    await A.bekle(1200);
+    await A.bekle(900);
     await A.dugme('#btnSik');
-    await A.hazir(); await A.bekle(1200);
+    await A.hazir(); await A.bekle(900);
     await A.dokun(30, 110);
+    await A.firca('kabart'); await A.yaz('#fircaCap', 9); await A.kaydirici('#fircaGuc', 70);
+    await A.dugme('#btnSimetri');
+    await A.fircaSur(250, 240, 290, 185, 900); await A.fircaSur(290, 185, 250, 240, 900); // Kabart: sağ kulak (sol kulak aynalanır)
+    await A.bekle(600);
+    await yon(A, true); // artı / eksi: Oy
+    await A.yaz('#fircaSinir', 2); // derinlik sınırı 2 mm: göz, burun ve bıyık sığ kalır
+    await A.yaz('#fircaCap', 7);
+    await A.fircaSur(236, 312, 256, 318, 600); await A.fircaSur(256, 318, 236, 312, 600); // Oy: sağ göz
+    await A.yaz('#fircaCap', 4);
+    await A.fircaSur(200, 360, 204, 366, 500); // Oy: burun (simetri düzleminde)
+    await A.yaz('#fircaCap', 2);
+    await A.fircaSur(245, 395, 305, 385, 800); await A.fircaSur(245, 410, 305, 415, 800); // Oy: sağ bıyıklar
+    await A.bekle(800);
     await A.cevirGoster();
   },
   // ---------- Pro: ölçüyle düzenleme ----------

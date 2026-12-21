@@ -97,10 +97,15 @@ async function ac(uygulamaKok, gecici) {
       // Destek: eğik payandalı köşe parçası; profil XY düzleminde, kalınlık 30.
       destek: () => stl(prizma([[0, 0], [60, 0], [60, 10], [25, 10], [10, 40], [0, 40]], 0, 30)),
     };
+    // Birim her dilde mm: uygulama en-US'te kendiliğinden inç açar (2.5); site adımları mm ile yazılı (20 Aralık 2026).
+    try { localStorage.setItem('birim', 'mm'); } catch (e) { /* depolama yoksa uygulama bölgeye göre açar (en-US'te inç); videoda birim yazısına bakılır */ }
     // Dokunuş halkası.
     addEventListener('DOMContentLoaded', () => {
       const s = document.createElement('style');
-      s.textContent = '#__halka{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;background:rgba(184,151,90,.55);box-shadow:0 0 0 1px rgba(0,0,0,.45);pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .25s,scale .18s;scale:1.5}#__halka.var{opacity:1;scale:1}#__halka.bas{scale:.72}';
+      // Bulut Chromium'u (yazılımla çizim) tasarım dili B'nin tam opak alt panelini (#alt) 3B sahnenin üstünde yanlış yerde örtüyor:
+      // panel ne kadar yüksekse sahnenin üstünden o kadar kesiliyor, kesitte sahne tümüyle kayboluyor (telefonda yok; 20 Aralık 2026).
+      // opacity .999 paneli "opak" saymaktan çıkarır, panelin pikselleri aynı kalır. Yalnız çekime eklenir, uygulamaya değil.
+      s.textContent = '#alt{opacity:.999}#__halka{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;background:rgba(184,151,90,.55);box-shadow:0 0 0 1px rgba(0,0,0,.45);pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .25s,scale .18s;scale:1.5}#__halka.var{opacity:1;scale:1}#__halka.bas{scale:.72}';
       document.head.appendChild(s);
       const h = document.createElement('div'); h.id = '__halka'; document.documentElement.appendChild(h);
       window.__halka = (x, y, durum) => { h.style.translate = `${x}px ${y}px`; h.className = durum || ''; };
@@ -110,7 +115,7 @@ async function ac(uygulamaKok, gecici) {
   const hata = [];
   p.on('pageerror', (e) => hata.push('SAYFA: ' + e.message));
   const t0 = Date.now();
-  await p.goto(`file://${www}/index.html?koru=1`);
+  await p.goto(`file://${www}/index.html?koru=1&karsilamaSure=0`); // karşılama ekranı (2.6) kayda girmesin
   await p.evaluate(() => localStorage.clear());
   // Dil denetimi: arayüz beklenen dilde açılmadıysa çekim durur (yanlış dilde video çıkmasın).
   const dilVar = await p.evaluate(() => document.documentElement.lang);
