@@ -11,6 +11,8 @@ const VARSAYILAN = 0.9;
 const ZAMAN = {
   'open-stl': 0.7, 'navigate': 0.5, 'photo-schematic': 0.55, 'photo-family': 0.5, 'technical-view': 0.45,
   'template': 0.3, 'drafts': 0.95, 'save': 0.2, 'inch-to-mm': 0.95, 'measure-section': 0.6,
+  // Fırça dersleri hedef şekille biter (21 Aralık 2026): kapak son çeviriden sonra, şekil önden görünürken alınır.
+  'brush-raise': 0.98, 'brush-grab-inflate': 0.98, 'brush-crease-pinch': 0.98, 'brush-flatten-fill': 0.98, 'brush-symmetry': 0.98,
 };
 
 const { siteKlasoru } = require('./ortak.js');

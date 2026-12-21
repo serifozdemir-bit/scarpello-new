@@ -73,6 +73,11 @@ Kullanım ve dosya düzeni `README.md:50-78`'de; burada yalnız kararlar ve tuza
 - Dokunuş halkası 44 px, pirinç dolgulu (`ortak.js:108`). Fırça sürüşü: fırça 4 px'ten kısa adımı darbe saymaz; `fircaSur` eşit ve en az
   5 px adım atar (`ortak.js:189-191`). Geren fırçalar (Kabart, Şişir, Sırt, Çimdik) yüksek güçte "Yüzey gerildi" deyip darbeyi keser: orta
   güç (~55) + iki geçiş; Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
+- Fırça dersi bir hedef şekle gider (Şerif 21 Aralık 2026: "Fırça videolarını bir hedef şekil belirleyerek tekrar yap"): artı-eksi,
+  armut, tarak kabuğu, önü düz top, kedi yüzü (`araclar/video/dersler.js`, fırça bölümü). Çap kutuya mm ile yazılır (`A.yaz('#fircaCap', 7)`):
+  `#fircaBoy` kaydırıcısı logaritmiktir (0-1000 → 0,5-200 mm), eski betikteki `kaydirici('#fircaBoy', 18)` 0,56 mm'lik fırça veriyordu ve
+  izler seçilmiyordu. Örnek küre ⌀40 mm, yaklaştırınca ~8,5 px/mm; ince iş (göz, bıyık) için önce Sıklaştır. Ders 60 sn'yi geçerse geçiş
+  sayısı azaltılır (tarak kabuğu iki geçişle 67 sn çıktı). Kapak fırça derslerinde 0,98'de, şekil önden görünürken (`afis.js` `ZAMAN`).
 - Ekranda görünen ve betiğin yazdığı her metin (şablon adı, örnek dosya adı) dil başına `araclar/video/yazilar.js`'te; seçiciler Türkçe
   düğme adına bağlanmaz (TECRUBE:49). Çekim, arayüz istenen dilde değilse durur (`README.md:57`): yanlış dilde video çıkabilirdi.
 - `HEDEF` isteğe bağlıdır: verilmezse videolar doğrudan sitenin klasörüne yazılır (`README.md:58`). Önerilen yol `HEDEF=<klasör>` ile ayrı yere yazmak, `sina.js` ve göz denetiminden (`işaretli.json`) sonra siteye kopyalamaktır (`README.md:59`, `:68-71`).
