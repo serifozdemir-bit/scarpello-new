@@ -291,7 +291,7 @@ module.exports = {
     await A.basla();
     // Hedef: tarak kabuğu. Alttaki menteşeden yelpaze gibi açılan beş sırt (Sırt), aralarında dört yiv (Oluk),
     // üç sırt Çimdik'le keskinleşir, menteşe Yay'la yumuşar. Geren fırçalar çok yüksek güçte "Yüzey gerildi" deyip darbeyi keser;
-    // bu derslerde %55-70 ile ve 60 sn sınırı için tek geçişle sürüldü, 20 videoda uyarı çıkmadı (PR 10, 5. inceleme N2).
+    // bu derste Sırt %70, Çimdik %55 ile ve 60 sn sınırı için tek geçişle sürülür; 20 videoda uyarı çıkmadı (PR 10, 5. inceleme N2).
     const uc = (x) => [x, 228 + Math.abs(x - 200) * 0.35], dip = (x) => [200 + (x - 200) * 0.15, 455];
     await A.firca('sirt'); await A.yaz('#fircaCap', 6); await A.kaydirici('#fircaGuc', 70);
     for (const x of [80, 140, 200, 260, 320]) await A.fircaSur(...dip(x), ...uc(x), 700); // Sırt: beş ışın (60 sn sınırı: her ışın bir kez)

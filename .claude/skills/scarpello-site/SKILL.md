@@ -72,7 +72,7 @@ Kullanım ve dosya düzeni `README.md:50-78`'de; burada yalnız kararlar ve tuza
 - Netlik: 400×820 CSS düzeni, 800×1640 kayıt, uygulamaya ekran yoğunluğu 2 bildirilir, 720 px'e küçültülür (`ortak.js:14`, `:23`).
 - Dokunuş halkası 44 px, pirinç dolgulu (`ortak.js:108`). Fırça sürüşü: fırça 4 px'ten kısa adımı darbe saymaz; `fircaSur` eşit ve en az
   5 px adım atar (`ortak.js:189-191`). Geren fırçalar (Kabart, Şişir, Sırt, Çimdik) çok yüksek güçte "Yüzey gerildi" deyip darbeyi keser
-  (eski kural orta güç ~55 + iki geçiş; 21 Aralık hedef şekilli derslerde %55-70 ve çoğu tek geçiş, 20 videoda uyarı çıkmadı); Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
+  (eski kural orta güç ~55 + iki geçiş; 21 Aralık hedef şekilli derslerde geren fırçalar %40-70 (en çok %70) ve çoğu tek geçiş, 20 videoda uyarı çıkmadı); Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
 - Fırça dersi bir hedef şekle gider (Şerif 21 Aralık 2026: "Fırça videolarını bir hedef şekil belirleyerek tekrar yap"): artı-eksi,
   armut, tarak kabuğu, önü düz top, kedi yüzü (`araclar/video/dersler.js`, fırça bölümü). Çap kutuya mm ile yazılır (`A.yaz('#fircaCap', 7)`):
   `#fircaBoy` kaydırıcısı logaritmiktir (0-1000 → 0,5-200 mm), eski betikteki `kaydirici('#fircaBoy', 18)` 0,56 mm'lik fırça veriyordu ve
