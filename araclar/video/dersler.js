@@ -8,6 +8,14 @@ async function fircaOrnek(A, hazir, sik = true, onden = false) {
   if (hazir !== undefined) await A.fircaHazirla(hazir && sik);
 }
 
+// Fırça yönünü çevirir ve sonucu denetler: eksi = true ise eksi yön (Oy, Söndür, Oluk, Yay, Kazı) beklenir.
+// Kutuya yazıldıktan hemen sonraki Yön dokunuşu boşa gidebiliyor (PR 10, 5. inceleme E1); yanlış video çıkmasın diye çekim durur.
+async function yon(A, eksi) {
+  await A.dugme('#btnYon');
+  const durum = await A.p.evaluate(() => document.getElementById('btnYon').classList.contains('eksi'));
+  if (durum !== eksi) throw new Error(`Yön düğmesi ${eksi ? 'eksi' : 'artı'} olmadı`);
+}
+
 module.exports = {
   'measure-radius': async (A) => {
     await A.yukle('flans', 'flans.stl');
@@ -251,7 +259,7 @@ module.exports = {
     await A.fircaSur(140, 270, 260, 270, 900); await A.fircaSur(260, 270, 140, 270, 900); // Kabart: artının yatay kolu
     await A.fircaSur(200, 210, 200, 330, 900); await A.fircaSur(200, 330, 200, 210, 900); // Kabart: artının dik kolu
     await A.bekle(600);
-    await A.dugme('#btnYon'); // artı / eksi: Oy
+    await yon(A, true); // artı / eksi: Oy
     await A.fircaSur(140, 420, 260, 420, 900); await A.fircaSur(260, 420, 140, 420, 900); // Oy: eksi
     await A.bekle(800);
     await A.cevirGoster();
@@ -262,18 +270,19 @@ module.exports = {
     // Hedef: armut. Büyük Tut-çek tepeyi boyun gibi çeker, Söndür boynun iki yanını inceltir, Şişir gövdeyi dolgunlaştırır,
     // küçük Tut-çek sapı çeker.
     await A.firca('tut'); await A.yaz('#fircaCap', 26); await A.kaydirici('#fircaGuc', 70);
-    await A.fircaSur(200, 205, 200, 120, 1100); // Tut-çek: tepeyi yukarı çeker
-    await A.bekle(600);
-    await A.firca('sisir'); await A.yaz('#fircaCap', 16); await A.kaydirici('#fircaGuc', 70);
-    await A.dugme('#btnYon'); // artı / eksi: Söndür
-    await A.fircaSur(140, 230, 152, 175, 800); await A.fircaSur(260, 230, 248, 175, 800); // Söndür: boynun iki yanı
-    await A.bekle(500);
-    await A.dugme('#btnYon'); // yeniden Şişir
+    await A.fircaSur(200, 205, 200, 120, 900); // Tut-çek: tepeyi yukarı çeker
+    await A.bekle(400);
+    await A.firca('sisir');
+    await yon(A, true); // artı / eksi: Söndür (kutuya yazmadan önce: yazıdan hemen sonraki dokunuş boşa gidebiliyor)
+    await A.yaz('#fircaCap', 16); await A.kaydirici('#fircaGuc', 70);
+    await A.fircaSur(140, 230, 152, 175, 600); await A.fircaSur(260, 230, 248, 175, 600); // Söndür: boynun iki yanı
+    await A.bekle(300);
+    await yon(A, false); // yeniden Şişir
     await A.yaz('#fircaCap', 26); await A.kaydirici('#fircaGuc', 40);
-    await A.fircaSur(110, 420, 290, 420, 1000); // Şişir: gövde, düşük güçle
-    await A.bekle(500);
+    await A.fircaSur(110, 420, 290, 420, 800); // Şişir: gövde, düşük güçle
+    await A.bekle(300);
     await A.firca('tut'); await A.yaz('#fircaCap', 3);
-    await A.fircaSur(200, 140, 206, 80, 1000); // Tut-çek: sap
+    await A.fircaSur(200, 140, 206, 80, 800); // Tut-çek: sap
     await A.bekle(800);
     await A.cevirGoster();
   },
@@ -281,18 +290,19 @@ module.exports = {
     await fircaOrnek(A, true);
     await A.basla();
     // Hedef: tarak kabuğu. Alttaki menteşeden yelpaze gibi açılan beş sırt (Sırt), aralarında dört yiv (Oluk),
-    // üç sırt Çimdik'le keskinleşir, menteşe Yay'la yumuşar. Geren fırçalar yüksek güçte "Yüzey gerildi" deyip darbeyi keser; orta güçte sürülür.
+    // üç sırt Çimdik'le keskinleşir, menteşe Yay'la yumuşar. Geren fırçalar çok yüksek güçte "Yüzey gerildi" deyip darbeyi keser;
+    // bu derslerde %55-70 ile ve 60 sn sınırı için tek geçişle sürüldü, 20 videoda uyarı çıkmadı (PR 10, 5. inceleme N2).
     const uc = (x) => [x, 228 + Math.abs(x - 200) * 0.35], dip = (x) => [200 + (x - 200) * 0.15, 455];
     await A.firca('sirt'); await A.yaz('#fircaCap', 6); await A.kaydirici('#fircaGuc', 70);
     for (const x of [80, 140, 200, 260, 320]) await A.fircaSur(...dip(x), ...uc(x), 700); // Sırt: beş ışın (60 sn sınırı: her ışın bir kez)
     await A.bekle(300);
-    await A.dugme('#btnYon'); // artı / eksi: Oluk
+    await yon(A, true); // artı / eksi: Oluk
     for (const x of [110, 170, 230, 290]) await A.fircaSur(...dip(x), ...uc(x), 500); // Oluk: sırtların arasında yivler
     await A.bekle(300);
     await A.firca('cimdik'); await A.yaz('#fircaCap', 6); await A.kaydirici('#fircaGuc', 55);
     for (const x of [140, 200, 260]) await A.fircaSur(...dip(x), ...uc(x), 450); // Çimdik: sırtları keskinleştirir
     await A.bekle(300);
-    await A.dugme('#btnYon'); // artı / eksi: Yay
+    await yon(A, true); // artı / eksi: Yay
     await A.fircaSur(185, 452, 215, 452, 600); // Yay: menteşede birleşen izleri açıp yumuşatır
     await A.bekle(800);
     await A.cevirGoster();
@@ -302,15 +312,15 @@ module.exports = {
     // Kayıt dışı hazırlık: küreye iki kusur açılır, bir tümsek hattı (Kabart) ve bir yiv (Oy). Doldur yalnız çukuru, Kazı yalnız tümseği düzler.
     await A.firca('kabart'); await A.yaz('#fircaCap', 7); await A.kaydirici('#fircaGuc', 70);
     await A.fircaSur(130, 290, 270, 290, 600); await A.fircaSur(270, 290, 130, 290, 600);
-    await A.dugme('#btnYon');
+    await yon(A, true); // Oy
     await A.fircaSur(130, 390, 270, 390, 600); await A.fircaSur(270, 390, 130, 390, 600);
-    await A.dugme('#btnYon');
+    await yon(A, false); // yeniden Kabart
     await A.basla();
-    // Hedef: kusursuz, önü düz kesilmiş top. Doldur yivi, Kazı tümseği giderir, Düzleştir izleri yumuşatır, Yassılt önde düz bir yüz açar.
+    // Hedef: tümseği indirilip yivi doldurulmuş, önü düz kesilmiş top. Doldur yivi, Kazı tümseği giderir (izleri biraz kalır), Düzleştir izleri yumuşatır, Yassılt önde düz bir yüz açar.
     await A.firca('dolgu'); await A.yaz('#fircaCap', 10); await A.kaydirici('#fircaGuc', 90);
     await A.fircaSur(125, 390, 275, 390, 900); await A.fircaSur(275, 390, 125, 390, 900); // Doldur: yivi doldurur
     await A.bekle(500);
-    await A.dugme('#btnYon'); // artı / eksi: Kazı
+    await yon(A, true); // artı / eksi: Kazı
     await A.fircaSur(125, 290, 275, 290, 900); await A.fircaSur(275, 290, 125, 290, 900); // Kazı: tümseği indirir
     await A.bekle(500);
     await A.firca('duz'); await A.yaz('#fircaCap', 12); await A.kaydirici('#fircaGuc', 90);
@@ -334,7 +344,7 @@ module.exports = {
     await A.dugme('#btnSimetri');
     await A.fircaSur(250, 240, 290, 185, 900); await A.fircaSur(290, 185, 250, 240, 900); // Kabart: sağ kulak (sol kulak aynalanır)
     await A.bekle(600);
-    await A.dugme('#btnYon'); // artı / eksi: Oy
+    await yon(A, true); // artı / eksi: Oy
     await A.yaz('#fircaSinir', 2); // derinlik sınırı 2 mm: göz, burun ve bıyık sığ kalır
     await A.yaz('#fircaCap', 7);
     await A.fircaSur(236, 312, 256, 318, 600); await A.fircaSur(256, 318, 236, 312, 600); // Oy: sağ göz

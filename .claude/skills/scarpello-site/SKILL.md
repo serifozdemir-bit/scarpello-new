@@ -71,17 +71,20 @@ Kullanım ve dosya düzeni `README.md:50-78`'de; burada yalnız kararlar ve tuza
   teknik ← technical-view 0,95. Ana sayfada `olc` yoksa `node build.mjs` durur (README tablosu).
 - Netlik: 400×820 CSS düzeni, 800×1640 kayıt, uygulamaya ekran yoğunluğu 2 bildirilir, 720 px'e küçültülür (`ortak.js:14`, `:23`).
 - Dokunuş halkası 44 px, pirinç dolgulu (`ortak.js:108`). Fırça sürüşü: fırça 4 px'ten kısa adımı darbe saymaz; `fircaSur` eşit ve en az
-  5 px adım atar (`ortak.js:189-191`). Geren fırçalar (Kabart, Şişir, Sırt, Çimdik) yüksek güçte "Yüzey gerildi" deyip darbeyi keser: orta
-  güç (~55) + iki geçiş; Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
+  5 px adım atar (`ortak.js:189-191`). Geren fırçalar (Kabart, Şişir, Sırt, Çimdik) çok yüksek güçte "Yüzey gerildi" deyip darbeyi keser
+  (eski kural orta güç ~55 + iki geçiş; 21 Aralık hedef şekilli derslerde %55-70 ve çoğu tek geçiş, 20 videoda uyarı çıkmadı); Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
 - Fırça dersi bir hedef şekle gider (Şerif 21 Aralık 2026: "Fırça videolarını bir hedef şekil belirleyerek tekrar yap"): artı-eksi,
   armut, tarak kabuğu, önü düz top, kedi yüzü (`araclar/video/dersler.js`, fırça bölümü). Çap kutuya mm ile yazılır (`A.yaz('#fircaCap', 7)`):
   `#fircaBoy` kaydırıcısı logaritmiktir (0-1000 → 0,5-200 mm), eski betikteki `kaydirici('#fircaBoy', 18)` 0,56 mm'lik fırça veriyordu ve
   izler seçilmiyordu. Örnek küre ⌀40 mm, yaklaştırınca ~8,5 px/mm; ince iş (göz, bıyık) için önce Sıklaştır. Ders 60 sn'yi geçerse geçiş
   sayısı azaltılır (tarak kabuğu iki geçişle 67 sn çıktı). Kapak fırça derslerinde 0,98'de, şekil önden görünürken (`afis.js` `ZAMAN`).
+- Tuzak: `A.yaz` ile kutuya yazıldıktan hemen sonraki düğme dokunuşu boşa gidebilir (kutu odakta kalıyor; armut dersinde Yön çalışmadı,
+  video yazının tersini gösterdi, PR 10 5. inceleme E1). Yön, kutuya yazmadan önce çevrilir; `dersler.js`'teki `yon()` sonucu denetler,
+  tutmazsa çekim durur. Uygulamada telefonda aynısı olur mu denenmedi.
 - Ekranda görünen ve betiğin yazdığı her metin (şablon adı, örnek dosya adı) dil başına `araclar/video/yazilar.js`'te; seçiciler Türkçe
   düğme adına bağlanmaz (TECRUBE:49). Çekim, arayüz istenen dilde değilse durur (`README.md:57`): yanlış dilde video çıkabilirdi.
 - `HEDEF` isteğe bağlıdır: verilmezse videolar doğrudan sitenin klasörüne yazılır (`README.md:58`). Önerilen yol `HEDEF=<klasör>` ile ayrı yere yazmak, `sina.js` ve göz denetiminden (`işaretli.json`) sonra siteye kopyalamaktır (`README.md:59`, `:68-71`).
-- Kapak videodan oranla alınır: varsayılan 0,9, derse göre `ZAMAN` tablosu, webp (`araclar/video/afis.js:10-29`, `README.md:73-75`).
+- Kapak videodan oranla alınır: varsayılan 0,9, derse göre `ZAMAN` tablosu, webp (`araclar/video/afis.js:10-31`, `README.md:73-75`).
 - Fotoğraf derslerindeki `ornek/plaka.jpg` ve `profil.jpg` Gemini ile üretildi (~0,044 $ her biri); arayüz ve sonuç gerçek kayıt
   (`README.md:78`; hafıza `scarpello-site`).
 - Tuzaklar: uzun kayıtta tek ffmpeg süzgecinde çok dallı kesim SIGKILL yedi, `bitir()` parça parça işler (hafıza `scarpello-site`,
