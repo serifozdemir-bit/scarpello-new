@@ -68,7 +68,8 @@ for (const dil of DILLER) {
     if (vs[0] && vs[0].profile !== 'Main') sorun(2, yer, `profil ${vs[0].profile} (Main olmalı)`);
     for (const n of bicimSorunu(mp4, v)) sorun(2, yer, n);
     const sn = parseFloat(v.format.duration);
-    if (!(sn >= 5 && sn <= 60)) sorun(3, yer, `süre ${sn.toFixed(1)} sn (5–60 dışı)`);
+    // Üst sınır yok (Şerif, 21 Aralık 2026: "Sınır yok ya kim sınır var dedi"); 7 Aralık'taki 60 sn sınırı kaldırıldı.
+    if (!(sn >= 5)) sorun(3, yer, `süre ${sn.toFixed(1)} sn (5 sn'den kısa)`);
     (sureler[ders] ||= {})[dil] = sn;
     const son = gunluk.filter((s) => s.split(' ')[2] === ders).pop();
     if (!son) sorun(4, yer, 'günlükte kaydı yok');

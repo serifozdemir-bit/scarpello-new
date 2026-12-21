@@ -58,7 +58,7 @@ Kullanıcı Şerif'tir; çalışma düzeni (şef, iş parçacığı, kanıt, ona
 Kullanım ve dosya düzeni `README.md:50-78`'de; burada yalnız kararlar ve tuzaklar.
 - Videolar depoda TEK kopya: `docs/video/ders/<dil>/<ders>.mp4` + `sureler.json`; kapaklar `kaynak/gorsel/ders/<dil>/<ders>.webp`; dil
   klasörü küçük harf (`zh-hans`) (`README.md:16-17`; PR 4, 6 Aralık).
-- Biçim: H.264 Main, `yuv420p`, 720 px genişlik, 30 fps, sessiz, `moov` başta; süre 5-60 sn; diller arası süre farkı en çok %25
+- Biçim: H.264 Main, `yuv420p`, 720 px genişlik, 30 fps, sessiz, `moov` başta; süre en az 5 sn, üst sınır yok (Şerif 21 Aralık 2026: "Sınır yok ya kim sınır var dedi"; 7 Aralık'tan beri `sina.js` 60 sn'yi aşanı hata sayıyordu, bu bir karar değildi); süre için adımdan ya da kaliteden vazgeçilmez, ders uzun gelirse video hızlandırılır (Şerif 21 Aralık 2026: "gerekirse video hızlandırılır ... neden süre için kaliteden ödün verelim"); diller arası süre farkı en çok %25
   (`README.md:17`, `araclar/video/sina.js:63`, `:65-69`, `:71`, `:82`).
 - 2.6.3 yeniden çekimi (20 Aralık 2026, PR 10): bulut Chromium'u (SwiftShader) PR 64'ten beri tam opak alt paneli (`#alt`) 3B sahnenin
   üstüne yanlış yerde örtüyor (sahnenin üstü kesilir, kesitte model hiç görünmez); telefonda yok (Şerif denedi). Çekimde `#alt{opacity:.999}`
@@ -72,12 +72,12 @@ Kullanım ve dosya düzeni `README.md:50-78`'de; burada yalnız kararlar ve tuza
 - Netlik: 400×820 CSS düzeni, 800×1640 kayıt, uygulamaya ekran yoğunluğu 2 bildirilir, 720 px'e küçültülür (`ortak.js:14`, `:23`).
 - Dokunuş halkası 44 px, pirinç dolgulu (`ortak.js:108`). Fırça sürüşü: fırça 4 px'ten kısa adımı darbe saymaz; `fircaSur` eşit ve en az
   5 px adım atar (`ortak.js:189-191`). Geren fırçalar (Kabart, Şişir, Sırt, Çimdik) çok yüksek güçte "Yüzey gerildi" deyip darbeyi keser
-  (eski kural orta güç ~55 + iki geçiş; 21 Aralık hedef şekilli derslerde geren fırçalar %40-70 (en çok %70) ve çoğu tek geçiş, 20 videoda uyarı çıkmadı); Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
+  (eski kural orta güç ~55 + iki geçiş; 21 Aralık hedef şekilli derslerde geren fırçalar %40-70 ve çoğu tek geçiş, 20 videoda uyarı çıkmadı; baykuşta Şişir halkası %70'te "Yüzey sıkıştı" dedi, %60'a indi); Doldur yalnız çukuru, Kazı yalnız tümseği değiştirir (`/mnt/project-files/site/tanitim/TECRUBE-video-uretimi.md:50-52`).
 - Fırça dersi bir hedef şekle gider (Şerif 21 Aralık 2026: "Fırça videolarını bir hedef şekil belirleyerek tekrar yap"): artı-eksi,
-  armut, tarak kabuğu, önü düz top, kedi yüzü (`araclar/video/dersler.js`, fırça bölümü). Çap kutuya mm ile yazılır (`A.yaz('#fircaCap', 7)`):
+  baykuş, tarak kabuğu, önü düz top, kedi yüzü (`araclar/video/dersler.js`, fırça bölümü). Çap kutuya mm ile yazılır (`A.yaz('#fircaCap', 7)`):
   `#fircaBoy` kaydırıcısı logaritmiktir (0-1000 → 0,5-200 mm), eski betikteki `kaydirici('#fircaBoy', 18)` 0,56 mm'lik fırça veriyordu ve
-  izler seçilmiyordu. Örnek küre ⌀40 mm, yaklaştırınca ~8,5 px/mm; ince iş (göz, bıyık) için önce Sıklaştır. Ders 60 sn'yi geçerse geçiş
-  sayısı azaltılır (tarak kabuğu iki geçişle 67 sn çıktı). Kapak fırça derslerinde 0,98'de, şekil önden görünürken (`afis.js` `ZAMAN`).
+  izler seçilmiyordu. Örnek küre ⌀40 mm, yaklaştırınca ~8,5 px/mm; ince iş (göz, bıyık) için önce Sıklaştır. Eski 60 sn sınırı yüzünden tarak kabuğu
+  tek geçişe, baykuş kısa sürüşlere indirildi; sınır kalktı, şekil için gereken geçiş yapılır. Kapak fırça derslerinde 0,98'de, şekil önden görünürken (`afis.js` `ZAMAN`).
 - Tuzak: `A.yaz` ile kutuya yazıldıktan hemen sonraki düğme dokunuşu boşa gidebilir (kutu odakta kalıyor; armut dersinde Yön çalışmadı,
   video yazının tersini gösterdi, PR 10 5. inceleme E1). Yön, kutuya yazmadan önce çevrilir; `dersler.js`'teki `yon()` sonucu denetler,
   tutmazsa çekim durur. Uygulamada telefonda aynısı olur mu denenmedi.
